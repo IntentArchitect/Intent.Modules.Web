@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="2711b967-147e-4f45-9e02-feafb49d0943" type="Proxy" typeId="5da54fe1-4fcc-4103-b44b-9ec78b5115c7">
+  <comment>Client for an external weather API that isn't modelled in Intent.</comment>
+  <name>WeatherApi</name>
+  <display>WeatherApi</display>
+  <isAbstract>false</isAbstract>
+  <sort-children>by-type-then-by-name</sort-children>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>a1dad904-f216-4939-909f-4a9efa2cc28a</parentFolderId>
+  <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
+  <packageName>AngularAppCQRS.UI</packageName>
+  <traits>
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="1a8ec31e-4d33-40ce-a7d4-e459f2121932" name="[Usable]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="1ff0f030-5e5f-4e7e-ac09-66e2de668f40" name="Base URL">
+      <addedByDefault>false</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="be8f0cb5-7678-4156-9871-878d375a2138" display="Url" value="https://api.weather.example/" isActive="true" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <metadata />
+  <childElements>
+    <childElement id="5475a5cf-876c-4805-922a-899e1c4c174d" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>GetForecast</name>
+      <display>GetForecast(city: string, days: int): Forecast</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-manually</sort-children>
+      <genericTypes />
+      <typeReference id="b1bb2d97-0cdc-478d-9329-a816bb40d520">
+        <typeId>a405c39d-c4ef-493f-8b63-c2bfa54696bb</typeId>
+        <isNavigable>true</isNavigable>
+        <isNullable>false</isNullable>
+        <isCollection>false</isCollection>
+        <isRequired>true</isRequired>
+        <typePackageName>AngularAppCQRS.UI</typePackageName>
+        <typePackageId>2f554248-0cba-4543-bb70-00ac850dc428</typePackageId>
+        <stereotypes />
+        <genericTypeParameters />
+      </typeReference>
+      <isMapped>false</isMapped>
+      <parentFolderId>2711b967-147e-4f45-9e02-feafb49d0943</parentFolderId>
+      <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
+      <packageName>AngularAppCQRS.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="GET" isActive="true" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="forecast/{city}" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="027f0a09-aa7b-4b4d-a967-096ac7a4b68f" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>city</name>
+          <display>in : city: string</display>
+          <isAbstract>false</isAbstract>
+          <genericTypes />
+          <typeReference id="1f0bdfa8-c9bc-46cb-b178-deb44d83e822">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <isNavigable>true</isNavigable>
+            <isNullable>false</isNullable>
+            <isCollection>false</isCollection>
+            <isRequired>true</isRequired>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+            <stereotypes />
+            <genericTypeParameters />
+          </typeReference>
+          <isMapped>false</isMapped>
+          <parentFolderId>5475a5cf-876c-4805-922a-899e1c4c174d</parentFolderId>
+          <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
+          <packageName>AngularAppCQRS.UI</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="a3123688-a0e9-4a68-8e53-3fe9871ddf43" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>days</name>
+          <display>in : days: int</display>
+          <isAbstract>false</isAbstract>
+          <genericTypes />
+          <typeReference id="c96212d0-9e4a-4b7d-bfac-a07d139bba27">
+            <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+            <isNavigable>true</isNavigable>
+            <isNullable>false</isNullable>
+            <isCollection>false</isCollection>
+            <isRequired>true</isRequired>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+            <stereotypes />
+            <genericTypeParameters />
+          </typeReference>
+          <isMapped>false</isMapped>
+          <parentFolderId>5475a5cf-876c-4805-922a-899e1c4c174d</parentFolderId>
+          <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
+          <packageName>AngularAppCQRS.UI</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+    <childElement id="9fd8e538-858a-4a99-9471-97e955aa1671" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>SubmitObservation</name>
+      <display>SubmitObservation(observation: Observation): void</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>by-type-then-manually</sort-children>
+      <genericTypes />
+      <typeReference id="6eb3078e-3ba5-41a5-aca5-4027246df24f">
+        <isNavigable>true</isNavigable>
+        <isNullable>false</isNullable>
+        <isCollection>false</isCollection>
+        <isRequired>true</isRequired>
+        <stereotypes />
+        <genericTypeParameters />
+      </typeReference>
+      <isMapped>false</isMapped>
+      <parentFolderId>2711b967-147e-4f45-9e02-feafb49d0943</parentFolderId>
+      <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
+      <packageName>AngularAppCQRS.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <addedByDefault>false</addedByDefault>
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" isActive="true" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="observations" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="0fed1a6b-4c00-4153-b527-2945cd5ea714" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>observation</name>
+          <display>in : observation: Observation</display>
+          <isAbstract>false</isAbstract>
+          <genericTypes />
+          <typeReference id="426bafa3-9958-4408-bf8d-a0ad5faab602">
+            <typeId>0d17dd85-41f8-4f2f-8ac1-8cb7a4845a58</typeId>
+            <isNavigable>true</isNavigable>
+            <isNullable>false</isNullable>
+            <isCollection>false</isCollection>
+            <isRequired>true</isRequired>
+            <typePackageName>AngularAppCQRS.UI</typePackageName>
+            <typePackageId>2f554248-0cba-4543-bb70-00ac850dc428</typePackageId>
+            <stereotypes />
+            <genericTypeParameters />
+          </typeReference>
+          <isMapped>false</isMapped>
+          <parentFolderId>9fd8e538-858a-4a99-9471-97e955aa1671</parentFolderId>
+          <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
+          <packageName>AngularAppCQRS.UI</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
+  </childElements>
+</class>

@@ -6,7 +6,7 @@ paths:
   - "**/*.component.ts"
   - "**/*.component.html"
   - "**/*.component.scss"
-contentHash: DCDC1F72B41B0A963F97093EE3119BDC385F12C15D1721671748DAA0E418383D
+contentHash: 92809AAC5F84A6DFFFC041A41774C225FFABF08693C3FD828C4B2F2F82C631B9
 ---
 ## Reference Examples
 
@@ -166,6 +166,7 @@ Do NOT:
 - **The generated layout must visually match the sample layout**
 - **Add new utilities to `styles.scss`** only when reusable across multiple pages
 - **NEVER modify** existing styles in `styles.scss` or `theme.scss`—only add new ones
+- **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: The main-layout sample relies on component SCSS for viewport-filling layout. Copy/adapt sample SCSS unless those exact styles exist globally. Do not leave component SCSS empty if template uses classes that aren't confirmed global.
 
 ## Definition of Done

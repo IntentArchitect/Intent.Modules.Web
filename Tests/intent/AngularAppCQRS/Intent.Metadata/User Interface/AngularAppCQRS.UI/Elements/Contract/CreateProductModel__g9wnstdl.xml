@@ -1,48 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<class id="06410fff-68b8-4628-91e2-0e35f8c44c79" type="Model Definition" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
-  <name>UpdateProductModel</name>
-  <display>UpdateProductModel</display>
+<class id="8b742fcf-2ace-48ac-aef0-b069f67a4259" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>CreateProductModel</name>
+  <display>CreateProductModel</display>
   <isAbstract>false</isAbstract>
   <sort-children>by-type-then-manually</sort-children>
-  <order>6</order>
+  <order>3</order>
   <genericTypes />
   <isMapped>false</isMapped>
-  <parentFolderId>6db1bba5-e25f-4997-9135-6e575e046108</parentFolderId>
+  <parentFolderId>8a64687f-6c20-40fd-b050-ad9f34f6c74f</parentFolderId>
   <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
   <packageName>AngularAppCQRS.UI</packageName>
   <stereotypes />
   <metadata />
   <childElements>
-    <childElement id="ae66fe10-7121-4fa8-991b-48f5703b4e03" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
-      <name>Id</name>
-      <display>Id: guid?</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <typeReference id="3f647be4-959d-473c-a758-1ea810df4aa5">
-        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
-        <isNavigable>true</isNavigable>
-        <isNullable>true</isNullable>
-        <isCollection>false</isCollection>
-        <isRequired>true</isRequired>
-        <typePackageName>Intent.Common.Types</typePackageName>
-        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
-        <stereotypes />
-        <genericTypeParameters />
-      </typeReference>
-      <isMapped>false</isMapped>
-      <parentFolderId>06410fff-68b8-4628-91e2-0e35f8c44c79</parentFolderId>
-      <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
-      <packageName>AngularAppCQRS.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="f04057c7-09ef-4bef-a6d5-2f6309735484" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+    <childElement id="63d58942-6330-4464-b52b-4cd278e4f456" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
       <name>Name</name>
       <display>Name: string</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
-      <typeReference id="078849c8-951f-43be-a7c1-cc17551d8b29">
+      <typeReference id="fa4e80bd-e820-4025-91fb-818b266ffcaa">
         <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>false</isNullable>
@@ -54,19 +30,19 @@
         <genericTypeParameters />
       </typeReference>
       <isMapped>false</isMapped>
-      <parentFolderId>06410fff-68b8-4628-91e2-0e35f8c44c79</parentFolderId>
+      <parentFolderId>8b742fcf-2ace-48ac-aef0-b069f67a4259</parentFolderId>
       <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
       <packageName>AngularAppCQRS.UI</packageName>
       <stereotypes />
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="3a8dbc81-58e8-42fb-8f72-187d5d15f4ee" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+    <childElement id="62c3222d-ee15-4aa3-9582-5224f2a50d5a" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
       <name>Description</name>
       <display>Description: string</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
-      <typeReference id="1c53954d-94f0-4899-88be-d75570be0a63">
+      <typeReference id="1ebf3d5f-1f42-4111-8159-473a3d889fd7">
         <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>false</isNullable>
@@ -78,19 +54,19 @@
         <genericTypeParameters />
       </typeReference>
       <isMapped>false</isMapped>
-      <parentFolderId>06410fff-68b8-4628-91e2-0e35f8c44c79</parentFolderId>
+      <parentFolderId>8b742fcf-2ace-48ac-aef0-b069f67a4259</parentFolderId>
       <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
       <packageName>AngularAppCQRS.UI</packageName>
       <stereotypes />
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="d42e089f-5d0d-4e73-ab01-924a0e5942f2" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+    <childElement id="eba4c59e-393b-4f2b-873d-e23d35b89477" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
       <name>Sku</name>
       <display>Sku: string</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
-      <typeReference id="7b3187cb-46da-4e68-898e-dde802352eb4">
+      <typeReference id="d2b7c6e6-70d2-44f3-aa84-d11ebf6a7f62">
         <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>false</isNullable>
@@ -102,19 +78,19 @@
         <genericTypeParameters />
       </typeReference>
       <isMapped>false</isMapped>
-      <parentFolderId>06410fff-68b8-4628-91e2-0e35f8c44c79</parentFolderId>
+      <parentFolderId>8b742fcf-2ace-48ac-aef0-b069f67a4259</parentFolderId>
       <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
       <packageName>AngularAppCQRS.UI</packageName>
       <stereotypes />
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="9e2d9c75-7222-4ae3-bfbf-ae01fdf2affd" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+    <childElement id="4354562a-22f8-4001-a04c-bcc78126881a" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
       <name>Price</name>
       <display>Price: decimal?</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
-      <typeReference id="a84d5e56-28e0-42a7-a449-74f46d50b7d1">
+      <typeReference id="f2bf6ff2-d396-4823-992f-39855579712e">
         <typeId>675c7b84-997a-44e0-82b9-cd724c07c9e6</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>true</isNullable>
@@ -126,7 +102,7 @@
         <genericTypeParameters />
       </typeReference>
       <isMapped>false</isMapped>
-      <parentFolderId>06410fff-68b8-4628-91e2-0e35f8c44c79</parentFolderId>
+      <parentFolderId>8b742fcf-2ace-48ac-aef0-b069f67a4259</parentFolderId>
       <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
       <packageName>AngularAppCQRS.UI</packageName>
       <stereotypes />

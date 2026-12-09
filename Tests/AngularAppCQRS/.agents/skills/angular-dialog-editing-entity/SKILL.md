@@ -5,7 +5,7 @@ template-id: Intent.Angular.AI.DialogEditEntitySkillTemplate
 paths: 
   - "**/*.component.ts"
   - "**/*.component.html"
-contentHash: 4E026E1F3ACC31DB4EF16354BA765641A214F9F7FD89D62B215589453473D48A
+contentHash: 71DDD10E0D9FAA170023BB4A43A6C3F51C262813AA72AB0519AE0937745224EA
 ---
 ## MANDATORY: Read Samples Before Implementation
 
@@ -128,6 +128,7 @@ Buttons: Add only if `addX()` exists in TS (e.g., `addAddress()`). Remove only i
 - **Component SCSS**: Add when sample uses component styling and global doesn't provide it
 - **Match sample layout visually**
 - **NEVER modify** `styles.scss`/`theme.scss` (add only if reusable across pages)
+- **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: Edit-entity-dialog sample needs component SCSS for layout. Copy/adapt unless exact styles exist globally.
 
 ## Definition of Done

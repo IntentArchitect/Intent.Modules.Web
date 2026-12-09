@@ -6,6 +6,7 @@
 //@IntentMerge()
 export interface AppEnvironment {
   dotNetBackEndServiceServiceConfig: DotNetBackEndServiceServiceConfig;
+  weatherApiConfig: WeatherApiConfig;
 }
 
 // base config for http service proxies
@@ -24,10 +25,21 @@ export interface ServiceOverride {
 
 // optional overrides for DotNetBackEndServiceService
 export interface DotNetBackEndServiceServiceServicesConfig {
+  productsApi?: ServiceOverride;
   productsService?: ServiceOverride;
 }
 
 // specific configuration for DotNetBackEndServiceService
 export interface DotNetBackEndServiceServiceConfig extends HttpConfig {
   services?: DotNetBackEndServiceServiceServicesConfig;
+}
+
+// optional overrides for WeatherApi
+export interface WeatherApiServicesConfig {
+  weatherApi?: ServiceOverride;
+}
+
+// specific configuration for WeatherApi
+export interface WeatherApiConfig extends HttpConfig {
+  services?: WeatherApiServicesConfig;
 }

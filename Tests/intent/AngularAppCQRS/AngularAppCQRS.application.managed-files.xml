@@ -46,6 +46,18 @@
   <file path="src/app/layout/main/main.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" />
   <file path="src/app/layout/main/main.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" />
   <file path="src/app/layout/main/main.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" />
+  <file path="src/app/layout/portal/portal-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" />
+  <file path="src/app/layout/portal/portal-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" />
+  <file path="src/app/layout/portal/portal-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" />
+  <file path="src/app/layout/portal/portal-sider.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" />
+  <file path="src/app/layout/portal/portal-sider.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" />
+  <file path="src/app/layout/portal/portal-sider.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" />
+  <file path="src/app/layout/portal/portal.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" />
+  <file path="src/app/layout/portal/portal.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" />
+  <file path="src/app/layout/portal/portal.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" />
+  <file path="src/app/pages/confirm-dialog/confirm-dialog.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
+  <file path="src/app/pages/confirm-dialog/confirm-dialog.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
+  <file path="src/app/pages/confirm-dialog/confirm-dialog.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
   <file path="src/app/pages/example-page/example-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
   <file path="src/app/pages/example-page/example-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
   <file path="src/app/pages/example-page/example-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
@@ -61,12 +73,19 @@
   <file path="src/app/pages/product-list/product-list.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
   <file path="src/app/pages/product-list/product-list.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
   <file path="src/app/pages/product-list/product-list.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
+  <file path="src/app/pages/proxy-demo-page/proxy-demo-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
+  <file path="src/app/pages/proxy-demo-page/proxy-demo-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
+  <file path="src/app/pages/proxy-demo-page/proxy-demo-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
   <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/create-product-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
   <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/product-dto.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
   <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/update-product-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
   <file path="src/app/service-proxies/models/json-response.ts" templateId="Intent.Angular.HttpClients.JsonResponse" />
   <file path="src/app/service-proxies/models/paged-result.ts" templateId="Intent.Angular.HttpClients.PagedResult" />
   <file path="src/app/service-proxies/products/products-service.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" />
+  <file path="src/app/service-proxies/proxies/products-api.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" />
+  <file path="src/app/service-proxies/proxies/weather-api.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" />
+  <file path="src/app/weather/forecast.ts" templateId="Intent.Angular.Contract.Contract" />
+  <file path="src/app/weather/observation.ts" templateId="Intent.Angular.Contract.Contract" />
   <file path="src/environments/environment-types.ts" templateId="Intent.Angular.Environment.EnvironmentTypes" />
   <file path="src/environments/environment.development.ts" templateId="Intent.Angular.Environment.EnvironmentDotDevelopment" />
   <file path="src/environments/environment.ts" templateId="Intent.Angular.Environment.Environment" />

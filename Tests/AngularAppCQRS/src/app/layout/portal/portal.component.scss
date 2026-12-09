@@ -1,0 +1,33 @@
+// Default Layout Styles. This can overridden or modified as needed manually or using AI
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-header-region {
+  flex: 1 1 auto;
+}
+
+.app-layout {
+  flex: 1 1 auto;
+}
+
+.app-sidebar {
+  width: 240px;
+}
+
+.app-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}

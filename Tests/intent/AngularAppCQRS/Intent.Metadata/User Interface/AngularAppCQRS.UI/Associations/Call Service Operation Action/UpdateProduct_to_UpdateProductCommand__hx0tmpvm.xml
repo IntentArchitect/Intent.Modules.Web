@@ -50,7 +50,7 @@
             <sources>
               <source identifier="UpdateProduct.UpdateProductCommand" mappingType="Invocation Mapping" mappingTypeId="ab447316-1252-49bc-a695-f34cb00a3cdc">
                 <path>
-                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="fb7a4a4a-5a73-4c7b-94dc-28ee3ae73389" name="UpdateProduct" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="f5571ee6-c4f5-4683-b0fe-d2d510ef5cfb" name="UpdateProductCommand" type="association" specialization="Call Service Operation Action Target End" specializationId="475f0810-2b4a-40da-8eb8-697cb62f7dbe" />
                 </path>
@@ -66,7 +66,7 @@
             <sources>
               <source identifier="ProductByIdModels.Id" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="2ef5058a-d41e-4f51-9176-73b502b90ee3" name="ProductByIdModels" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="04da6ae6-5be3-409b-8598-e350bc9b1941" name="Id" type="element" specialization="DTO-Field" specializationId="7baed1fd-469b-4980-8fd9-4cefb8331eb2" />
                 </path>
@@ -82,7 +82,7 @@
             <sources>
               <source identifier="ProductByIdModels.Name" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="2ef5058a-d41e-4f51-9176-73b502b90ee3" name="ProductByIdModels" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="d7944308-d62d-45cf-967d-543bf01df959" name="Name" type="element" specialization="DTO-Field" specializationId="7baed1fd-469b-4980-8fd9-4cefb8331eb2" />
                 </path>
@@ -98,7 +98,7 @@
             <sources>
               <source identifier="ProductByIdModels.Description" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="2ef5058a-d41e-4f51-9176-73b502b90ee3" name="ProductByIdModels" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="b9f60b8e-45c2-47cf-b1ea-e88a1f85552f" name="Description" type="element" specialization="DTO-Field" specializationId="7baed1fd-469b-4980-8fd9-4cefb8331eb2" />
                 </path>
@@ -114,7 +114,7 @@
             <sources>
               <source identifier="ProductByIdModels.Sku" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="2ef5058a-d41e-4f51-9176-73b502b90ee3" name="ProductByIdModels" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="1c39f4ac-0cfb-4cc8-ba62-aef5766f9d94" name="Sku" type="element" specialization="DTO-Field" specializationId="7baed1fd-469b-4980-8fd9-4cefb8331eb2" />
                 </path>
@@ -130,7 +130,7 @@
             <sources>
               <source identifier="ProductByIdModels.Price" mappingType="Data Mapping" mappingTypeId="ce70308a-e29d-4644-8410-f9e6bbd214fc">
                 <path>
-                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="6db1bba5-e25f-4997-9135-6e575e046108" name="ProductEditPage" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="2ef5058a-d41e-4f51-9176-73b502b90ee3" name="ProductByIdModels" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
                   <target id="0a624cf6-180e-490f-8609-2f4274a6eb60" name="Price" type="element" specialization="DTO-Field" specializationId="7baed1fd-469b-4980-8fd9-4cefb8331eb2" />
                 </path>
