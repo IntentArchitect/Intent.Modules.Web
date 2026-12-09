@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="b14b2ff9-5dc7-472a-ab11-cb88d2ed1032" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Shows one product and lets the user delete it through the ProductsProxy.</comment>
+  <name>ProductDetailsPage</name>
+  <display>ProductDetailsPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>d739e4df-4b42-4d30-a86d-0f85efe96ebd</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/products/{id}" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="61fce357-571e-4691-891c-ff8758b44f1e" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Id</name>
+      <display>Id: guid</display>
+      <typeReference id="3baf11bb-d72f-4dbf-8955-ba8a783b01df">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>b14b2ff9-5dc7-472a-ab11-cb88d2ed1032</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="f324c4ea-bac2-450d-b1b1-cc7f09ca3472" name="[Route Parameter]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="46657285-4811-48e3-8193-d2cb62b01b78" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="bf9169a9-db80-4517-bcc9-c49ea73ef344" />
+      <parentFolderId>b14b2ff9-5dc7-472a-ab11-cb88d2ed1032</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="0303b538-577e-4561-8d7d-1f4dd761da67" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>removeProduct</name>
+      <display>removeProduct(): void</display>
+      <typeReference id="5ed5121f-da94-4aeb-baa1-3229be2aa48e" />
+      <parentFolderId>b14b2ff9-5dc7-472a-ab11-cb88d2ed1032</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="ea7026ef-2817-412d-a243-6a17a078596b">
+          <sourceEnd id="066960a5-6b01-4aca-9a5b-68c4668d01bc" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: removeProduct</display>
+            <typeReference id="56af2110-2d3f-467e-a68c-536bf55fc3c2">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="ea7026ef-2817-412d-a243-6a17a078596b" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>RemoveProduct</name>
+            <display>[call] ProductsProxy.RemoveProduct(id: guid): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="b0a01040-3a7d-45eb-928e-709c52ad0186">
+              <typeId>99f54137-90c2-4e61-95e8-0def19136a0b</typeId>
+              <typeName>RemoveProduct</typeName>
+              <typePackageName>AngularMaterialApp.UI</typePackageName>
+              <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="72e79ce6-7d15-4af3-99d9-50a71354c7a9" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Sider</name>
+  <display>Sider</display>
+  <order>1</order>
+  <parentFolderId>bd380d16-a4f8-4819-9e32-35281b478eee</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+</class>

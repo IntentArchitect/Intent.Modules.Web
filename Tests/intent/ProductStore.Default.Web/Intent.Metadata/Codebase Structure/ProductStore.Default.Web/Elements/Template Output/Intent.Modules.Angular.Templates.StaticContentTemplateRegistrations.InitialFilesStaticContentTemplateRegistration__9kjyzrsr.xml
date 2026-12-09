@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4f97698a-134e-4114-a8c8-4e38f5ac4086" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+  <name>Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration</name>
+  <display>Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration</display>
+  <externalReference>Intent.Angular</externalReference>
+  <parentFolderId>df58ef42-d316-44ac-87e0-2b930bef3a36</parentFolderId>
+  <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+  <packageName>ProductStore.Default.Web</packageName>
+  <metadata>
+    <entry key="status" value="assigned" />
+  </metadata>
+</class>

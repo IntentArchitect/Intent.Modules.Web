@@ -1,0 +1,44 @@
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: auto;
+}
+
+.filter-grid {
+  display: flex;
+  gap: $spacing-md;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: $spacing-md;
+}
+
+.search-field {
+  flex: 1 1 280px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.numeric {
+  text-align: right !important;
+}
+
+.actions {
+  white-space: nowrap;
+
+  .btn + .btn {
+    margin-left: 0.3rem;
+  }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+  color: $text-secondary;
+}

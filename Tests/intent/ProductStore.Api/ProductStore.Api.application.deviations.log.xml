@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<deviationsLog>
+  <files>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#92012af2-3af0-4a3a-9ed4-48b991b58306</correlationId>
+      <path>ProductStore.Api.Application/Products/CreateProduct/CreateProductCommandHandler.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:41.2788138Z</updatedAt>
+      <deviationsHash>C3A86537B8470D782833FF0EB673FFAE6DA17AF31127A562CDC700D6D75331E0</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#0eaf8dc2-e721-4e77-8d72-803434b88831</correlationId>
+      <path>ProductStore.Api.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:41.2788223Z</updatedAt>
+      <deviationsHash>8AB690A1909FBF152B45564A97828DC2CFFB405BBD9A2E60EE675AA2C9959383</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.QueryHandler#380db8c1-112a-46e8-b821-cd8a8901b27e</correlationId>
+      <path>ProductStore.Api.Application/Products/GetProductById/GetProductByIdQueryHandler.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:41.278857Z</updatedAt>
+      <deviationsHash>3B7D7092699F0AC951F45C1F3D8DA92C726322661BAAFD8C6EBFEC1A8AB625FD</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.QueryHandler#add14df8-6a35-4498-a114-d6747a1e9175</correlationId>
+      <path>ProductStore.Api.Application/Products/GetProducts/GetProductsQueryHandler.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:24:38.3266264Z</updatedAt>
+      <deviationsHash>63AA9C492D6579DE0B2E45D9F8355077CC60CE4FEDB8969DB8E7541CFDBF6FE2</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#66302a6f-7f0c-4134-8f21-ae317d2ecb2c</correlationId>
+      <path>ProductStore.Api.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-07T11:16:41.2788299Z</updatedAt>
+      <deviationsHash>16F7AD40203804F626A251F69A5CD04E92C07E5368984F94A5CBBB451984FBF0</deviationsHash>
+    </file>
+  </files>
+</deviationsLog>

@@ -1,0 +1,11 @@
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: auto;
+}
+
+.form-actions {
+  margin-top: $spacing-lg;
+}

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c93a07a1-78a2-4a8b-937c-a229f2e299e0" type="Dialog" typeId="bc977ede-0660-4fa1-ae56-bac572b2808a">
+  <comment>Asks the user to confirm deleting a product, naming the product it is bound to. Declared inline in ProductListPage's markup (no dialog service without Material): it is shown while the list has a product pending deletion. Emits confirmed when the user clicks Delete and cancelled when they click Cancel.</comment>
+  <name>ConfirmDeleteProductDialog</name>
+  <display>ConfirmDeleteProductDialog</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>c73553bf-236e-4879-beeb-db50e55ece66</parentFolderId>
+  <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+  <packageName>ProductStore.Default.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <element id="b5f968de-5109-4cbd-9c96-b70948c7f46d" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>productName</name>
+      <display>productName: string</display>
+      <typeReference id="a64389d7-e1a0-48d8-b3bb-0ec7ed800a89">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>c93a07a1-78a2-4a8b-937c-a229f2e299e0</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="12ba7bea-ceb9-44d4-8819-835fe36af7b3" name="[Bindable]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="84afabb6-a3bc-41d3-8ec0-4fab93ac61a5" type="Event Emitter" typeId="d6739ffc-30e6-4170-a105-bf28e69aa578">
+      <name>confirmed</name>
+      <display>confirmed&lt;void&gt;</display>
+      <typeReference id="927136b3-dac0-4629-9072-5d067b4f5c15" />
+      <parentFolderId>c93a07a1-78a2-4a8b-937c-a229f2e299e0</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="12ba7bea-ceb9-44d4-8819-835fe36af7b3" name="[Bindable]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="ef7b4aaf-53f4-4391-b21d-b0ed2b6263dd" type="Event Emitter" typeId="d6739ffc-30e6-4170-a105-bf28e69aa578">
+      <name>cancelled</name>
+      <display>cancelled&lt;void&gt;</display>
+      <typeReference id="0de39320-8118-4bf2-90d2-74cb0a2c74cf" />
+      <parentFolderId>c93a07a1-78a2-4a8b-937c-a229f2e299e0</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="12ba7bea-ceb9-44d4-8819-835fe36af7b3" name="[Bindable]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="04d4fe0f-29cd-4a04-9b7f-fd09616eb6a0" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="db31e2dd-0c41-4f12-b954-c86425315ea0" />
+      <parentFolderId>c93a07a1-78a2-4a8b-937c-a229f2e299e0</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+  </children>
+</class>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="2cd22a4b-e06c-4a7e-94d9-0d3484e816ff" type="Dialog" typeId="bc977ede-0660-4fa1-ae56-bac572b2808a">
+  <comment>Edits a product's name, description, SKU and price, then saves through UpdateProductCommand and closes.</comment>
+  <name>EditProductDialog</name>
+  <display>EditProductDialog</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>d739e4df-4b42-4d30-a86d-0f85efe96ebd</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <element id="6b4b45f5-3a02-4c45-bd98-55a7c575bfb9" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>ProductId</name>
+      <display>ProductId: guid</display>
+      <typeReference id="c25801a1-0a14-4d39-839e-14884dbc8216">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>2cd22a4b-e06c-4a7e-94d9-0d3484e816ff</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="12ba7bea-ceb9-44d4-8819-835fe36af7b3" name="[Bindable]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="d42fb849-6019-4e6f-a1d4-509b5e210acd" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="0620c53d-017e-4d2e-ba74-ee5c6d31e322" />
+      <parentFolderId>2cd22a4b-e06c-4a7e-94d9-0d3484e816ff</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="215179ea-1abd-4df8-a89d-9b7e70c3753a" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>save</name>
+      <display>save(): void</display>
+      <typeReference id="036af649-9bdb-4b2a-923f-18688359cdbf" />
+      <parentFolderId>2cd22a4b-e06c-4a7e-94d9-0d3484e816ff</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="9d57840d-c317-460c-8521-9f3fdcbb100f">
+          <sourceEnd id="0a150c80-79b4-4191-86ca-9cded5f8d5ca" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: save</display>
+            <typeReference id="f7cc3bda-f15c-48e4-b8dc-9418615b9cb3">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="9d57840d-c317-460c-8521-9f3fdcbb100f" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>UpdateProductCommand</name>
+            <display>[call] Products.UpdateProductCommand: void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="afe43272-f2da-4622-a12e-705cf83f9e45">
+              <typeId>369fef90-b3c8-43d0-aa05-e504832b0acb</typeId>
+              <typeName>UpdateProductCommand</typeName>
+              <typePackageName>DotNetBackEndService.Services</typePackageName>
+              <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="8c8b6f4a-33f2-4821-9040-3d8a9d873219" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Closes the dialog and opens the product's details page. Test: a Navigation inside a Dialog operation injects Router.</comment>
+      <name>viewDetails</name>
+      <display>viewDetails(): void</display>
+      <typeReference id="3a2eb80a-c48e-4e03-af74-0bf9db3718fd" />
+      <parentFolderId>2cd22a4b-e06c-4a7e-94d9-0d3484e816ff</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="e3e59375-ab5d-4738-ab83-a96e6f180a44">
+          <sourceEnd id="3ce9144b-b5a9-4d66-b636-4a843fccd5e4" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+            <display>: viewDetails</display>
+            <typeReference id="be154a40-9516-47bb-ac19-f7859e5307ec">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="e3e59375-ab5d-4738-ab83-a96e6f180a44" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+            <name>NavigateToProductDetailsPage</name>
+            <display>[navigate] ProductDetailsPage</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="a4e1bffa-7d1a-44e1-a729-8713c2e6f824">
+              <typeId>b14b2ff9-5dc7-472a-ab11-cb88d2ed1032</typeId>
+              <typeName>ProductDetailsPage</typeName>
+              <typePackageName>AngularMaterialApp.UI</typePackageName>
+              <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Navigation</associationType>
+          <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

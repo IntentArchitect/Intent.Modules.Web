@@ -1,0 +1,10 @@
+<div class="dialog-backdrop" (click)="onCancel()">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title" (click)="$event.stopPropagation()">
+    <h2 id="confirm-delete-title">Delete product</h2>
+    <p>Are you sure you want to delete <strong>{{ productName }}</strong>? This cannot be undone.</p>
+    <div class="button-row dialog-actions">
+      <button type="button" class="btn" (click)="onCancel()">Cancel</button>
+      <button type="button" class="btn btn-danger" (click)="onConfirm()">Delete</button>
+    </div>
+  </div>
+</div>

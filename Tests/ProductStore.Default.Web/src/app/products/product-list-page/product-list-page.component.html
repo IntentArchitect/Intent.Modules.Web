@@ -1,0 +1,65 @@
+<div class="crud-page">
+  <div class="hero-card">
+    <h1>Products</h1>
+    <p>Search, add, view, edit and delete products.</p>
+  </div>
+
+  <div class="card">
+    <div class="filter-grid">
+      <div class="field search-field">
+        <label for="search">Search</label>
+        <input id="search" type="text" placeholder="Search products" [(ngModel)]="searchText" (keyup.enter)="onSearch()" />
+      </div>
+      <div class="button-row">
+        <button type="button" class="btn btn-primary" (click)="onSearch()">Search</button>
+        <button type="button" class="btn btn-accent" (click)="navigateToProductAddPage()">Add Product</button>
+      </div>
+    </div>
+
+    <div *ngIf="serviceErrors.loadProductsError" class="error-container">{{ serviceErrors.loadProductsError }}</div>
+    <div *ngIf="serviceErrors.deleteProductError" class="error-container">{{ serviceErrors.deleteProductError }}</div>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>SKU</th>
+            <th class="numeric">Price</th>
+            <th class="numeric">Stock</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of data">
+            <td>{{ row.name }}</td>
+            <td>{{ row.sku }}</td>
+            <td class="numeric">{{ row.price | number: '1.2-2' }}</td>
+            <td class="numeric">{{ row.stockQuantity }}</td>
+            <td class="actions">
+              <button type="button" class="btn btn-outline btn-icon" title="View Product" (click)="navigateToProductDetailsPage(row.id)">View</button>
+              <button type="button" class="btn btn-outline btn-icon" title="Edit Product" (click)="navigateToProductEditPage(row.id)">Edit</button>
+              <button type="button" class="btn btn-danger btn-icon" title="Delete Product" [disabled]="isLoading" (click)="deleteProduct(row.id, row.name)">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="data.length === 0" class="empty-row">
+            <td colspan="5">{{ isLoading ? 'Loading products...' : 'No products found.' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <button type="button" class="btn" [disabled]="isLoading || pageIndex === 0" (click)="goToPage(pageIndex - 1)">Previous</button>
+      <span>Page {{ pageIndex + 1 }} of {{ pageCount }}</span>
+      <button type="button" class="btn" [disabled]="isLoading || pageIndex + 1 >= pageCount" (click)="goToPage(pageIndex + 1)">Next</button>
+    </div>
+  </div>
+</div>
+
+<app-confirm-delete-product-dialog
+  *ngIf="pendingDeleteName !== null"
+  [productName]="pendingDeleteName"
+  (confirmed)="onDeleteConfirmed()"
+  (cancelled)="onDeleteCancelled()">
+</app-confirm-delete-product-dialog>

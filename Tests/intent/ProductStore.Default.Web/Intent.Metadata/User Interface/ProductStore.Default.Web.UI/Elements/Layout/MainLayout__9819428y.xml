@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f5cbf985-80d9-4ef8-93cf-89e8c990e125" type="Layout" typeId="776a9393-6b23-4a8c-8937-fd7e833fa0ef">
+  <name>MainLayout</name>
+  <display>MainLayout</display>
+  <externalReference>c1c2682d-7a09-446d-8a19-d24d63cc99e4</externalReference>
+  <parentFolderId>f940c03d-c678-42df-9caf-ea30e07730bf</parentFolderId>
+  <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+  <packageName>ProductStore.Default.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <association id="87d3d8e6-f3ba-4778-be30-9b818f94d8bc">
+      <sourceEnd id="42d3a3aa-7bff-4c30-adf3-2649f03385e7" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="f3a92e1c-892e-42d8-8927-5ac9e971b77f">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="87d3d8e6-f3ba-4778-be30-9b818f94d8bc" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToExamplePage</name>
+        <display>[navigate] ExamplePage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="bd3094c8-f8a7-4281-85dd-000445e5bff2">
+          <typeId>fb807af6-113b-449c-ac45-5c1a9eea3c69</typeId>
+          <typeName>ExamplePage</typeName>
+          <typePackageName>ProductStore.Default.Web.UI</typePackageName>
+          <typePackageId>61f5fb35-a1d5-438f-b656-48b773285c1e</typePackageId>
+        </typeReference>
+        <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+    </association>
+    <association id="1b91ea34-3e3a-49ea-99d9-db48b816d9b6">
+      <comment>Products entry in the side menu.</comment>
+      <sourceEnd id="0cec40aa-a43d-4c9b-bab8-4174d6836c2f" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="9dedb6f5-b8f3-4c8c-bc06-7b9b2d2451c2">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="1b91ea34-3e3a-49ea-99d9-db48b816d9b6" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Products entry in the side menu.</comment>
+        <name>NavigateToProductListPage</name>
+        <display>[navigate] ProductListPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="dcd684b7-77a4-4566-8c86-bbe4dad7439a">
+          <typeId>af37fd0d-9dee-49d6-885b-f85bf253f74e</typeId>
+          <typeName>ProductListPage</typeName>
+          <typePackageName>ProductStore.Default.Web.UI</typePackageName>
+          <typePackageId>61f5fb35-a1d5-438f-b656-48b773285c1e</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
+</class>

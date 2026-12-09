@@ -1,0 +1,16 @@
+<mat-toolbar color="primary" class="app-header">
+  <button mat-icon-button (click)="drawer.toggle()" aria-label="Toggle menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <app-main-header class="app-header-region"></app-main-header>
+</mat-toolbar>
+
+<mat-sidenav-container class="app-layout">
+  <mat-sidenav #drawer mode="side" opened class="app-sidebar">
+    <app-main-sider></app-main-sider>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="app-content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

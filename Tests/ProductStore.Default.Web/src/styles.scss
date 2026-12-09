@@ -1,0 +1,283 @@
+// You can add global styles to this file, and also import other style files 
+// Component styles must never `@use` this file (that duplicates all of it into every component);
+// they `@use` theme.scss for the shared tokens and mixins instead.
+
+@use './theme.scss' as *;
+
+body { 
+  margin: 0;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Common page component styles
+.page-container {
+  @include page-container;
+}
+
+.content-wrapper {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.icon-badge {
+  width: 80px;
+  height: 80px;
+  background: $primary-gradient;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto $spacing-xl;
+  color: white;
+  box-shadow: $shadow-primary;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: $primary-color;
+  margin: 0 0 $spacing-xl 0;
+  text-align: center;
+  line-height: 1.2;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+.description {
+  font-size: 1.1rem;
+  color: $text-secondary;
+  line-height: 1.8;
+  margin-bottom: $spacing-xl;
+  text-align: center;
+
+  strong {
+    font-weight: 600;
+    color: $primary-color;
+  }
+
+  code {
+    background: #f5f5f5;
+    padding: 0.2rem $spacing-xs;
+    border-radius: $radius-sm;
+    color: $primary-color;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95em;
+  }
+}
+
+.info-box {
+  background: #fff8e1;
+  border-left: 4px solid #ffc107;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  color: $text-muted;
+
+  strong {
+    color: #f57c00;
+    display: block;
+    margin-bottom: $spacing-xs;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  code {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+  }
+}
+
+.info-display {
+  @include info-display;
+}
+
+// Shared CRUD screen styles (cards, buttons, form fields, tables), used by class name from templates
+.crud-page {
+  padding: $spacing-lg;
+}
+
+.card {
+  background: white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.hero-card {
+  background: $primary-gradient;
+  color: white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-primary-md;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+
+  h1 {
+    margin: 0 0 $spacing-xs;
+    font-size: 1.6rem;
+  }
+
+  p {
+    margin: 0;
+    opacity: 0.9;
+  }
+}
+
+.button-row {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  padding: $spacing-xs $spacing-md;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all $transition-fast;
+  background: #eceff1;
+  color: $text-primary;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.btn-primary {
+    background: $primary-color;
+    color: white;
+  }
+
+  &.btn-accent {
+    background: $accent-color;
+    color: white;
+  }
+
+  &.btn-danger {
+    background: #c62828;
+    color: white;
+  }
+
+  &.btn-outline {
+    background: white;
+    border-color: $primary-color;
+    color: $primary-color;
+  }
+
+  &.btn-icon {
+    padding: 0.3rem $spacing-xs;
+    font-size: 0.85rem;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: $spacing-md;
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: $text-secondary;
+  }
+
+  input,
+  textarea {
+    font: inherit;
+    padding: $spacing-xs $spacing-sm;
+    border: 1px solid #cfd8dc;
+    border-radius: $radius-md;
+    background: white;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+    }
+
+    &[readonly] {
+      background: #f5f7f9;
+    }
+  }
+
+  .field-error {
+    color: #c62828;
+    font-size: 0.8rem;
+  }
+}
+
+.error-container {
+  color: #c62828;
+  background-color: #ffebee;
+  border-left: 4px solid #c62828;
+  border-radius: $radius-sm;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    text-align: left;
+    padding: $spacing-sm;
+    border-bottom: 1px solid #eceff1;
+  }
+
+  th {
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  tbody tr:hover {
+    background: rgba(25, 118, 210, 0.04);
+  }
+
+  .empty-row td {
+    text-align: center;
+    color: $text-muted;
+    font-style: italic;
+    padding: $spacing-xl;
+  }
+}
+
+.loading-text {
+  color: $text-muted;
+  padding: $spacing-md 0;
+}

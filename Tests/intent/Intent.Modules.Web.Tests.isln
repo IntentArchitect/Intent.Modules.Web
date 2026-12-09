@@ -6,11 +6,14 @@
   <iconType>UrlImagePath</iconType>
   <metadataRelativePath>Intent.Metadata</metadataRelativePath>
   <modulesCacheRelativePath>.intent/modules</modulesCacheRelativePath>
-  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.WebClient.Angular" version="5.0.0-beta.0" />
+  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.WebClient.Angular" version="5.1.21-pre.1" />
   <applications>
     <application id="a234e200-cbe6-47a0-adaa-af0656448614" name="DotNetBackEndService" relativePath="DotNetBackEndService/DotNetBackEndService.application.config" />
     <application id="ad925f84-ceed-46ee-8059-6b3e79738beb" name="AngularAppCQRS" relativePath="AngularAppCQRS/AngularAppCQRS.application.config" />
     <application id="121dbd73-3294-4b02-8c5a-34c59a478a2e" name="NestJSApplication" relativePath="NestJSApplication/NestJSApplication.application.config" />
     <application id="7510940e-4d4d-49bf-8086-8353ca131d36" name="SpringBootApplication" relativePath="SpringBootApplication/SpringBootApplication.application.config" />
+    <application id="b7df3ce9-b293-4504-86f1-24b273dc6968" name="ProductStore.Api" relativePath="ProductStore.Api/ProductStore.Api.application.config" />
+    <application id="3ab21378-c27e-4a17-b977-720c82237cc7" name="ProductStore.Default.Web" relativePath="ProductStore.Default.Web/ProductStore.Default.Web.application.config" />
+    <application id="4a869601-37c4-4a39-9a7c-7f488981c030" name="AngularMaterialApp" relativePath="AngularMaterialApp/AngularMaterialApp.application.config" />
   </applications>
 </solution>

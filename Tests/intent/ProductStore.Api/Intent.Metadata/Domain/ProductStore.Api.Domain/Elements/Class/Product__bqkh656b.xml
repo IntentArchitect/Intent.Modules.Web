@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="9224399b-1597-4b8b-a622-f5f5451acbc5" type="Class" typeId="04e12b51-ed12-42a3-9667-a6aa81bb6d10">
+  <comment>A product in the store's catalogue.</comment>
+  <name>Product</name>
+  <display>Product</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>6dca3893-1236-435e-82d5-fa0837cee514</parentFolderId>
+  <packageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</packageId>
+  <packageName>ProductStore.Api.Domain</packageName>
+  <traits>
+    <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+  </traits>
+  <children>
+    <element id="111388c3-2b62-4249-af69-a3c8ed9c5bc6" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Id</name>
+      <display>Id: guid</display>
+      <typeReference id="7c0fd367-f0a8-4fff-9838-b578453798ab">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>9224399b-1597-4b8b-a622-f5f5451acbc5</parentFolderId>
+      <packageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</packageId>
+      <packageName>ProductStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b99aac21-9ca4-467f-a3a6-046255a9eed6" name="Primary Key">
+          <definitionPackageName>Intent.Metadata.RDBMS</definitionPackageName>
+          <definitionPackageId>AF8F3810-745C-42A2-93C8-798860DC45B1</definitionPackageId>
+          <properties>
+            <property name="a7a5e921-18b9-43b4-8078-b4ac4e5dae6f" display="Data source" value="Default" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="is-managed-key" value="true" />
+      </metadata>
+    </element>
+    <element id="891a84e3-73b4-420a-9055-9e24360745ea" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Name</name>
+      <display>Name: string</display>
+      <typeReference id="dcccc801-dd38-4d94-b326-2ce210864327">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>9224399b-1597-4b8b-a622-f5f5451acbc5</parentFolderId>
+      <packageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</packageId>
+      <packageName>ProductStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="295355ee-5560-42be-a25a-aaa7d4bd3f80" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Description</name>
+      <display>Description: string?</display>
+      <typeReference id="eb3fbe57-2591-463e-bd8d-49c85707918b">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>9224399b-1597-4b8b-a622-f5f5451acbc5</parentFolderId>
+      <packageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</packageId>
+      <packageName>ProductStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="1b4697bf-3812-4f2c-8043-4b85151ad28e" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Sku</name>
+      <display>Sku: string</display>
+      <typeReference id="d3531bf1-7adf-4ec1-a7f3-2e06bbffdbea">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>9224399b-1597-4b8b-a622-f5f5451acbc5</parentFolderId>
+      <packageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</packageId>
+      <packageName>ProductStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="10060dda-7fd4-4853-a2f7-7048639ddec7" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Price</name>
+      <display>Price: decimal</display>
+      <typeReference id="890ac0c3-f1d5-4916-8bec-b0c5e84c7225">
+        <typeId>675c7b84-997a-44e0-82b9-cd724c07c9e6</typeId>
+        <typeName>decimal</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>9224399b-1597-4b8b-a622-f5f5451acbc5</parentFolderId>
+      <packageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</packageId>
+      <packageName>ProductStore.Api.Domain</packageName>
+    </element>
+    <element id="cd51557e-96e2-4a70-8304-a3cb549e821a" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>StockQuantity</name>
+      <display>StockQuantity: int</display>
+      <typeReference id="b142382f-52c5-4bb8-a5e4-1bc81e5c1249">
+        <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+        <typeName>int</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>9224399b-1597-4b8b-a622-f5f5451acbc5</parentFolderId>
+      <packageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</packageId>
+      <packageName>ProductStore.Api.Domain</packageName>
+    </element>
+  </children>
+</class>

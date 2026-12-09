@@ -1,0 +1,171 @@
+// Default Layout Styles. This can overridden or modified as needed manually or using AI
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar-toggle {
+  display: none;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: $primary-gradient;
+  box-shadow: $shadow-md;
+  display: flex;
+  align-items: center;
+  padding: 0 $spacing-lg;
+  gap: $spacing-md;
+  z-index: 1000;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: $spacing-xs;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+.home-link {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-lg;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.app-sidebar {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  background: $sidebar-gradient;
+  border-right: 1px solid rgba(25, 118, 210, 0.1);
+  transition: transform $transition-normal ease;
+  z-index: 999;
+  overflow-y: auto;
+}
+
+.sidebar-toggle:checked ~ .app-layout .app-sidebar {
+  transform: translateX(-260px);
+}
+
+.sidebar-toggle:checked ~ .app-layout .app-content {
+  margin-left: 0;
+}
+
+.sidebar-nav {
+  padding: $spacing-lg $spacing-md;
+}
+
+.sidebar-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 $spacing-md $spacing-sm;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 0.875rem $spacing-sm;
+  color: $text-secondary;
+  text-decoration: none;
+  border-radius: $radius-lg;
+  font-weight: 500;
+  transition: all $transition-fast;
+  margin-bottom: 0.25rem;
+
+  svg {
+    flex-shrink: 0;
+    color: $text-muted;
+  }
+
+  &:hover {
+    background-color: rgba(25, 118, 210, 0.08);
+    color: $primary-color;
+
+    svg {
+      color: $primary-color;
+    }
+  }
+
+  &.active {
+    background-color: rgba(25, 118, 210, 0.12);
+    color: $primary-color;
+    font-weight: 600;
+
+    svg {
+      color: $primary-color;
+    }
+  }
+}
+
+.app-content {
+  margin-top: 64px;
+  margin-left: 260px;
+  transition: margin-left $transition-normal ease;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 64px);
+}
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    transform: translateX(-260px);
+  }
+
+  .sidebar-toggle:checked ~ .app-layout .app-sidebar {
+    transform: translateX(0);
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .app-content {
+    margin-left: 0;
+  }
+}

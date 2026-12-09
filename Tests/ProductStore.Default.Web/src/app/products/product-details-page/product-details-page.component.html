@@ -1,0 +1,48 @@
+<div class="crud-page">
+  <div class="hero-card">
+    <h1>Product Details</h1>
+    <p>View the details of this product.</p>
+  </div>
+
+  <div class="card">
+    <div *ngIf="serviceErrors.loadProductError" class="error-container">{{ serviceErrors.loadProductError }}</div>
+
+    <ng-container *ngIf="productByIdModels; else loadingTpl">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" [value]="productByIdModels.name" readonly />
+        </div>
+
+        <div class="field">
+          <label for="sku">SKU</label>
+          <input id="sku" [value]="productByIdModels.sku" readonly />
+        </div>
+
+        <div class="field">
+          <label for="price">Price</label>
+          <input id="price" [value]="productByIdModels.price | number: '1.2-2'" readonly />
+        </div>
+
+        <div class="field">
+          <label for="stockQuantity">Stock Quantity</label>
+          <input id="stockQuantity" [value]="productByIdModels.stockQuantity" readonly />
+        </div>
+
+        <div class="field wide">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" [value]="productByIdModels.description ?? ''" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="button-row form-actions">
+        <button type="button" class="btn btn-primary" (click)="navigateToProductEditPage(id)">Edit</button>
+        <button type="button" class="btn btn-accent" (click)="navigateToProductListPage()">Back to list</button>
+      </div>
+    </ng-container>
+
+    <ng-template #loadingTpl>
+      <div class="loading-text" *ngIf="!serviceErrors.loadProductError">Loading product...</div>
+    </ng-template>
+  </div>
+</div>

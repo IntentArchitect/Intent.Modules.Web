@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="550f9fc8-6761-4d8a-97ec-e97fa28e6594" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Proxies</name>
+  <display>Proxies</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>c2c6894d-0770-4499-bc20-e426379aabe1</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+</class>

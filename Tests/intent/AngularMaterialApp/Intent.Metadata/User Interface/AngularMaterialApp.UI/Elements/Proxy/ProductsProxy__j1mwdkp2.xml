@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="08bf45e8-b3ef-4478-86ca-cabbc09efdde" type="Proxy" typeId="5da54fe1-4fcc-4103-b44b-9ec78b5115c7">
+  <comment>Client for the backend's product endpoints (DotNetBackEndService).</comment>
+  <name>ProductsProxy</name>
+  <display>ProductsProxy</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>550f9fc8-6761-4d8a-97ec-e97fa28e6594</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+  <traits>
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="1a8ec31e-4d33-40ce-a7d4-e459f2121932" name="[Usable]" />
+  </traits>
+  <children>
+    <element id="0e365c44-dccd-43a2-8a44-ba135b4419aa" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>AddProduct</name>
+      <display>AddProduct(product: NewProduct): guid</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="3fcdc80e-31df-43c8-b79e-73ac9a27a302">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>08bf45e8-b3ef-4478-86ca-cabbc09efdde</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="f8703a68-c209-4384-be5d-3d88dec48ec9" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>product</name>
+          <display>in : product: NewProduct</display>
+          <typeReference id="71b93e13-47b0-4362-86c8-9bc2dc54405d">
+            <typeId>3c71cc99-d5d0-40ae-9545-b34fb9545f9e</typeId>
+            <typeName>NewProduct</typeName>
+            <typePackageName>AngularMaterialApp.UI</typePackageName>
+            <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+          </typeReference>
+          <parentFolderId>0e365c44-dccd-43a2-8a44-ba135b4419aa</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="0158f7dc-a888-44b0-addb-da288b2f6d04">
+          <sourceEnd id="0a0ea4ae-ed6d-4581-b669-7295db68eff7" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: AddProduct</display>
+            <typeReference id="fa8d4f8f-343a-429d-bddc-84af724d9408">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="0158f7dc-a888-44b0-addb-da288b2f6d04" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>CreateProductCommand</name>
+            <display>[call] Products.CreateProductCommand: guid</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="7007b024-ef8f-4c6f-9d14-40cbeb12779d">
+              <typeId>0ca0689c-3009-4e48-b4f5-e81ddbb6dd7c</typeId>
+              <typeName>CreateProductCommand</typeName>
+              <typePackageName>DotNetBackEndService.Services</typePackageName>
+              <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="c41aee00-3be7-4267-bc1e-5c5cc0cb6077" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>FindProduct</name>
+      <display>FindProduct(id: guid): ProductDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="4a82b5a9-f9c6-4262-a98f-f23b3ca76a15">
+        <typeId>23627eb6-569c-4767-be6c-1976f8beab5f</typeId>
+        <typeName>ProductDto</typeName>
+        <typePackageName>DotNetBackEndService.Services</typePackageName>
+        <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+      </typeReference>
+      <parentFolderId>08bf45e8-b3ef-4478-86ca-cabbc09efdde</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="c64c7e69-2ac6-4919-96ef-23b527da9cb6" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: guid</display>
+          <typeReference id="15ea12a0-354c-4377-8226-7321e709530a">
+            <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+            <typeName>guid</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>c41aee00-3be7-4267-bc1e-5c5cc0cb6077</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="66643139-f5bb-499e-9450-de043557ec16">
+          <sourceEnd id="30f13469-a065-4f40-9b1d-d698de1f6b70" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: FindProduct</display>
+            <typeReference id="e359c12d-27b3-45e3-9a2d-c8e8e6caf1b8">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="66643139-f5bb-499e-9450-de043557ec16" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetProductByIdQuery</name>
+            <display>[call] Products.GetProductByIdQuery: ProductDto</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="44bb1f3e-7828-41c3-8ac2-5daa5c21a455">
+              <typeId>b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9</typeId>
+              <typeName>GetProductByIdQuery</typeName>
+              <typePackageName>DotNetBackEndService.Services</typePackageName>
+              <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="2230e1e1-eac7-4146-b7ae-9fdf2fc7c80e" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>GetProduct</name>
+      <display>GetProduct(id: guid): ProductDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="1d37ea75-7dcb-4781-a807-8da444fc15d6">
+        <typeId>23627eb6-569c-4767-be6c-1976f8beab5f</typeId>
+        <typeName>ProductDto</typeName>
+        <typePackageName>DotNetBackEndService.Services</typePackageName>
+        <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+      </typeReference>
+      <parentFolderId>08bf45e8-b3ef-4478-86ca-cabbc09efdde</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="7d00e1c7-3af8-4a99-ad35-d55f5acdf2d4" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: guid</display>
+          <typeReference id="a4fcd560-5f5a-4c56-bf6c-dcba67534afc">
+            <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+            <typeName>guid</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>2230e1e1-eac7-4146-b7ae-9fdf2fc7c80e</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="d75dfa96-9a48-44ac-9bd6-e953a1e7a290">
+          <sourceEnd id="68653688-80dc-4676-91db-5652a0a6be90" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: GetProduct</display>
+            <typeReference id="2e01d62e-c452-4684-becc-52f7d6bbcb07">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="d75dfa96-9a48-44ac-9bd6-e953a1e7a290" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetProductByIdQuery</name>
+            <display>[call] Products.GetProductByIdQuery: ProductDto</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="cdcdba45-7b61-4909-b774-ceb352291630">
+              <typeId>b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9</typeId>
+              <typeName>GetProductByIdQuery</typeName>
+              <typePackageName>DotNetBackEndService.Services</typePackageName>
+              <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="fa8b90ed-2345-4f0d-a98d-62a723e5c39c" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ListProducts</name>
+      <display>ListProducts(): ProductDto[*]</display>
+      <typeReference id="4b068115-4e73-4ea8-a56f-7ffd10e0a4e8">
+        <typeId>23627eb6-569c-4767-be6c-1976f8beab5f</typeId>
+        <typeName>ProductDto</typeName>
+        <isCollection>true</isCollection>
+        <typePackageName>DotNetBackEndService.Services</typePackageName>
+        <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+      </typeReference>
+      <parentFolderId>08bf45e8-b3ef-4478-86ca-cabbc09efdde</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="fa4a7a2d-6e2e-446a-bb48-134b9b603f57">
+          <sourceEnd id="11550d58-6d18-498e-a5f0-744caf818ed2" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: ListProducts</display>
+            <typeReference id="c4ebd194-25ac-4bd1-8e50-b48fc6212f5e">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="fa4a7a2d-6e2e-446a-bb48-134b9b603f57" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetProductsQuery</name>
+            <display>[call] Products.GetProductsQuery: ProductDto[*]</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="a43aa5fe-da68-4128-a0e8-c5becc7faef7">
+              <typeId>f94c172b-7042-4cf5-a12f-cc24348e5bef</typeId>
+              <typeName>GetProductsQuery</typeName>
+              <typePackageName>DotNetBackEndService.Services</typePackageName>
+              <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="99f54137-90c2-4e61-95e8-0def19136a0b" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>RemoveProduct</name>
+      <display>RemoveProduct(id: guid): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="b1b6fc0c-c015-42de-9309-1631ad89bc0f" />
+      <parentFolderId>08bf45e8-b3ef-4478-86ca-cabbc09efdde</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="0d70535e-9c34-4c11-9956-a9d367bdb23d" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: guid</display>
+          <typeReference id="86205c5d-8cb8-4297-b2bf-fb6a47da8c1e">
+            <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+            <typeName>guid</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>99f54137-90c2-4e61-95e8-0def19136a0b</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="3ec6ad1a-2a47-45e4-9fbd-4c2150e26346">
+          <sourceEnd id="681daac6-03e0-45d2-a35e-e8fa019228d6" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: RemoveProduct</display>
+            <typeReference id="0be01665-f3a4-40af-8cc5-6ba6ae4cfe5a">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="3ec6ad1a-2a47-45e4-9fbd-4c2150e26346" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>DeleteProductCommand</name>
+            <display>[call] Products.DeleteProductCommand: void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="4ab98839-3d88-40ed-8383-9f06f6cbf018">
+              <typeId>b245d86c-62e7-410b-a066-ecfd3646b041</typeId>
+              <typeName>DeleteProductCommand</typeName>
+              <typePackageName>DotNetBackEndService.Services</typePackageName>
+              <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>
