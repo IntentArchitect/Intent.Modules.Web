@@ -19,7 +19,7 @@ export class ConfirmDialogComponent implements OnInit {
 
   @IntentMerge()
   ngOnInit(): void {
-    if(!this.data?.message) {
+    if (!this.data?.message) {
       throw new Error("Expected 'message' not supplied");
     }
     this.message = this.data.message
