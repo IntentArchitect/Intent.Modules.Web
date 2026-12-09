@@ -7,7 +7,7 @@
   <file path=".agents/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="1d4493a7-75cc-49ec-bde6-afa132cd6036" />
   <file path="DotNetBackEndService.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="DotNetBackEndService.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="DotNetBackEndService.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -15,9 +15,9 @@
   <file path="DotNetBackEndService.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="DotNetBackEndService.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="DotNetBackEndService.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="DotNetBackEndService.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="DotNetBackEndService.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="3da20a41-2fa0-4333-bf51-59781e700ec6" />
   <file path="DotNetBackEndService.Api/Controllers/ResponseTypes/JsonResponse.cs" templateId="Intent.AspNetCore.Controllers.JsonResponse" />
-  <file path="DotNetBackEndService.Api/DotNetBackEndService.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="DotNetBackEndService.Api/DotNetBackEndService.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="0917d237-d963-4658-8021-e0b4c4bd53b1" />
   <file path="DotNetBackEndService.Api/Filters/AuthorizeCheckOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.Security.AuthorizeCheckOperationFilter" />
   <file path="DotNetBackEndService.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="DotNetBackEndService.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
@@ -26,7 +26,7 @@
   <file path="DotNetBackEndService.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="DotNetBackEndService.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="DotNetBackEndService.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="DotNetBackEndService.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
+  <file path="DotNetBackEndService.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
   <file path="DotNetBackEndService.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="DotNetBackEndService.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="DotNetBackEndService.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -47,40 +47,40 @@
   <file path="DotNetBackEndService.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="DotNetBackEndService.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="DotNetBackEndService.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="DotNetBackEndService.Application/DotNetBackEndService.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="DotNetBackEndService.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="DotNetBackEndService.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="DotNetBackEndService.Application/DotNetBackEndService.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e5bb6239-d7c9-4c3e-a4cf-006ddad1c3c6" />
+  <file path="DotNetBackEndService.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="23627eb6-569c-4767-be6c-1976f8beab5f" />
+  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0ca0689c-3009-4e48-b4f5-e81ddbb6dd7c" />
+  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="0ca0689c-3009-4e48-b4f5-e81ddbb6dd7c" />
+  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0ca0689c-3009-4e48-b4f5-e81ddbb6dd7c" />
+  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b245d86c-62e7-410b-a066-ecfd3646b041" />
+  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b245d86c-62e7-410b-a066-ecfd3646b041" />
+  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b245d86c-62e7-410b-a066-ecfd3646b041" />
+  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9" />
+  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9" />
+  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9" />
+  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f94c172b-7042-4cf5-a12f-cc24348e5bef" />
+  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f94c172b-7042-4cf5-a12f-cc24348e5bef" />
+  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f94c172b-7042-4cf5-a12f-cc24348e5bef" />
+  <file path="DotNetBackEndService.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="23627eb6-569c-4767-be6c-1976f8beab5f" />
+  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="369fef90-b3c8-43d0-aa05-e504832b0acb" />
+  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="369fef90-b3c8-43d0-aa05-e504832b0acb" />
+  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="369fef90-b3c8-43d0-aa05-e504832b0acb" />
   <file path="DotNetBackEndService.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="DotNetBackEndService.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="DotNetBackEndService.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="DotNetBackEndService.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="DotNetBackEndService.Domain/DotNetBackEndService.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="DotNetBackEndService.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="DotNetBackEndService.Domain/DotNetBackEndService.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="f8101b7a-7f97-4c5c-9326-763d5f013ac1" />
+  <file path="DotNetBackEndService.Domain/Entities/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="33ff86b4-b6f3-4ff8-bb75-553ba02f9e4f" />
   <file path="DotNetBackEndService.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="DotNetBackEndService.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
-  <file path="DotNetBackEndService.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="DotNetBackEndService.Domain/Repositories/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="33ff86b4-b6f3-4ff8-bb75-553ba02f9e4f" />
   <file path="DotNetBackEndService.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="DotNetBackEndService.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
-  <file path="DotNetBackEndService.Infrastructure/DotNetBackEndService.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="DotNetBackEndService.Infrastructure/DotNetBackEndService.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="edfb87f4-d3bd-4c94-b15d-c688a44650ae" />
   <file path="DotNetBackEndService.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="DotNetBackEndService.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="DotNetBackEndService.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="DotNetBackEndService.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="DotNetBackEndService.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="DotNetBackEndService.Infrastructure/Persistence/Configurations/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="33ff86b4-b6f3-4ff8-bb75-553ba02f9e4f" />
+  <file path="DotNetBackEndService.Infrastructure/Repositories/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="33ff86b4-b6f3-4ff8-bb75-553ba02f9e4f" />
   <file path="DotNetBackEndService.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="DotNetBackEndService.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

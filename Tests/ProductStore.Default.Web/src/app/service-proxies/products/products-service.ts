@@ -29,14 +29,14 @@ export class ProductsService {
         retry(this.retries),
         map((response: string) => {
           return response.replace(/^["']|["']$/g, "");
-      }));
+        }));
   }
 
   public deleteProduct(id: string): Observable<void> {
     const url = `${this.baseUrl}api/products/${encodeURIComponent(id)}`;
     return this.httpClient.delete<void>(url)
       .pipe(
-        timeout(this.timeoutMs), 
+        timeout(this.timeoutMs),
         retry(this.retries)
       );
   }
@@ -49,7 +49,7 @@ export class ProductsService {
         retry(this.retries),
         map((response: ProductDto) => {
           return response;
-      }));
+        }));
   }
 
   public getProducts(query: GetProductsQuery): Observable<PagedResult<ProductDto>> {
@@ -57,8 +57,8 @@ export class ProductsService {
     let httpParams = new HttpParams()
       .set("pageNo", query.pageNo)
       .set("pageSize", query.pageSize);
-    
-    if(query.searchText != null) {
+
+    if (query.searchText != null) {
       httpParams = httpParams.set("searchText", query.searchText);
     }
     return this.httpClient.get<PagedResult<ProductDto>>(url, { params: httpParams })
@@ -67,14 +67,14 @@ export class ProductsService {
         retry(this.retries),
         map((response: PagedResult<ProductDto>) => {
           return response;
-      }));
+        }));
   }
 
   public updateProduct(command: UpdateProductCommand): Observable<void> {
     const url = `${this.baseUrl}api/products/${encodeURIComponent(command.id)}`;
     return this.httpClient.put<void>(url, command)
       .pipe(
-        timeout(this.timeoutMs), 
+        timeout(this.timeoutMs),
         retry(this.retries)
       );
   }

@@ -23,8 +23,8 @@
   <file path="src/intent/intent.decorators.ts" templateId="Intent.TypeScript.Weaving.Decorators.IntentDecorators" />
   <file path="src/main.ts" templateId="Intent.NodeJS.NestJS.Core.Main" />
   <file path="src/orm.config.ts" templateId="Intent.NodeJS.TypeORM.OrmConfig" />
-  <file path="src/services/dto/Integration/custom.dto.ts" templateId="Intent.NodeJS.NestJS.Controllers.DtoModel" />
-  <file path="src/services/integration.service.ts" templateId="Intent.NodeJS.NestJS.Controllers.Service" />
+  <file path="src/services/dto/Integration/custom.dto.ts" templateId="Intent.NodeJS.NestJS.Controllers.DtoModel" elementId="a218e281-3407-42a9-9165-6b3012000b92" />
+  <file path="src/services/integration.service.ts" templateId="Intent.NodeJS.NestJS.Controllers.Service" elementId="cf536ca1-687f-4c9c-8903-ee32ffaf93d7" />
   <file path="src/typeorm/basic-auditing-subscriber.ts" templateId="Intent.NodeJS.TypeORM.BasicAuditingSubscriber" />
   <file path="src/typeorm/typeorm-ex.decorator.ts" templateId="Intent.NodeJS.TypeORM.TypeOrmExDecorator" />
   <file path="src/typeorm/typeorm-ex.module.ts" templateId="Intent.NodeJS.TypeORM.TypeOrmExModule" />
@@ -32,7 +32,7 @@
   <file path="src/users/users.modules.ts" templateId="Intent.NodeJS.NestJS.Authentication.Users.UsersModule" />
   <file path="src/users/users.service.ts" templateId="Intent.NodeJS.NestJS.Authentication.Users.UsersService" />
   <file path="src/web/rest/controller.base.ts" templateId="Intent.NodeJS.NestJS.Controllers.ControllerBase" />
-  <file path="src/web/rest/integration.controller.ts" templateId="Intent.NodeJS.NestJS.Controllers.Controller" />
+  <file path="src/web/rest/integration.controller.ts" templateId="Intent.NodeJS.NestJS.Controllers.Controller" elementId="cf536ca1-687f-4c9c-8903-ee32ffaf93d7" />
   <file path="src/web/rest/json-response.ts" templateId="Intent.NodeJS.NestJS.Controllers.JsonResponse" />
   <file path="src/winston.config.ts" templateId="Intent.NestJS.Winston.WinstonOptions" />
   <file path="tsconfig.build.json" templateId="Intent.Modules.NestJS.Core.Templates.StaticContentTemplateRegistrations.StaticStaticContentTemplateRegistration" />
