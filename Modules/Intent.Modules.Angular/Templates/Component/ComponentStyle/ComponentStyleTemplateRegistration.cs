@@ -15,7 +15,7 @@ using Intent.Templates;
 namespace Intent.Modules.Angular.Templates.Component.ComponentStyle
 {
     [IntentManaged(Mode.Merge, Body = Mode.Merge, Signature = Mode.Fully)]
-    public class ComponentStyleTemplateRegistration : FilePerModelTemplateRegistration<ComponentModel>
+    public class ComponentStyleTemplateRegistration : FilePerModelTemplateRegistration<IUIElementModel>
     {
         private readonly IMetadataManager _metadataManager;
 
@@ -27,15 +27,17 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentStyle
         public override string TemplateId => ComponentStyleTemplate.TemplateId;
 
         [IntentManaged(Mode.Fully)]
-        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, ComponentModel model)
+        public override ITemplate CreateTemplateInstance(IOutputTarget outputTarget, IUIElementModel model)
         {
             return new ComponentStyleTemplate(outputTarget, model);
         }
 
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
-        public override IEnumerable<ComponentModel> GetModels(IApplication application)
+        public override IEnumerable<IUIElementModel> GetModels(IApplication application)
         {
-            return _metadataManager.UserInterface(application).GetComponentModels();
+            // Pages, Dialogs and Components all get the same files. In Modelers.UI 1.x Pages and Dialogs were Components;
+            // in 2.0 GetComponentModels() returns plain Components only.
+            return Api.UIElementModels.All(_metadataManager.UserInterface(application));
         }
     }
 }

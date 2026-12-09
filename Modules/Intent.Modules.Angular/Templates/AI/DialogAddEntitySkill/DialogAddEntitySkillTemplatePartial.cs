@@ -143,6 +143,7 @@ Buttons: Add only if `addX()` exists in TS. Remove only if `removeX()` exists in
 - **Component SCSS**: Add when sample uses component styling and global doesn't provide it
 - **Match sample layout visually**
 - **NEVER modify** `styles.scss`/`theme.scss` (add only if reusable across pages)
+- **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: Add-entity-dialog sample needs component SCSS for layout. Copy/adapt unless exact styles exist globally.
 
 ## Definition of Done

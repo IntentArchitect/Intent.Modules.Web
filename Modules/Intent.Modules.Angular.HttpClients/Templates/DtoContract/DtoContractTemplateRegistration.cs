@@ -50,9 +50,7 @@ namespace Intent.Modules.Angular.HttpClients.Templates.DtoContract
                 .ToHashSet());
 
             var referencedElementIds = _metadataManager
-                .GetServiceContractModels(
-                    application.Id,
-                    _metadataManager.UserInterface)
+                .GetAllServiceContractModels(application.Id, application)
                 .SelectMany(x => x.Operations)
                 .SelectMany(x => x.Parameters)
                 .Select(x => x.TypeReference.ElementId)

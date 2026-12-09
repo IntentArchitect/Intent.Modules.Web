@@ -42,7 +42,7 @@ namespace Intent.Modules.Angular.HttpClients.FactoryExtensions
             var templates = pagedResultTemplate?.ExecutionContext
                 .OutputTargets
                 .SelectMany(s => s.TemplateInstances)
-                .OfType<TypeScriptTemplateBase<Intent.Modelers.UI.Api.ComponentModel>>()
+                .OfType<TypeScriptTemplateBase<IUIElementModel>>() // the Page, Dialog and Component templates (Modelers.UI 2.0)
                 .Where(p => p.HasTypeResolver())
                 .ToArray();
             if (templates != null)

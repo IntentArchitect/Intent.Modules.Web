@@ -4,6 +4,7 @@ using System.Linq;
 using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modelers.UI.Api;
+using Intent.Modules.Angular.Api;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.Types.Api;
@@ -16,7 +17,7 @@ using Intent.Templates;
 namespace Intent.Modules.Angular.Templates.Component.ComponentHtml
 {
     [IntentManaged(Mode.Merge, Signature = Mode.Fully)]
-    partial class ComponentHtmlTemplate : IntentTemplateBase<ComponentModel>
+    partial class ComponentHtmlTemplate : IntentTemplateBase<IUIElementModel>
     {
         [IntentManaged(Mode.Fully)]
         public const string TemplateId = "Intent.Angular.Component.ComponentHtmlTemplate";
@@ -24,7 +25,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentHtml
         private string _content = string.Empty;
 
         [IntentManaged(Mode.Merge, Signature = Mode.Fully)]
-        public ComponentHtmlTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
+        public ComponentHtmlTemplate(IOutputTarget outputTarget, IUIElementModel model = null) : base(TemplateId, outputTarget, model)
         {
         }
 
@@ -32,11 +33,11 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentHtml
         {
             get
             {
-                if (Model.Name.EndsWith("Component", StringComparison.InvariantCultureIgnoreCase))
+                if (Model.InternalElement.Name.EndsWith("Component", StringComparison.InvariantCultureIgnoreCase))
                 {
-                    return Model.Name.Substring(0, Model.Name.Length - "Component".Length);
+                    return Model.InternalElement.Name.Substring(0, Model.InternalElement.Name.Length - "Component".Length);
                 }
-                return Model.Name;
+                return Model.InternalElement.Name;
             }
         }
 
@@ -54,7 +55,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentHtml
                 fileExtension: "html",
                 overwriteBehaviour: OverwriteBehaviour.OverwriteDisabled
             )
-            .WithAISummary("Implementation of the html for the " + Model.Name + " component/page.")
+            .WithAISummary("Implementation of the html for the " + Model.InternalElement.Name + " component/page.")
             .WithAIContext(
                 """
                 - Search for and use any appropriate skills when implementing or modiying this file. If you find a qualifying skill, you MUST follow its instructions, unless specifically instructed otherwise.

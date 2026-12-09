@@ -7,9 +7,8 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2025-11-07T08:38:18.7877752Z</updatedAt>
+      <updatedAt>2026-12-04T10:10:50.6099414Z</updatedAt>
       <deviationsHash>B9517574BC0790A2C5BF8F075604BCE0643E36B35B09E55E9C409246C57E4575</deviationsHash>
-      <fileHash>162202FC1835F04F57D2A3BA8AA77C5DC43CAA2A743E46C7F44983DF55CD59CF</fileHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#8d3160db-cfcb-45df-860f-00eba74fdcc2</correlationId>
@@ -17,9 +16,26 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2025-12-05T18:18:08.7830416Z</updatedAt>
+      <updatedAt>2026-12-04T10:10:50.6099747Z</updatedAt>
       <deviationsHash>2F06BF4126F88E5F66D31F78919DEB271252189852CB65E0BD7018605D3B9959</deviationsHash>
-      <fileHash>BF6D48F3012749B3C25CB27E536A8D5382DAB303101458168DA65E70762FC4B3</fileHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#0bda861d-04cb-44a0-b6a0-500fdf130ac1</correlationId>
+      <path>Intent.Modules.Angular/Templates/Component/LayoutRegionTypeScript/LayoutRegionTypeScriptTemplatePartial.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-04T10:11:28.3415692Z</updatedAt>
+      <deviationsHash>B6B5FCE6CA33B84B4ECA4E365E78BB90EB1CE9512C38063888BB40B84E7DFE5E</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#db08bc3b-72cf-4bc0-8396-f1c65e845d39</correlationId>
+      <path>Intent.Modules.Angular/Templates/Contract/Contract/ContractTemplatePartial.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-04T10:11:28.3415429Z</updatedAt>
+      <deviationsHash>25314AE0CE72CD6FBDFE8B7523122C014EF9993EF8F5B4CFDD93056E85CB3766</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#bb603edc-d1a0-4fbf-bf28-97b19d93a51c</correlationId>

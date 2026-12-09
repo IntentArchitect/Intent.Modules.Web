@@ -108,6 +108,7 @@ Add (conditional): Only if TS has add navigation method (e.g., `navigateToCustom
 - **Filter grid**: `.filter-grid-row-2` = 2 columns desktop (≥1024px), 1 column mobile
 - **Before omitting component SCSS**: Read `src/styles.scss` to verify
 - **NEVER modify** `styles.scss` or `theme.scss` (add only if reusable across pages)
+- **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 
 ## 5. Table Bindings
 

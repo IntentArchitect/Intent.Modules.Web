@@ -67,8 +67,11 @@ namespace Intent.Modules.Angular.FactoryExtensions
                     t.SetContent(GetLayoutStyleContent(t.LayoutName.ToLower()));
                 });
 
+            // A sample layout with Header, Sider or Footer Regions keeps the template's own shell, which places
+            // their components around the router outlet.
             application.FindTemplateInstances<LayoutComponentHtmlTemplate>(LayoutComponentHtmlTemplate.TemplateId)
                 .Where(t => sampleLayoutNames.Contains(t.LayoutName.ToLower()))
+                .Where(t => !Api.LayoutRegions.GeneratedOf(t.Model).Any(region => Api.LayoutRegions.CanonicalName(region) != Api.LayoutRegions.Profile))
                 .ToList()
                 .ForEach(t =>
                 {
@@ -102,7 +105,7 @@ namespace Intent.Modules.Angular.FactoryExtensions
         };
 
         private const string HomeDefaultStyle = @"// Default Home Component Styles. This can overridden or modified as needed manually or using AI
-@use '../../../styles.scss' as *;
+@use '../../../theme' as *;
 
 :host {
   display: block;
@@ -111,7 +114,7 @@ namespace Intent.Modules.Angular.FactoryExtensions
 }
 
 .home-container {
-  @extend .page-container;
+  @include page-container;
 }
 
 // Override icon badge with accent color
@@ -162,7 +165,7 @@ namespace Intent.Modules.Angular.FactoryExtensions
 
         private const string ExamplePageDefaultStyle = @"// Default Home Component Styles. This can overridden or modified as needed manually or using AI
 // Default Example Component Styles. This can overridden or modified as needed manually or using AI
-@use '../../../styles.scss' as *;
+@use '../../../theme' as *;
 
 :host {
   display: block;
@@ -171,7 +174,7 @@ namespace Intent.Modules.Angular.FactoryExtensions
 }
 
 .example-container {
-  @extend .page-container;
+  @include page-container;
 }
 
 // Override icon badge with accent color (same as home page)
@@ -182,7 +185,7 @@ namespace Intent.Modules.Angular.FactoryExtensions
 
 // Component-specific param display
 .param-display {
-  @extend .info-display;
+  @include info-display;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
@@ -294,7 +297,7 @@ namespace Intent.Modules.Angular.FactoryExtensions
 </div>";
 
         private const string MainLayoutDefaultStyle = @"// Default Layout Styles. This can overridden or modified as needed manually or using AI
-@use '../../../styles.scss' as *;
+@use '../../../theme' as *;
 
 :host {
   display: block;

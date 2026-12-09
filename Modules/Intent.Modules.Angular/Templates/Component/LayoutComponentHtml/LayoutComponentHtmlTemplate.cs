@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -22,7 +23,31 @@ namespace Intent.Modules.Angular.Templates.Component.LayoutComponentHtml
                 return _content;
             }
 
-            return @$"<!-- Replace this with your HTML template -->";
+            // Without a component library to lay it out, a Layout with Header, Sider or Footer Regions gets a plain
+            // shell composing their components around the router outlet. The file is once-off, so this is only
+            // written when the layout is first created.
+            var regions = Api.LayoutRegions.GeneratedOf(Model)
+                .Where(region => Api.LayoutRegions.CanonicalName(region) != Api.LayoutRegions.Profile)
+                .ToDictionary(Api.LayoutRegions.CanonicalName, Api.LayoutRegions.Selector);
+            if (regions.Count == 0)
+            {
+                return @$"<!-- Replace this with your HTML template -->";
+            }
+
+            string Tag(string region, string indent) => regions.TryGetValue(region, out var selector)
+                ? $"{indent}<{selector}></{selector}>{System.Environment.NewLine}"
+                : string.Empty;
+
+            return $"""
+                <div class="layout">
+                {Tag(Api.LayoutRegions.Header, "  ")}  <div class="layout-body">
+                {Tag(Api.LayoutRegions.Sider, "    ")}    <main class="layout-content">
+                      <router-outlet></router-outlet>
+                    </main>
+                  </div>
+                {Tag(Api.LayoutRegions.Footer, "  ")}</div>
+
+                """;
         }
     }
 }

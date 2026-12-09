@@ -128,6 +128,7 @@ Child collections (e.g., `addresses`, `phones`):
 - **Component SCSS**: Add for layout-specific styles (grid, address blocks, sections) when global doesn't provide it
 - **Match sample layout visually**
 - **NEVER modify** `styles.scss`/`theme.scss` (add only if reusable across pages)
+- **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: View-entity sample needs component SCSS for layout. Copy/adapt unless exact styles exist globally.
 
 ## Definition of Done
@@ -296,6 +297,7 @@ Do NOT modify or invent navigation methods.
 - **The generated page must visually match the sample layout**
 - **Add new utilities to `styles.scss`** only when reusable across multiple pages
 - **NEVER modify** existing styles in `styles.scss` or `theme.scss`—only add new ones
+- **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: The view-entity sample relies on component SCSS for layout. Copy/adapt sample SCSS unless those exact styles exist globally. Do not leave component SCSS empty if template uses classes that aren't confirmed global.
 
 ## 7. Mandatory: Verify DTO/Wrapper Shapes Before Template Binding

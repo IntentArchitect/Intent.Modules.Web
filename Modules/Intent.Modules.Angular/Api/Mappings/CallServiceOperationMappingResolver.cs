@@ -41,11 +41,13 @@ public class CallServiceOperationMappingResolver : IMappingTypeResolver
                 : new ObjectInitializationMapping(mappingModel, _template);
         }
         
-        if (
-            mappingModel.Model.TypeReference?.Element?.SpecializationType is "Command" or "DTO" or "Model Definition" &&
+        // Modelers.UI 2.0 renamed Model Definition to Contract, so match the Contract's type id rather than a name.
+        if ((mappingModel.Model.TypeReference?.Element?.SpecializationType is "Command" or "DTO" ||
+            mappingModel.Model.TypeReference?.Element?.SpecializationTypeId == ContractModel.SpecializationTypeId) &&
             mappingModel.Model.SpecializationType is not "Event Emitter")
         {
-            return (mappingModel.Model as IElement).ParentElement.AsComponentModel() is not null ?
+            // A property of the screen itself (Page, Dialog or Component) is assigned as a whole object.
+            return UIElementModels.IsScreen((mappingModel.Model as IElement)?.ParentElement) ?
                 new ObjectInitializationMapping(mappingModel, _template) :
                 new PropertyObjectInitializationMapping(mappingModel, _template);
         }

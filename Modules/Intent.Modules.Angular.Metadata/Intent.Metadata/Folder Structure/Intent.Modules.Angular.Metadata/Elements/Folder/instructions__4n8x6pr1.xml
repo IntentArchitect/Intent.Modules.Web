@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="9f7d5843-0369-4d1d-924b-3206af495b32" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>instructions</name>
+  <display>instructions</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>d5464250-c557-4dfc-aa5d-6a8ee07c2a30</parentFolderId>
+  <packageId>8e5c7d46-90fe-4828-b4cd-61e44c9b2a2c</packageId>
+  <packageName>${application.name}</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

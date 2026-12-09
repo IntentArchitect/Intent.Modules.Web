@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<managedFiles version="1" applicationId="c4f1e703-dab1-4ec1-be71-73843ef3a71d">
+  <file path="Intent.Modules.Angular.HttpClients/FactoryExtensions/PagedResultTypeSourceInstaller.cs" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Intent.Modules.Angular.HttpClients/Intent.Angular.HttpClients.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
+  <file path="Intent.Modules.Angular.HttpClients/Intent.Modules.Angular.HttpClients.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/DtoContract/DtoContractTemplatePartial.cs" deviationsHash="29174F972EF90126E8B988F1BA1CA03AE80BFB81703E0A3F855DF523BE9807CE" templateId="Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/DtoContract/DtoContractTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/EnumContract/EnumContractTemplatePartial.cs" deviationsHash="50934FB0CD27964E8359D98C5C34F2C570957BBB7EA039F6008D2395DD17228A" templateId="Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/EnumContract/EnumContractTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/HttpServiceProxy/HttpServiceProxyTemplatePartial.cs" deviationsHash="4B49A3CA7A703697D1D83774DBFC1F75A90E817F03FA517C0805490FAF8FAF74" templateId="Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/HttpServiceProxy/HttpServiceProxyTemplateRegistration.cs" deviationsHash="A9D313707BCAA7FDE5F9C93C9F89736C5517F6EA50808D8A25CAD4018DA7443A" templateId="Intent.ModuleBuilder.TemplateRegistration.FilePerModel" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/JsonResponse/JsonResponseTemplatePartial.cs" deviationsHash="724F1B4B5518F4BB8BB4824F9BA79FD85F8A72A56627FDF65E599A60A628B46B" templateId="Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/JsonResponse/JsonResponseTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/PagedResult/PagedResultTemplatePartial.cs" deviationsHash="CDAA6EDB44FBBD7A14B35F328A819A579242679886BF4B4D8007284B3B07083B" templateId="Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/PagedResult/PagedResultTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Intent.Modules.Angular.HttpClients/Templates/TemplateExtensions.cs" templateId="Intent.ModuleBuilder.Templates.TemplateExtensions" />
+  <file path="Intent.Modules.Angular.HttpClients/resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="Intent.Modules.Web.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
+</managedFiles>

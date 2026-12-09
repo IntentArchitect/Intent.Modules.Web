@@ -84,17 +84,13 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
             var primaryColor = application.Settings.GetAngularSettings().PrimaryColor().Value;
             var accentColor = application.Settings.GetAngularSettings().AccentColor().Value;
 
-            // if there is no existing content, then output the file as per the ThemeDefaultStyle
-            // with the themese selected
-            if (!template.TryGetExistingFileContent(out var existingFileContent))
-            {
-                template.SetContent(string.Format(ThemeDefaultStyle, primaryColor, accentColor));
-            }
-            else
-            {
-                var updatedContent = UpdatePaletteReferences(existingFileContent, primaryColor, accentColor);
-                template.SetContent(updatedContent);
-            }
+            // A new app gets ThemeDefaultStyle and an existing one keeps its own content; either way only the
+            // palette lines are set to the selected colours. (ThemeDefaultStyle has literal braces, so it must
+            // not go through string.Format.)
+            var content = template.TryGetExistingFileContent(out var existingFileContent)
+                ? existingFileContent
+                : ThemeDefaultStyle;
+            template.SetContent(UpdatePaletteReferences(content, primaryColor, accentColor));
         }
 
         private static string UpdatePaletteReferences(string content, string primaryColor, string accentColor)
@@ -108,7 +104,10 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
             return content;
         }
 
-        private const string ThemeDefaultStyle = @"@use '@angular/material' as mat;
+        private const string ThemeDefaultStyle = @"// Theme Variables - Material palette, Colors, Gradients, Shadows, Design Tokens and shared mixins
+// This file must not emit any CSS: component styles `@use` it (never styles.scss), so anything
+// it outputs would be duplicated into every component.
+@use '@angular/material' as mat;
 
 // Define your Material theme
 $my-primary: mat.m2-define-palette(mat.$m2-blue-palette);
@@ -134,6 +133,74 @@ $accent-dark: mat.m2-get-color-from-palette($my-accent, 700);
 $accent-light: mat.m2-get-color-from-palette($my-accent, 300);
 $warn-color: mat.m2-get-color-from-palette($my-warn, 500);
 $warn-light: mat.m2-get-color-from-palette($my-warn, 50);
+
+// Success and Text Colors
+$success-color: #00c853;
+$success-dark: #00a040;
+$text-primary: #333;
+$text-secondary: #555;
+$text-muted: #666;
+
+// Gradients
+$background-gradient: linear-gradient(135deg, #f5f5f5 0%, #e3f2fd 100%);
+$primary-gradient: linear-gradient(135deg, #{$primary-color} 0%, #{$primary-light} 100%);
+$primary-gradient-dark: linear-gradient(135deg, #{$primary-dark} 0%, #{$primary-color} 100%);
+$accent-gradient: linear-gradient(135deg, #{$accent-color} 0%, #{$accent-light} 100%);
+$accent-gradient-dark: linear-gradient(135deg, #{$accent-dark} 0%, #{$accent-color} 100%);
+$success-gradient: linear-gradient(135deg, #00c853 0%, #69f0ae 100%);
+$success-gradient-dark: linear-gradient(135deg, #00a040 0%, #00c853 100%);
+$info-gradient: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+$sidebar-gradient: linear-gradient(180deg, rgba(25, 118, 210, 0.03) 0%, rgba(66, 165, 245, 0.05) 100%);
+
+// Shadows
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 2px 8px rgba(0, 0, 0, 0.15);
+$shadow-primary: 0 8px 20px rgba(25, 118, 210, 0.3);
+$shadow-primary-md: 0 4px 12px rgba(25, 118, 210, 0.3);
+$shadow-primary-lg: 0 6px 16px rgba(25, 118, 210, 0.4);
+$shadow-accent-md: 0 4px 12px rgba(124, 77, 255, 0.3);
+$shadow-accent-lg: 0 6px 16px rgba(124, 77, 255, 0.4);
+$shadow-success-md: 0 4px 12px rgba(0, 200, 83, 0.3);
+$shadow-success-lg: 0 6px 16px rgba(0, 200, 83, 0.4);
+
+// Border radius
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+
+// Transitions
+$transition-fast: 0.2s;
+$transition-normal: 0.3s;
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 0.75rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-2xl: 3rem;
+
+// Shared mixins - `@include` these from component styles instead of `@extend`ing global classes
+@mixin page-container {
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: $background-gradient;
+  padding: 3rem 2rem 0;
+  overflow: hidden;
+}
+
+@mixin info-display {
+  background: $info-gradient;
+  border-left: 4px solid $primary-light;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 ";
 
 

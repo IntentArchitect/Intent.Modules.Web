@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="78e98384-6dc8-4b1d-82d5-f02668ba7313" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>instructions</name>
+  <display>instructions</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>ef0d6525-b31f-4ad3-b43d-21623f530074</parentFolderId>
+  <packageId>587580ea-aa28-49c1-88fc-5dbbe2df4f4a</packageId>
+  <packageName>Intent.Modules.Web</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements>
+    <childElement id="bf03fc30-c974-4bb8-b4e5-9cfbcd492fc3" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Modules.Common.CSharp.Templates.StaticContentTemplateRegistrations.AIInstructionsStaticContentTemplateRegistration</name>
+      <display>Intent.Modules.Common.CSharp.Templates.StaticContentTemplateRegistrations.AIInstructionsStaticContentTemplateRegistration</display>
+      <externalReference>Intent.Common.CSharp</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>78e98384-6dc8-4b1d-82d5-f02668ba7313</parentFolderId>
+      <packageId>587580ea-aa28-49c1-88fc-5dbbe2df4f4a</packageId>
+      <packageName>Intent.Modules.Web</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
+  </childElements>
+</class>

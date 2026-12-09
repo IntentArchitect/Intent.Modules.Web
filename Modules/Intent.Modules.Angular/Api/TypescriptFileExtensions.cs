@@ -1,7 +1,6 @@
-﻿using Intent.Exceptions;
+using Intent.Exceptions;
 using Intent.Metadata.Models;
 using Intent.Modelers.UI.Api;
-using Intent.Modelers.UI.Core.Api;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.TypeResolution;
@@ -88,8 +87,9 @@ public static class TypescriptFileExtensions
                 {
                     var before = defaultValue[..insertPos];
 
-                    // Trim trailing whitespace/newlines so the comma sits on the same line
-                    var trimmedBefore = before.TrimEnd();
+                    // Trim trailing whitespace/newlines so the comma sits on the same line. The first field is written
+                    // with a trailing comma (see above), so drop it too, or appending gives `null,,` and doesn't compile.
+                    var trimmedBefore = before.TrimEnd().TrimEnd(',').TrimEnd();
 
                     // Decide if we need a comma before the new line
                     var needsComma = !trimmedBefore.EndsWith('{');
@@ -110,12 +110,12 @@ public static class TypescriptFileExtensions
         }
     }
 
-    public static void InjectNullGuardChecks(this TypescriptMethod @method, ComponentModel model, IElementToElementMapping invocationMapping)
+    public static void InjectNullGuardChecks(this TypescriptMethod @method, IUIElementModel model, IElementToElementMapping invocationMapping)
     {
         // get the properties on the model which are nullable
-        var nullablePropertyElements = model.Properties.Where(p => p.TypeReference.IsNullable)
-                                       .Select(p => p.TypeReference.ElementId)
-                                       .ToList();
+        var nullablePropertyElements = model.GetProperties().Where(p => p.TypeReference.IsNullable)
+            .Select(p => p.TypeReference.ElementId)
+            .ToList();
 
         // get all the mapping elements
         var distinctSourceElements = invocationMapping.MappedEnds
@@ -135,7 +135,7 @@ public static class TypescriptFileExtensions
         // add the null guard
         foreach(var item in qualifyingItems )
         {
-            var property = model.Properties.First(m => m.TypeReference?.ElementId == item);
+            var property = model.GetProperties().First(m => m.TypeReference?.ElementId == item);
             var propertyName = property.Name.ToCamelCase(true);
 
             method.Statements.Add($@"if(!this.{propertyName}) {{
@@ -147,6 +147,15 @@ public static class TypescriptFileExtensions
         }
     }
 
+    // The "response" static element of the Call Service Response Mapping. Modelers.UI 2.0 defines the mapping per
+    // screen type, so a Component, a Page and a Dialog each have their own element for the same thing.
+    private static readonly HashSet<string> CallServiceResponseStaticElementIds =
+        [
+        "2f68b1a4-a523-4987-b3da-f35e6e8e146b", // Component
+        "616f2c2d-8bb0-4bfc-8833-30fa38c1f667", // Page
+        "bb0d8f94-05a0-4192-a882-4487c3a3a743"  // Dialog
+        ];
+
     public static IEnumerable<TypescriptStatement> GetCallServiceOperation(CallServiceOperationActionTargetEndModel serviceCall,
         TypescriptClassMappingManager mappingManager,
         string serviceName,
@@ -156,11 +165,13 @@ public static class TypescriptFileExtensions
         var result = new List<TypescriptStatement>();
         if (serviceCall.GetMapResponseMapping() != null)
         {
-            var responseStaticElementId = "2f68b1a4-a523-4987-b3da-f35e6e8e146b";
-            if (serviceCall.GetMapResponseMapping().MappedEnds.Count == 1 && serviceCall.GetMapResponseMapping().MappedEnds.Single().SourceElement.Id == responseStaticElementId)
+            if (serviceCall.GetMapResponseMapping().MappedEnds.Count == 1 && CallServiceResponseStaticElementIds.Contains(serviceCall.GetMapResponseMapping().MappedEnds.Single().SourceElement.Id))
             {
                 var variableName = serviceCall.TypeReference.Element.TypeReference.IsCollection ? serviceCall.TypeReference.Element.TypeReference.Element.Name.Pluralize().ToCamelCase(true) : serviceCall.TypeReference.Element.TypeReference.Element.Name.ToCamelCase(true);
-                mappingManager.SetFromReplacement(new StaticMetadata(responseStaticElementId), variableName);
+                foreach (var responseStaticElementId in CallServiceResponseStaticElementIds)
+                {
+                    mappingManager.SetFromReplacement(new StaticMetadata(responseStaticElementId), variableName);
+                }
 
                 var responseObject = serviceCall.GetMapResponseMapping().MappedEnds.Any() ? mappingManager.GenerateTargetStatementForMapping(serviceCall.GetMapResponseMapping(), serviceCall.GetMapResponseMapping().MappedEnds.Single()) : string.Empty;
                 var responseText = responseObject.GetText("");
@@ -181,7 +192,10 @@ public static class TypescriptFileExtensions
             }
             else
             {
-                mappingManager.SetFromReplacement(new StaticMetadata(responseStaticElementId), "data");
+                foreach (var responseStaticElementId in CallServiceResponseStaticElementIds)
+                {
+                    mappingManager.SetFromReplacement(new StaticMetadata(responseStaticElementId), "data");
+                }
                 var responses = mappingManager.GenerateUpdateStatements(serviceCall.GetMapResponseMapping());
 
                 var sb = new StringBuilder();

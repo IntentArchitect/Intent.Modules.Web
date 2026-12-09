@@ -1,0 +1,90 @@
+---
+uid: modules-web.intent-angular
+---
+
+# Intent.Angular
+
+This module generates an Angular application from the **User Interface** designer. Each Page, Dialog and Component generates a standalone Angular component (`.ts`, `.html` and `.scss`). The module also generates the application's routes, configuration, global styles, and the AI skills that help you implement each screen.
+
+Companion modules add to it:
+
+- **Intent.Angular.Components.Material** adds Angular Material, its theme and a toolbar and side menu layout.
+- **Intent.Angular.HttpClients** generates the services that call your backend and any external APIs modelled as Proxies.
+
+> ⚠️ **Upgrading from 5.x?** Version 6.0 is a breaking release built on Intent.Modelers.UI 2.0. Read [Upgrading to 6.0](#upgrading-to-60) before you update.
+
+## Component Operation Bodies
+
+A Component Operation's body is generated only when all of it can be. Otherwise, writing the body is left to you or to the AI. That happens when the operation:
+
+- invokes another operation without an Invocation mapping,
+- calls a Proxy Operation,
+- calls a backend operation without an Invocation mapping,
+- navigates or shows a dialog,
+- or returns a value.
+
+The services such an operation uses are still injected, along with `Router` when it navigates. An operation that calls a service keeps its `isLoading` and `serviceErrors` fields. The method gets `@IntentIgnoreBody()` and starts empty, or throws when it returns a value. `ngOnInit` keeps its reading of route and query parameters.
+
+An operation whose actions all have mappings is generated in full, as before.
+
+## Styles
+
+`theme.scss` holds the palette, the design tokens and the `page-container` and `info-display` mixins. It emits no CSS. `styles.scss` holds the global styles and, with Angular Material, the Material theme.
+
+A component's `.scss` file imports only `theme.scss`:
+
+```scss
+@use '../../../theme' as *;
+
+.home-container {
+  @include page-container;
+}
+```
+
+Never `@use` `styles.scss` from a component. Doing so copies all the global styles, and with Angular Material the whole Material theme, into that component, and production builds then fail their budgets. Put new shared tokens and mixins in `theme.scss`. Put new global classes in `styles.scss`, and use them from templates by class name.
+
+## Upgrading to 6.0
+
+Version 6.0, together with Intent.Angular.Components.Material 2.0 and Intent.Angular.HttpClients 2.0, is built on Intent.Modelers.UI 2.0. In that version a screen is its own **Page**, **Dialog** or **Component** element, and the Component View tree is gone. It requires Intent Architect 5.1.0 or later. The [Intent.Modelers.UI](https://docs.intentarchitect.com/articles/modules-common/intent-modelers-ui/intent-modelers-ui.html#upgrading-from-1x) documentation describes everything the designer converts. This section covers what the upgrade means for an Angular application.
+
+### Before you upgrade
+
+Commit your application, so you can review what the update changes.
+
+### Update the modules
+
+Update Intent.Angular to 6.0. Also update Intent.Angular.Components.Material to 2.0 and Intent.Angular.HttpClients to 2.0 if you have them. Then run the Software Factory and review its changes before you apply them. Each screen keeps generating the same files at the same paths.
+
+### Check the converted model
+
+- **Model Definitions become Contracts.** A Contract has properties only, so it is generated as an interface. A Model Definition that had constructors or operations was generated as a class, and is now generated as an interface.
+- **Navigation must target a Page.** A Navigation to a Dialog or a Component now reports an error. Open a Dialog with **Show Dialog** instead, and place a Component inside another element with **Composition**.
+- **Layout regions.** For a Layout with **Header**, **Sider**, **Footer** or **Profile** Regions, a component is created for each of those regions. An existing layout's HTML is never rewritten, so add the region selectors (for example `<app-main-header>`) to it where you want them.
+- **Dialog data with Angular Material.** With Intent.Angular.Components.Material, dialog data injection (`MAT_DIALOG_DATA`) now applies only to a Dialog, or to a Component that a Show Dialog association targets. Previously, every Component that wasn't a page got it.
+
+### Remove Intent.Modelers.UI.Core
+
+A new application doesn't use Intent.Modelers.UI.Core. If your application already has it, updating moves it to its 2.0 version, so that leftover 1.x elements keep a definition. You can uninstall it once nothing in your model still relies on it. Before you uninstall it, clear the following, or the designer reports errors afterwards:
+
+1. Delete the **Component Views** and **View Bindings**. Modelers.UI 2.0 doesn't use them.
+2. Re-type each Property typed as a backend **Command** or **Query** to a Contract or DTO with the same fields. Modelers.UI 2.0 doesn't accept a Command or a Query as a Property's type.
+3. Delete any **Constructor** left in a Contract by a converted Model Definition.
+4. Keep Intent.Modelers.UI.Core installed while any of your Navigations or Show Dialogs has a mapping you still need to edit. Only Intent.Modelers.UI.Core defines those mappings.
+
+### Expect these changes in the generated code
+
+- **Some operation bodies are handed over to you.** See [Component Operation Bodies](#component-operation-bodies). An operation that already exists in your code keeps its current body, including any edits. The method keeps its `@IntentMerge()` decorator, because the Software Factory doesn't change an existing decorator. Change it to `@IntentIgnoreBody()` to make the hand-over explicit. Otherwise, the body is generated again if the operation later becomes fully mapped.
+- **Check operations that navigate, show a dialog or invoke another operation.** Previously, the parts of an operation that could be generated were generated and the rest were silently left out, so these bodies may be incomplete.
+- **The production bundle budget is raised.** `angular.json` is regenerated with an `initial` budget of 1 MB (warning) and 1.5 MB (error).
+
+### Fix component styles
+
+In earlier versions, component styles imported `styles.scss`, which breaks the rule in [Styles](#styles). `styles.scss`, `theme.scss` and the sample page and layout styles are written only once, so an existing application keeps its current styles. If `ng build` reports a component style over its budget, fix it by hand:
+
+1. With Intent.Angular.Components.Material, move the design tokens (`$success-color` through `$spacing-2xl`) from `styles.scss` into `theme.scss`. In those tokens, drop the `theme.` prefix on the colours they use (`#{theme.$primary-color}` becomes `#{$primary-color}`). Without Material, the tokens are already in `theme.scss`, so skip this step.
+2. Add `@mixin page-container { … }` and `@mixin info-display { … }` to `theme.scss`. Give each the rules of the `.page-container` or `.info-display` class, without any `theme.` prefix. Then make those classes `@include` the mixins.
+3. In `styles.scss`, import the theme with `@use './theme' as *;`, and remove `@forward 'theme.scss';` if it's there. With Material, also drop every remaining `theme.` prefix in `styles.scss` (`theme.$my-theme` becomes `$my-theme`, `theme.$primary-color` becomes `$primary-color`, and so on). Otherwise Sass reports `There is no module with the namespace "theme"`.
+4. In each component `.scss` file:
+   - Replace `@use '../../../styles.scss' as *;`, and any `@use '../../../theme' as theme;`, with `@use '../../../theme' as *;`.
+   - Drop the `theme.` prefixes.
+   - Replace `@extend .page-container;` with `@include page-container;`, and `@extend .info-display;` with `@include info-display;`.

@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using Intent.Engine;
 using Intent.Modelers.UI.Api;
+using Intent.Modules.Angular.Templates.Component.LayoutComponentHtml;
+using Intent.Modules.Angular.Templates.Component.LayoutRegionTypeScript;
 using Intent.Modules.Angular.Templates.Shared.IntentDecorators;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
@@ -56,6 +58,7 @@ namespace Intent.Modules.Angular.Templates.Component.LayoutComponentTypescript
                     file.AddImport("IntentMerge", this.GetRelativePath(intentDecoratorTemplate));
 
                     var @class = file.Classes.First(c => c.Name == $"{LayoutName}Layout");
+                    AddReferencedRegionComponents(file);
                     _additionalImports.Insert(0, "RouterLink");
                     _additionalImports.Insert(0, "RouterOutlet");
 
@@ -113,6 +116,39 @@ namespace Intent.Modules.Angular.Templates.Component.LayoutComponentTypescript
         public void AddImports(string imports)
         {
             _additionalImports.Add(imports);
+        }
+
+        /// <summary>
+        /// Imports the Layout's region components (see <see cref="LayoutRegionTypeScriptTemplate"/>) that its HTML
+        /// uses. The layout HTML is once-off, so this reads the file on disk when there is one and the HTML about to
+        /// be created otherwise: an existing layout whose HTML doesn't place a region yet doesn't import it.
+        /// </summary>
+        private void AddReferencedRegionComponents(TypescriptFile file)
+        {
+            var regions = Api.LayoutRegions.GeneratedOf(Model).ToList();
+            if (regions.Count == 0 ||
+                !TryGetTemplate<LayoutComponentHtmlTemplate>(LayoutComponentHtmlTemplate.TemplateId, Model, out var htmlTemplate))
+            {
+                return;
+            }
+
+            var html = htmlTemplate.TryGetExistingFileContent(out var existing) ? existing : htmlTemplate.TransformText();
+            foreach (var region in regions)
+            {
+                // Check the HTML before looking the region's template up: looking it up makes it a dependency of this
+                // file, which imports it whether or not the layout uses it (a Profile sits in the Header, not here).
+                if (!html.Contains($"<{Api.LayoutRegions.Selector(region)}", StringComparison.Ordinal) ||
+                    !TryGetTemplate<LayoutRegionTypeScriptTemplate>(LayoutRegionTypeScriptTemplate.TemplateId, region, out var regionTemplate))
+                {
+                    continue;
+                }
+
+                file.AddImport(regionTemplate.ClassName, this.GetRelativePath(regionTemplate));
+                if (!_additionalImports.Contains(regionTemplate.ClassName))
+                {
+                    _additionalImports.Add(regionTemplate.ClassName);
+                }
+            }
         }
     }
 }
