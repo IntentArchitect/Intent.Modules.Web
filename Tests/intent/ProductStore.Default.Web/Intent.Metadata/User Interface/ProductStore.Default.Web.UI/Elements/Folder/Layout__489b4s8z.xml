@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f940c03d-c678-42df-9caf-ea30e07730bf" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Layout</name>
+  <display>Layout</display>
+  <externalReference>c8a397ff-98e6-4179-9e81-632e74d7b303</externalReference>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>61f5fb35-a1d5-438f-b656-48b773285c1e</parentFolderId>
+  <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+  <packageName>ProductStore.Default.Web.UI</packageName>
+</class>

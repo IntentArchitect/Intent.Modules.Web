@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="57b479be-ea9d-4094-86ec-d670cf5c0faf" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Pages</name>
+  <display>Pages</display>
+  <externalReference>b7b548eb-a3b3-44a2-910f-bb0b7de52667</externalReference>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>c2c6894d-0770-4499-bc20-e426379aabe1</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+</class>

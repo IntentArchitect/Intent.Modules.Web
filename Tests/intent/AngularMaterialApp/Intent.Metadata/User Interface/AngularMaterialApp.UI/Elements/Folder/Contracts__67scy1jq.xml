@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c301735a-9954-4b36-9558-bb1e53bca0ee" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Contracts</name>
+  <display>Contracts</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>c2c6894d-0770-4499-bc20-e426379aabe1</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+</class>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4026396e-aab6-45c6-b3d1-4c07ae280d77" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Header</name>
+  <display>Header</display>
+  <order>0</order>
+  <parentFolderId>b14b2ff9-5dc7-472a-ab11-cb88d2ed1032</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+</class>

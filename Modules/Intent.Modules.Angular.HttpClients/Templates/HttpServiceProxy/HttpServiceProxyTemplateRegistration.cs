@@ -37,9 +37,7 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
         [IntentManaged(Mode.Merge, Body = Mode.Ignore, Signature = Mode.Fully)]
         public override IEnumerable<IServiceProxyModel> GetModels(IApplication application)
         {
-            return _metadataManager.GetServiceProxyModels(
-                application.Id,
-                _metadataManager.UserInterface);
+            return _metadataManager.GetAllServiceProxyModels(application.Id, application);
         }
     }
 }

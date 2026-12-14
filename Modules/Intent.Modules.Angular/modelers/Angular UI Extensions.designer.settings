@@ -3,19 +3,37 @@
   <id>8d5ad9bc-b284-4836-b608-2f7893f05470</id>
   <name>Angular UI Extensions</name>
   <rules>### Angular Modeling Rules
-1. When creating AI tasks for a grid/list/search page, all fields specified to be rendered in the grid/table, should be human readable (no Ids), unless specifically told otherwise
-2. When create grid/list/search page, you MUST confirm with the user if the page should be navigable from the main menu or not.
-3. You must NEVER try model individual items on the page (e.g. Tables, buttons etc). The modelling is just for intent, and not details.
-4. ALWAYS set the route to a valid value (non-blank) unless specifically told otherwise. If unsure of a valid route, always ask the user.
-5. Navigation between pages should AWLAYS be modelled in both directions unless explicitly told otherwise. This does NOT apply when navigating from the main layout, this should always be one-directional
-6.  Related entities
-When a command has a SomethingId property, always add a call from the page to a query returning SomethingDto[*] (prefer GetSomethingsQuery; fallback to GetSomethingTypesQuery), unless the user says the value is not user-selectable. If unsure, confirm with the user whether the property is a lookup that requires user selection or a hidden field that gets set to a default value.</rules>
+1. Model each screen as the element type that matches how it is reached: a **Page** for a screen with its own URL (navigated to, or on the main menu), a **Dialog** for a screen opened over another one with Show Dialog, and a **Component** only for a reusable part composed into another screen. Navigation must target a Page.
+2. ALWAYS set a Page's Route to a valid, non-blank value unless specifically told otherwise. If unsure of a valid route, always ask the user. (A Page with no Route is routed at its name in kebab-case.)
+3. When creating AI tasks for a grid/list/search page, all fields specified to be rendered in the grid/table should be human readable (no Ids), unless specifically told otherwise.
+4. When creating a grid/list/search page, you MUST confirm with the user if the page should be navigable from the main menu or not.
+5. You must NEVER try to model individual items on a screen (e.g. tables, buttons etc). The modelling is just for intent, and not details.
+6. Navigation between pages should ALWAYS be modelled in both directions unless explicitly told otherwise. This does NOT apply when navigating from a Layout, which should always be one-directional.
+7. Related entities: when a command has a SomethingId property, always add a call from the screen to a query returning SomethingDto[*] (prefer GetSomethingsQuery; fallback to GetSomethingTypesQuery), unless the user says the value is not user-selectable. If unsure, confirm with the user whether the property is a lookup that requires user selection or a hidden field that gets set to a default value.
+8. To call a service modelled in this solution, use Call Service to its operation. To call an external HTTP API, model a **Proxy** with a Base URL, and give each Proxy Operation an HTTP Request (Verb and Route). A parameter named in the Route goes in the route, any other scalar goes on the query string, and one Contract can be the body of a POST, PUT or PATCH. Contracts a Proxy Operation uses must live in a folder or the package, not inside a screen. Never mix operations that call the backend with HTTP Request operations in one Proxy.
+9. A Layout's Regions become Angular components only when named **Header**, **Sider**, **Footer** or **Profile**. The page body is the layout's router outlet, so it needs no Region.</rules>
   <designerReferences />
   <packageSettings />
   <packageExtensions />
   <elementSettings />
   <elementExtensions>
     <elementExtension type="Component" typeId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b">
+      <mappingSettings />
+      <macros>
+        <macro trigger="on-created">
+          <script>createElement("Component Operation", "ngOnInit", element.id);</script>
+        </macro>
+      </macros>
+    </elementExtension>
+    <elementExtension type="Dialog" typeId="bc977ede-0660-4fa1-ae56-bac572b2808a">
+      <mappingSettings />
+      <macros>
+        <macro trigger="on-created">
+          <script>createElement("Component Operation", "ngOnInit", element.id);</script>
+        </macro>
+      </macros>
+    </elementExtension>
+    <elementExtension type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
       <mappingSettings />
       <macros>
         <macro trigger="on-created">

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="fc949eda-35d3-45ad-b997-296ecb6b7733" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Body</name>
+  <display>Body</display>
+  <order>2</order>
+  <parentFolderId>e9a70747-9862-441b-9211-aa30e1283c15</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+</class>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<association id="719ccf19-c949-40ba-9a79-b535bdd704b3">
+  <sourceEnd id="3cc57b43-0eb1-46fc-8856-c3c7bf7ff16e" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+    <display>: GetProductById</display>
+    <order>0</order>
+    <typeReference id="111d36b7-2c5d-4b31-bdea-af2d6b8bb251">
+      <typeId>879ff1ef-685e-4f43-a759-e0edd0f85081</typeId>
+      <isNavigable>false</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>AngularAppCQRS.UI</typePackageName>
+      <typePackageId>2f554248-0cba-4543-bb70-00ac850dc428</typePackageId>
+      <stereotypes />
+      <genericTypeParameters />
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </sourceEnd>
+  <targetEnd id="719ccf19-c949-40ba-9a79-b535bdd704b3" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+    <name>GetProductByIdQuery</name>
+    <display>[call] Products.GetProductByIdQuery: ProductDto</display>
+    <order>1</order>
+    <traits>
+      <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+    </traits>
+    <typeReference id="7ca27e84-ef6a-4851-b442-c80ad2609f2e">
+      <typeId>b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9</typeId>
+      <isNavigable>true</isNavigable>
+      <isNullable>false</isNullable>
+      <isCollection>false</isCollection>
+      <isRequired>true</isRequired>
+      <typePackageName>DotNetBackEndService.Services</typePackageName>
+      <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+      <stereotypes />
+      <genericTypeParameters />
+    </typeReference>
+    <stereotypes />
+    <metadata />
+    <childElements />
+  </targetEnd>
+  <associationType>Call Service Operation Action</associationType>
+  <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+  <stereotypes />
+</association>

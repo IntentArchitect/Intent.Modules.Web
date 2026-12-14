@@ -5,7 +5,7 @@ applyTo:
   - "**/*.component.html"
   - "**/*.component.ts"
   - "**/*.component.scss"
-contentHash: 7A274219C6A518C7ED869766B42F77E688C1699201B1B636B8F2202DEEA3C13E
+contentHash: 8A3EF4C2574C03638EC701D292CC7FE4249310EC5A43BC84F42FEB196AA7E822
 ---
 ## Role and Context
 
@@ -15,9 +15,10 @@ You are a senior Angular engineer. Build modern Angular Material UIs that compil
 
 ### Styling
 
-- Prefer existing global styles from `styles.scss` and theme variables from `theme.scss`.
+- Prefer existing global classes from `styles.scss` (used by class name in templates) and tokens/mixins from `theme.scss`.
+- A component `.scss` must NEVER `@use` `styles.scss`: that copies all global and Material theme CSS into the component and breaks the `anyComponentStyle` budget. It may `@use` only `theme.scss` (e.g. `@use '../../../theme' as *;`), which emits no CSS, and should `@include` its mixins rather than `@extend` global classes.
 - Keep component `.scss` files minimal and component-specific.
-- You may add new utilities/patterns to `styles.scss` and new variables to `theme.scss` if needed.
+- You may add new global classes to `styles.scss`, and new shared tokens or mixins (never CSS rules) to `theme.scss`, if needed.
 - Do not modify or override existing styles, classes, or theme values.
 
 ### File Safety
@@ -59,8 +60,7 @@ When modifying an existing chained method statement (fluent API), any newly adde
 Rule:
 
 - If you add a new call in an existing chain (e.g. adding next: inside `subscribe({...}`) is not a new invocation, but adding `.pipe(...)`, `.subscribe(...)`, `.catchError(...)`, `.tap(...)`, etc. is), then insert `// @IntentIgnore` immediately before the newly-added chained invocation line.
-
-Examples
+  Examples
 
 Adding a new chained call (`.pipe(...)`)
 
@@ -151,4 +151,5 @@ Use `mat-datepicker` for dates, `mat-slide-toggle` or `mat-checkbox` for boolean
 - [ ] No comments were added.
 - [ ] Existing styles in `styles.scss` and `theme.scss` were not changed.
 - [ ] Component `.scss` remains minimal and component-specific.
+- [ ] Component `.scss` does not `@use` `styles.scss` (only `theme.scss`).
 - [ ] Forms are validated for create, save, and update flows.

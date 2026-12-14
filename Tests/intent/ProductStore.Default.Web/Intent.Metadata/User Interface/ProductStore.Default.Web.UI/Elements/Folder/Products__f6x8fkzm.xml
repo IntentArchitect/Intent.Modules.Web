@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c73553bf-236e-4879-beeb-db50e55ece66" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Products</name>
+  <display>Products</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>61f5fb35-a1d5-438f-b656-48b773285c1e</parentFolderId>
+  <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+  <packageName>ProductStore.Default.Web.UI</packageName>
+</class>

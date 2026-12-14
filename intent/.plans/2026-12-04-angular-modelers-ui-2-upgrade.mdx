@@ -1,0 +1,399 @@
+# Port the Angular modules to Intent.Modelers.UI 2.0
+
+## Context
+
+Intent.Modelers.UI 2.0 (and Intent.Modelers.UI.Core 2.0) changed how screens are modelled:
+- A screen is now its own **Page**, **Dialog** or **Component** element instead of a Component with a `Page`/`Dialog` stereotype.
+- The **Component View** tree and the Layout Header/Sider/Body/Footer types left Modelers.UI.
+- A layout's regions are now plain **Region** elements, told apart only by name.
+- **Model Definition** became **Contract**, which has properties only.
+- The designer gained new element types, including **Proxy** / **Proxy Operation**.
+
+The Blazor modules in `Intent.Modules.NET` were already ported (commits `a9ce99c7b3` "Blazor 3.0 line on Modelers.UI 2.0" and `69ceb23d33`). This plan does the same for the Angular modules and brings them level with what Blazor generates from the 2.0 model.
+
+**Worked example.** A user with an Angular 5.x application updates Intent.Angular. Modelers.UI 2.0 comes with it and converts their `ProductList` Component, which carries `Page(Route=products)`, into a `ProductList` **Page** with the same id. The next Software Factory run then works like this:
+- `product-list.component.ts/.html/.scss` are generated at the same paths, under the same template ids, with the same content. `app.routes.ts` still registers `products`.
+- They add a `WeatherApi` **Proxy** with Base URL `https://api.weather.example/`, and a `GetForecast` Proxy Operation with HTTP Request `GET forecast/{city}`. Intent generates a `WeatherApi` Angular service with `getForecast(city)` and a `weatherApiConfig.baseUrl` environment entry.
+- Their `ProductList.loadWeather` operation calls `GetForecast`. `WeatherApi` is injected into the component, and `loadWeather` is generated as `@IntentIgnoreBody()` with an empty body, ready for them or the AI to write.
+
+### Scope and versions
+
+| Module | Today | After |
+| --- | --- | --- |
+| Intent.Modelers.UI (in `D:\Dev\Intent.Modules`) | 2.0.0-pre.1 | **2.0.0-pre.2**: only its Material interoperability rule changes |
+| Intent.Angular | 5.1.1, Modelers.UI 1.1.5 | **6.0.0-pre.0** |
+| Intent.Angular.Components.Material | 1.0.1, Modelers.UI 1.1.5 + UI.Core 1.0.4 | **2.0.0-pre.0** |
+| Intent.Angular.HttpClients | 1.0.1, Modelers.UI 1.1.5 | **2.0.0-pre.0**, with UI 2.0 Proxies |
+| Intent.AI.Angular | 1.0.1-beta.1 | unchanged: legacy module |
+| `Intent.Modules.Angular.Common` | dead code, not in the `.sln` | unchanged |
+
+All three Angular modules move to `Intent.Modelers.UI 2.0.0-pre.2` (NuGet `Intent.Modules.Modelers.UI 2.0.0-pre.2`) and to supported client range `[5.1.0-a, 6.0.0-a)`, which is Modelers.UI 2.0's floor.
+
+<Callout id="versions-fixed" tone="decision" title="Modelers.UI decides which Angular versions an upgrade installs">
+
+Modelers.UI 2.0's `.imodspec` interoperability rules force-install the Angular modules they detect:
+- Today they name **Intent.Angular `6.0.0-pre.0`**, which this plan keeps, and **Intent.Angular.Components.Material `1.0.2-pre.0`**, which this plan changes to **`2.0.0-pre.0`**.
+- The rule lives in `D:\Dev\Intent.Modules\Modules\Intent.Modules.Modelers.UI\Intent.Modelers.UI.imodspec`. pre.1 may already be on the module server, so the change ships as **Modelers.UI 2.0.0-pre.2**, and the Angular modules depend on pre.2.
+- Intent.Angular.HttpClients has no rule, so it is updated by hand, the same as Blazor.HttpClients.
+
+</Callout>
+
+<Callout id="no-ui-core" tone="decision" title="No Angular module depends on Intent.Modelers.UI.Core">
+
+This matches Blazor. UI.Core holds the legacy 1.x patterns (Component Views, view controls, View Binding, typed Layout Header/Sider), so it is kept only for backwards compatibility and is never installed by default:
+
+- **No `.imodspec` dependency on UI.Core** in Intent.Angular, Components.Material or HttpClients. Material's `Intent.Modelers.UI.Core 1.0.4` dependency is removed.
+- **No module code references `Intent.Modelers.UI.Core.Api`.** The two `using` lines in `TypescriptFileExtensions.cs` and `AITasksFactoryExtension.cs` only resolved against the local `ShowDialogModel.cs` copy, and both go with it.
+- **No module's own application installs UI.Core.** It is uninstalled from the Components.Material and Intent.Modules.Angular.Metadata applications. The Software Factory derives `.imodspec` dependencies from what a module's application has installed, so the dependency would come back otherwise. The UI.Core package references in their `pkg.config` files go too.
+- **The install seed doesn't need it**, because it no longer carries Component Views or View Binding mappings.
+- **For backwards compatibility only**, Intent.Angular's `.imodspec` gets the same `<interoperability>` rule Blazor has: `detect Intent.Modelers.UI.Core`, which installs `2.0.0-pre.0`. An existing app that already has UI.Core moves to the 2.0 version, so its leftover View Binding mappings keep a definition. A new app never gets it.
+
+</Callout>
+
+### What Angular generates from the 2.0 model, aligned with Blazor
+
+The rule is: **if Blazor generates a type or scaffolding from a 2.0 element, Angular does too.** A survey of the five Blazor modules after the port gives this list:
+
+| 2.0 element | Blazor | Angular after this plan |
+| --- | --- | --- |
+| Page / Dialog / Component | screen files | component ts/html/scss (existing templates) |
+| Layout | layout files | layout ts/html/scss (existing templates) |
+| **Region** named Header / Sider / Footer / Profile on a Layout | once-off region components composed into MainLayout | **new**: once-off region components composed into the layout |
+| **Contract** in a folder or package | its own type file | **new**: standalone Contract interface file |
+| Contract nested in a screen | inside the screen's code-behind | inside the component `.ts` (existing) |
+| **Proxy / Proxy Operation** | HTTP client + DI + `Urls:{Proxy}` config | **new**: Angular HTTP service + environment config |
+| Call Service to a Proxy Operation | inject client, hand body over | inject service, hand body over |
+| Composition | one AI-context line | one AI-context line |
+| Store, View Model, UI Service, Utility, Behaviour, Background Process, App Event; Uses, Publishes, Subscribes; `Implementation` stereotype; Regions on screens | **nothing** | **nothing**: aligned |
+
+<Callout id="deferred" tone="info" title="Deliberately deferred">
+
+**Security generation** (`Secured` / `Unsecured` into route guards or `canActivate`). Angular has never generated it, and its only helpers are dead code that this plan deletes.
+
+</Callout>
+
+## Approach
+
+The 1.x API maps onto 2.0 like this, following the Blazor port:
+
+```mermaid
+flowchart LR
+  subgraph old["Modelers.UI 1.x"]
+    C1["Component + Page stereotype"]
+    C2["Component + Dialog stereotype"]
+    C3["Component"]
+    L1["Layout Header/Sider/Body/Footer"]
+    M1["Model Definition"]
+    V1["Component View"]
+  end
+  subgraph new["Modelers.UI 2.0"]
+    P["Page"]
+    D["Dialog"]
+    C["Component"]
+    R["Region, by name"]
+    K["Contract, properties only"]
+    X["UI.Core only, ignored"]
+  end
+  C1 --> P
+  C2 --> D
+  C3 --> C
+  L1 --> R
+  M1 --> K
+  V1 --> X
+  classDef gone fill:#fde2e1,color:#7a1f1a,stroke:#c0392b
+  classDef kept fill:#e3f2e6,color:#1e5631,stroke:#2e7d32
+  class C1,C2,C3,L1,M1,V1 gone
+  class P,D,C,R,K kept
+```
+
+### 1. Screens: one template per file kind over `IUIElementModel`
+
+`ComponentTypeScriptTemplate`, `ComponentHtmlTemplate` and `ComponentStyleTemplate` keep their template ids:
+- Their Model Type changes from the `Component` lookup type to the custom type `IUIElementModel`.
+- Each registers over `GetPageModels()` + `GetDialogModels()` + `GetComponentModels()`.
+
+This is the same approach Blazor took for `RazorComponentStyleTemplate`. It means an upgraded application's files keep their names, paths and template ids, so nothing gets deleted and recreated. `IUIElementModel` has no members, so a small helper reads Properties, Operations and Contracts from the concrete type.
+
+**Routes.** A Page's route comes from `page.GetPage().Route()`. When it is empty (2.0 no longer gives a new Page a default route), the route falls back to the Page name in kebab-case. Navigation must target a **Page**. Navigating to a Dialog or Component raises an `ElementException` that says so.
+
+<Callout id="contract-classes" tone="warning" title="Model Definitions with constructors or operations become interfaces">
+
+The Angular TS template today emits a **class** for a Model Definition that has constructors or operations, and an **interface** otherwise. A Contract has properties only, so every Contract becomes an interface. The designer leaves the old constructors and operations behind as orphans with no definition. This matches Blazor's decision. AngularAppCQRS's `CreateProductModel` and `UpdateProductModel` have neither, so their output does not change.
+
+</Callout>
+
+<Callout id="dialog-detection" tone="warning" title="Material's dialog detection narrows on purpose">
+
+In 1.x, `DialogBindingExtension` treated **every non-page component** as a dialog and injected `MAT_DIALOG_DATA` / `MatDialogRef` whenever it had Bindable or Route Parameter properties. In 2.0 it applies to a **Dialog**, or to a **Component that a Show Dialog association targets**. The second case covers 1.x models that opened plain Components as dialogs without the Dialog stereotype, which the migration leaves as Components. An embedded Component that is never opened as a dialog no longer gets dialog injection. That was arguably a bug.
+
+</Callout>
+
+### 2. Standalone Contracts
+
+Today a Model Definition only ever exists inside the component `.ts`. In 2.0 a Contract can live in a folder or the package, and a Proxy Operation's parameters and return types can be Contracts. Blazor gives such a Contract its own file, and so will Angular:
+
+- A new Intent.Angular `ContractTemplate` (Typescript File Template, File Per Model, Model Type `Contract`) emits `export interface {Name} { ... }`.
+- It registers for every Contract whose parent is **not** a Page, Dialog or Component.
+- Its file is `{name-kebab}.ts` under the Contract's kebab-cased folder path in `src/app`, the same path scheme the component templates use.
+- The component TS template and HttpClients' `HttpServiceProxy` resolve these Contracts by adding it as a type source. HttpClients does this by template-id string, as it already does for its other templates, so HttpClients gets no project dependency on Intent.Angular.
+- A nested Contract stays inside its screen's `.ts` (the existing `AddContracts` path).
+
+### 3. UI 2.0 Proxies in Intent.Angular.HttpClients
+
+This is a near line-for-line port of Blazor.HttpClients 5.0's `ModelersUiProxyHelpers` / `ModelersUiProxyModel`, adapted to Angular's local `IServiceProxyModel` / `IServiceContractModel`. Each Proxy is wrapped so the **existing** `HttpServiceProxy`, `DtoContract` and `JsonResponse` templates generate it unchanged.
+
+```mermaid
+flowchart TD
+  UI["User Interface designer"] --> PX["Proxy"]
+  PX --> PO1["Proxy Operation, calls backend"]
+  PX --> PO2["Proxy Operation, HTTP Request"]
+  PO1 -->|"renamed backend endpoint"| W["ModelersUiProxyModel"]
+  PO2 -->|"endpoint built from Verb and Route"| W
+  SP["Service Proxies designer"] --> All["GetAllServiceProxyModels"]
+  IMP["Implicit Call Service proxies"] --> All
+  W --> All
+  All --> T["HttpServiceProxy template"]
+  T --> ENV["environment config"]
+  CT["ContractTemplate"] -.->|"type source"| T
+  classDef new fill:#e3f0fb,color:#0d3c61,stroke:#1565c0
+  class W,All,CT new
+```
+
+**The Proxy model:**
+- A Proxy Operation that **calls a backend operation** reuses that operation's HTTP endpoint, renamed to the Proxy Operation's name.
+- A Proxy Operation with **HTTP Request** gets an endpoint built from its Verb and Route:
+  - A parameter named in the route goes in the route.
+  - Any other scalar goes on the query string.
+  - One Contract or DTO goes in the body, on POST, PUT or PATCH only.
+- A Proxy that mixes the two kinds raises an `ElementException`. A Proxy Operation that does neither is left out.
+- These are the same rules and the same error messages Blazor uses.
+- Contracts used by a Proxy Operation must be standalone. One nested in a screen raises an error telling the user to move it to a folder or the package.
+
+**Configuration:**
+- An external Proxy gets its own environment entry, `{proxyCamel}Config`, defaulting `baseUrl` to the Base URL with a trailing `/`.
+- A backend-calling Proxy takes its package and URL from its first endpoint, not from the Proxy itself. This avoids Blazor's F27 bug, where the front end's own UI package gave the front end's own URL.
+
+**The caller (component TS):** a Call Service whose target is a Proxy Operation injects the Proxy's service (resolved by Proxy id) and **hands the whole method body over**, as Blazor does:
+- The method gets `@IntentIgnoreBody()` from the existing Intent decorators file.
+- The body starts empty, or `throw new Error('Not implemented')` when the method returns a value.
+- The handover covers the whole body: none of the operation's other actions are generated alongside it.
+
+<Callout id="handover-scope" tone="warning" title="Handover applies to Proxy calls only">
+
+This brings in Angular's first handed-over body. The rule is deliberately narrow: only an operation that calls a Proxy Operation is handed over. Every other Call Service, Navigation and Show Dialog body is generated exactly as today. Once a body is handed over, `@IntentIgnoreBody()` keeps it on later runs, even if the Proxy call is removed from the model. This matches Blazor's "Bodies you already own are kept".
+
+</Callout>
+
+### 4. Layout regions
+
+This follows Blazor's `LayoutRegions` scheme. For each Region on a **Layout** named `Header`, `Sider`, `Footer` or `Profile` (case ignored), Intent.Angular generates a **once-off** (`OverwriteDisabled`) region component:
+- **Files:** `{layout}-{region}.component.ts/.html/.scss` in the layout's folder, with class `{Layout}{Region}Component` and selector `app-{layout}-{region}`.
+- **Header** shows the app name, and its `app-{layout}-profile` when a Profile Region exists.
+- **Sider** shows a nav list of the Layout's Navigation targets.
+- **Footer** and **Profile** are placeholders.
+- **Body** has no component. It is the layout's `<router-outlet>`, as Blazor's `@Body` is.
+
+Only Regions on Layouts count. A Region on a Page, Dialog or Component generates nothing, as in Blazor.
+
+The layout's own HTML (`LayoutComponentHtmlTemplate`, already `OverwriteDisabled`) composes the region selectors around `<router-outlet>` when it is **first** created. If Material is installed, its `SampleFileConfiguration` places them inside its toolbar/sidenav shell, the way `MudBlazorInstaller` does for Mud. Without Material, Intent.Angular writes a plain fallback shell.
+
+<Callout id="regions-existing" tone="warning" title="Existing layouts are untouched">
+
+The layout HTML is never rewritten. An upgraded app whose 1.x Layout had Header/Sider children (now Regions) gets the new region component files, but its existing layout HTML does not reference them until the developer adds the selectors. The upgrade note says so. Today's seed and AngularAppCQRS have no Layout children, so nothing changes for them.
+
+</Callout>
+
+### 5. Composition AI context
+
+`AITasksFactoryExtension` adds Blazor's line `"{Screen} is composed of the {Component} component."` for each Composition association. The rest of the Navigation, Show Dialog and Call Service context is ported to the new types.
+
+## Model changes
+
+All changes are in the **Module Builder** designer of each module's own application.
+
+- **Intent.Modelers.UI** (repository `D:\Dev\Intent.Modules`, application owning `Intent.Modelers.UI`):
+  - Version 2.0.0-pre.2.
+  - The `.imodspec` interoperability rule `detect Intent.Angular.Components.Material` installs `2.0.0-pre.0`.
+  - Release-note entry.
+- **Angular** application (Intent.Angular):
+  - Install `Intent.Modelers.UI 2.0.0-pre.2` (today 1.1.5, `includeAssets="none"`). Template Model Types are stored by element-type id and resolve against what is installed.
+  - <ModelRef application="Angular" name="ComponentTypeScriptTemplate" designer="Module Builder" />, `ComponentHtmlTemplate`, `ComponentStyleTemplate`: Template Settings **Source** changes from `Lookup Type (Component)` to **`Custom Type`** with **Model Name `IUIElementModel`**. Template ids stay the same.
+  - **New templates:**
+    - `ContractTemplate`: Typescript File Template, File Per Model, lookup type **Contract**.
+    - `LayoutRegionTypeScriptTemplate`: Typescript File Template, File Per Model, lookup type **Region**.
+    - `LayoutRegionHtmlTemplate` and `LayoutRegionStyleTemplate`: File Templates, File Per Model, lookup type **Region**.
+  - <ModelRef application="Angular" name="Component Extension" designer="Module Builder" /> (On Created adds `ngOnInit`): add a matching **Page Extension** and **Dialog Extension** with the same On Created script.
+  - **Angular UI Extensions** designer settings: reword the AI modelling rules to cover Pages, Dialogs, Components, Proxies and Layout Region names.
+  - Version 6.0.0-pre.0.
+- **Angular.Components.Material** application:
+  - Modelers.UI to 2.0.0-pre.2, Intent.Angular to 6.0.0-pre.0.
+  - **Uninstall Intent.Modelers.UI.Core** and remove its package reference.
+  - Delete the stale, unshipped User Interface package (`Angular.Components.Material.UI`).
+  - Version **2.0.0-pre.0**.
+- **Angular.HttpClients** application: Modelers.UI to 2.0.0-pre.2. Version 2.0.0-pre.0.
+- **Intent.Modules.Angular.Metadata** application (where the install seed is authored):
+  - Upgrade Modelers.UI and UI.Core to 2.0, and let the migration convert `Home` and `ExamplePage` to Pages.
+  - Delete their `[view]` Component Views and View Binding mappings, then **uninstall UI.Core** and drop its designer and package references.
+  - UI.Core stays installed only until the views are deleted, because removing it first would leave mappings with no definition.
+
+## Code changes
+
+**Intent.Modules.Modelers.UI** (`D:\Dev\Intent.Modules`): `.csproj` `<Version>` 2.0.0-pre.2. Build, then publish the module and the `Intent.Modules.Modelers.UI` NuGet package so the Angular projects can restore it.
+
+**Intent.Modules.Angular**
+- `Intent.Modules.Angular.csproj`: `Intent.Modules.Modelers.UI` **2.0.0-pre.2**. Bump the SDK only if NU1605 requires it. Add `GlobalUsings.cs` with `global using Intent.Modules.Modelers.UI.Api;`.
+- New `Api/UIElementModels.cs`:
+  - `All(IDesigner)` returns Pages + Dialogs + Components.
+  - `GetProperties` / `GetOperations` / `GetContracts(this IUIElementModel)`.
+  - `GetAngularRoute(PageModel)` returns the Route, or the kebab-case name when the Route is empty.
+- New `Api/LayoutRegions.cs`: `Named` / `Of`, ported from Blazor. Header, Sider, Body, Footer and Profile, case ignored, Layouts only.
+- Component registrations (TS, Html, Style): use `UIElementModels.All(...)`.
+- `ComponentTypeScriptTemplatePartial.cs`:
+  - Base `TypeScriptTemplateBase<IUIElementModel>`, with members read through the helper.
+  - `AddModelDefinitions` becomes `AddContracts`: nested Contracts only, interface only.
+  - `ContractTemplate` added as a type source.
+  - Navigation uses `IsPageModel()` / `AsPageModel()`. `ConfigureOnInitOperation` and the `ComponentCreatedEvent` publish use `Model is PageModel`.
+  - **Proxy Operation call:** before reading the Invocation mapping, detect `ProxyOperationModel.SpecializationTypeId`, inject the Proxy's service by Proxy id (template id `Intent.Angular.HttpClients.HttpServiceProxy`), and hand the body over with `@IntentIgnoreBody()`. This also fixes today's NullReferenceException when a Call Service has no Invocation mapping.
+- New `Templates/Contract/*`: registration over `GetContractModels()` where the parent is not a screen. The partial emits an interface with nullable-aware property types.
+- New `Templates/Component/LayoutRegion*/*`:
+  - Registrations over `LayoutRegions.Named(...)` for Header, Sider, Footer and Profile.
+  - Partials write the once-off scaffold described above.
+- `LayoutComponentHtmlTemplatePartial.cs`: on first creation, if no content was set, write a fallback shell with the region selectors around `<router-outlet>`. `LayoutComponentTypescriptTemplatePartial.cs` imports the region components it references.
+- `AngularEvents.cs`: `ComponentCreatedEvent.Model` becomes `PageModel`. `AppRoutesTemplatePartial.cs` follows.
+- `Api/TypescriptFileExtensions.cs`:
+  - `InjectNullGuardChecks` takes `IUIElementModel`.
+  - The Call Service response static element check accepts the three 2.0 ids: Component `2f68b1a4…`, Page `616f2c2d…`, Dialog `bb0d8f94…`.
+- `Api/Mappings/CallServiceOperationMappingResolver.cs`:
+  - Replace the `"Model Definition"` name check with an id check against `ContractModel.SpecializationTypeId`.
+  - Replace `ParentElement.AsComponentModel()` with a Page/Dialog/Component parent check.
+- `FactoryExtensions/AITasksFactoryExtension.cs`:
+  - Model type becomes `IUIElementModel`, and the navigation checks accept Page/Dialog/Component.
+  - Show Dialog targets come from Modelers.UI's `ShowDialogTargets`.
+  - Add the Composition context line.
+- **Delete:**
+  - `Api/ShowDialogModel.cs`: a local copy of UI.Core 1.x's, which now clashes with Modelers.UI 2.0's own.
+  - `Api/ComponentModelStereotypeExentions.cs` and `Api/SecuredHelper.cs`: dead.
+  - `Templates/Component/LayoutItemExtensions.cs`: unused, built on the removed Layout Header/Sider/Footer types.
+- `resources/ui.installation.config` (new-app seed):
+  - `Home` and `ExamplePage` become `type="Page"` `typeId="52a93994-676d-4eee-af93-8ec3522a2684"`, keeping their ids, Page stereotype, `ngOnInit` and `Title` property.
+  - Drop the `[view]` Component Views and View Binding mappings.
+- `Intent.Angular.imodspec`:
+  - Version 6.0.0-pre.0, with `Intent.Modelers.UI` 2.0.0-pre.2 and client range `[5.1.0-a, 6.0.0-a)`.
+  - Material interoperability rule raised to `2.0.0-pre.0`.
+  - New backwards-compatibility rule `detect Intent.Modelers.UI.Core`, which installs `2.0.0-pre.0`.
+  - The new templates are registered.
+- `release-notes.md` 6.0.0, with an "Upgrading" note covering:
+  - Commit first.
+  - Keep UI.Core only if the app already has it, then remove the leftover Component Views and View Bindings.
+  - A Model Definition class becomes a Contract interface.
+  - Navigation must target Pages.
+  - Region components are scaffolded but existing layout HTML isn't rewired.
+  - Material's dialog detection is narrower.
+
+**Intent.Modules.Angular.Components.Material**
+- `.csproj`: the NuGet `Intent.Modules.Angular 5.1.0` becomes a **`ProjectReference`** to `..\Intent.Modules.Angular`, as MudBlazor does for Blazor.
+- `FactoryExtensions/DialogBindingExtension.cs`: target Dialogs and Show Dialog-targeted Components, and read properties through the helper.
+- `FactoryExtensions/SampleFileConfiguration.cs`: when the layout has Header, Sider or Footer Regions, the toolbar/sidenav sample hosts their selectors instead of the inline sample content.
+- `.imodspec`:
+  - Version **2.0.0-pre.0**.
+  - Dependencies `Intent.Angular 6.0.0-pre.0` and `Intent.Modelers.UI 2.0.0-pre.2`; **no** UI.Core.
+  - Client range `[5.1.0-a, 6.0.0-a)`.
+- `release-notes.md` 2.0.0.
+
+**Intent.Modules.Angular.HttpClients**
+- `.csproj`: `Intent.Modules.Modelers.UI` 2.0.0-pre.2, plus an SDK bump if NU1605 requires it. Add `GlobalUsings.cs` for the new `Api` namespace.
+- New `Api/ModelersUiProxyHelpers.cs` and `Api/ModelersUiProxyModel.cs`:
+  - `GetAllServiceProxyModels` / `GetAllServiceContractModels`.
+  - `RenamedHttpEndpointModel`, `ProxyOperationHttpEndpointModel`, `ProxyOperationHttpInputModel`.
+  - The route, query and body rules, the mixing error and the nested-Contract error.
+  - Ported from Blazor onto Angular's local interfaces, using `context.TryGetHttpEndpoint` from Metadata.WebApi 4.7.21.
+- Registrations `HttpServiceProxy`, `DtoContract` and `JsonResponse` (run condition) switch to the `GetAll*` helpers.
+- `Templates/HttpServiceProxy/HttpServiceProxyTemplatePartial.cs`:
+  - Add a **PATCH** case. Today only GET, POST, PUT and DELETE are handled, and anything else throws.
+  - Add `ContractTemplate` as a type source.
+  - External proxies use `{proxyCamel}Config` with the Base URL as default. Backend Proxies take their package from the first endpoint.
+  - Match endpoints by instance, not `InternalElement.Id`. Two Proxy Operations calling the same backend operation share that id and would make `.Single(...)` throw.
+- `Templates/Helper/ServiceProxyHelper.cs`: the implicit-proxy scan skips a Call Service whose source is a Proxy Operation (`240c07ea…`).
+- `FactoryExtensions/PagedResultTypeSourceInstaller.cs`: filter `TypeScriptTemplateBase<IUIElementModel>`.
+- `.imodspec`:
+  - Version 2.0.0-pre.0.
+  - `Intent.Modelers.UI` 2.0.0-pre.2, keeping `Intent.Modelers.UI.ServiceProxies`.
+  - Client range `[5.1.0-a, 6.0.0-a)`.
+- `release-notes.md` 2.0.0, documenting Proxies: both kinds, the parameter-placement rules, config keys and the handed-over caller.
+
+<Callout id="iscomponent-trap" tone="warning" title="IsComponentModel / GetComponentModels still compile">
+
+Both still exist in 2.0 but quietly stop matching Pages and Dialogs. Blazor nearly lost `Home.razor.css` this way. During implementation, grep all three modules for `ComponentModel`, `IsComponentModel` and `GetComponentModels` and check every hit, not just those the compiler reports.
+
+</Callout>
+
+## Steps
+
+1. **Modelers.UI 2.0.0-pre.2** (in `D:\Dev\Intent.Modules`): change the Material rule, bump the version, build, and publish the module and its NuGet package. Commit it in that repository.
+2. **Upgrade the Module Builder applications** (Angular, Material, HttpClients) to Modelers.UI 2.0.0-pre.2. For Material, also take Intent.Angular to 6.0.0-pre.0, delete the stale User Interface package, and uninstall UI.Core.
+3. **Model the Angular templates:** retarget the three Component templates to `IUIElementModel`, add `ContractTemplate` and the three LayoutRegion templates, add the Page and Dialog extensions, reword the AI rules, and set the versions.
+4. **Run the Software Factory** on the three module applications and apply it.
+5. **Port Intent.Modules.Angular:** helpers, screen templates, routes and events, mapping resolver, Proxy-call handover, AI context, and the deletions.
+6. **Implement the new Angular templates:** Contract, the Layout regions, and the layout fallback shell.
+7. **Port Material:** the ProjectReference, `DialogBindingExtension`, and the region-aware sample layout.
+8. **HttpClients Proxies:** the Proxy model and helpers, the `GetAll*` switch, PATCH, config, the endpoint matching fix, and the implicit-proxy skip.
+9. **Refresh the install seed** through Intent.Modules.Angular.Metadata and `resources/ui.installation.config`.
+10. **Build** `Modules/Intent.Modules.Web.sln`, then do the `IsComponentModel` / `GetComponentModels` sweep.
+11. **Upgrade AngularAppCQRS** to the new modules:
+    - Remove the leftover Component Views and View Bindings, and run the Software Factory.
+    - Then **add test coverage**: a backend-calling Proxy, an external Proxy (GET with a route and query parameter, POST with a standalone Contract body), a component operation calling each, a Dialog with a Bindable property, and a Layout `Header`/`Sider` Region pair on a second layout.
+    - Run the Software Factory again.
+12. **Release notes** for all four modules.
+
+## Critical files / elements
+
+- `D:\Dev\Intent.Modules\Modules\Intent.Modules.Modelers.UI\Intent.Modelers.UI.imodspec`: the Material interoperability rule
+- Module Builder `ComponentTypeScriptTemplate`, `ComponentHtmlTemplate`, `ComponentStyleTemplate`, `Component Extension` in the Angular application, plus the new Contract and LayoutRegion templates
+- <FileRef path="Modules/Intent.Modules.Angular/Templates/Component/ComponentTypeScript/ComponentTypeScriptTemplatePartial.cs" />: screens, navigation, the Proxy-call handover
+- <FileRef path="Modules/Intent.Modules.Angular/Api/Mappings/CallServiceOperationMappingResolver.cs" />
+- <FileRef path="Modules/Intent.Modules.Angular/Api/TypescriptFileExtensions.cs" />
+- <FileRef path="Modules/Intent.Modules.Angular/FactoryExtensions/AITasksFactoryExtension.cs" />
+- <FileRef path="Modules/Intent.Modules.Angular/Templates/Component/LayoutComponentHtml/LayoutComponentHtmlTemplatePartial.cs" />
+- <FileRef path="Modules/Intent.Modules.Angular/resources/ui.installation.config" />: the new-app seed
+- <FileRef path="Modules/Intent.Modules.Angular.Components.Material/FactoryExtensions/DialogBindingExtension.cs" /> and `SampleFileConfiguration.cs`
+- <FileRef path="Modules/Intent.Modules.Angular.HttpClients/Templates/HttpServiceProxy/HttpServiceProxyTemplatePartial.cs" />, `Templates/Helper/ServiceProxyHelper.cs`, `FactoryExtensions/PagedResultTypeSourceInstaller.cs`
+- Reference port in `D:\Dev\Intent.Modules.NET`:
+  - `Modules/Intent.Modules.Blazor.HttpClients/Api/ModelersUiProxyHelpers.cs` and `ModelersUiProxyModel.cs`
+  - `Modules/Intent.Modules.Blazor/Api/LayoutRegions.cs` and `RazorFileExtensions.cs`
+  - `Modules/Intent.Modules.Blazor.Components.MudBlazor/FactoryExtensions/MudBlazorInstaller.cs`
+
+## Verification
+
+- **Build:** `Modules/Intent.Modules.Web.sln` builds with no errors, and the three `.imod` files come out at 6.0.0-pre.0, 2.0.0-pre.0 and 2.0.0-pre.0. Modelers.UI 2.0.0-pre.2 builds, and its `.imodspec` installs Material 2.0.0-pre.0.
+- **No UI.Core dependency:** no Angular `.imodspec` lists `Intent.Modelers.UI.Core` under `<dependencies>`, the module C# never mentions it, and a new Angular + Material app has no UI.Core installed.
+- **Software Factory on the module applications:** it applies cleanly, and a second run reports no changes.
+- **AngularAppCQRS, upgrade only** (before the new coverage is added):
+  - The designer validates clean.
+  - The Software Factory makes **no changes** under `Tests/AngularAppCQRS/src/app/pages/*` or `layout/main`.
+  - `npm run build` passes.
+- **AngularAppCQRS, new coverage:**
+  - The backend Proxy's service calls the backend's routes.
+  - The external Proxy's service puts the scalar on the query string, fills the route parameter, and sends the Contract as the POST body. `environment.ts` gains `{proxy}Config.baseUrl` from the Base URL.
+  - The calling component injects the Proxy service, and its operation is `@IntentIgnoreBody()` with an empty body that survives a re-run.
+  - The standalone Contract gets its own `.ts`.
+  - The Dialog gets `MAT_DIALOG_DATA`.
+  - The second layout gets `-header` / `-sider` components referenced from its new HTML.
+  - `npm run build` passes.
+- **Negative checks:**
+  - A Proxy that mixes both kinds of operation, a GET with a Contract parameter, and a nested Contract used by a Proxy each raise their error.
+  - A Navigation to a Component raises the "must target a Page" error.
+  - A Page with no Route is routed at its kebab-case name.
+- **Seed check:** a new Angular application created in a scratch solution starts with `Home` and `ExamplePage` as Pages, validates clean, and builds.
+
+## Open questions resolved
+
+- **Q:** HttpClients scope? **A:** Include Modelers.UI 2.0 Proxy / Proxy Operation support, mirroring Blazor.HttpClients 5.0.
+- **Q:** What should a component generate when it calls a Proxy Operation? **A:** Inject the Proxy's service and hand the body over, like Blazor.
+- **Q:** What about the new 2.0 element types? **A:** Align with Blazor. Generate what Blazor generates (standalone Contracts, Layout region scaffolding, Proxy clients, the Composition AI line) and nothing for the types Blazor ignores.
+- **Q:** Scaffold Layout region components? **A:** Yes, like Blazor.
+- **Q:** One template per file kind for screens, or separate ones? **A:** One per file kind with Model Type `IUIElementModel`, keeping template ids.
+- **Q:** What happens to a Page with no Route? **A:** Fall back to its name in kebab-case.
+- **Q:** Port Intent.AI.Angular? **A:** No. It is a legacy module and is left as it is.
+- **Q:** Should Components.Material keep UI.Core? **A:** No. No Angular module depends on UI.Core; it is kept for backwards compatibility only, through Intent.Angular's interoperability rule.
+- **Q:** What version should Components.Material get? **A:** 2.0.0-pre.0, which means changing Modelers.UI's interoperability rule and releasing it as 2.0.0-pre.2.
+- **Q:** Security? **A:** Deferred.

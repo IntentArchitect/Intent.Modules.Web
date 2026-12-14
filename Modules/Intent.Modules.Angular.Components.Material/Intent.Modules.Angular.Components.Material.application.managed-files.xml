@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<managedFiles version="1" applicationId="a3066354-0476-489c-8c80-5ff85e2fc776">
+  <file path=".agents/instructions/csharp-guidelines.md" templateId="Intent.Modules.Common.CSharp.Templates.StaticContentTemplateRegistrations.AIInstructionsStaticContentTemplateRegistration" />
+  <file path="Intent.Modules.Angular.Components.Material/FactoryExtensions/DialogBindingExtension.cs" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Intent.Modules.Angular.Components.Material/FactoryExtensions/MaterialConfiguration.cs" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Intent.Modules.Angular.Components.Material/FactoryExtensions/SampleFileConfiguration.cs" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="Intent.Modules.Angular.Components.Material/Intent.Angular.Components.Material.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
+  <file path="Intent.Modules.Angular.Components.Material/Intent.Modules.Angular.Components.Material.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Intent.Modules.Angular.Components.Material/Settings/ModuleSettingsExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
+  <file path="Intent.Modules.Angular.Components.Material/resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="Intent.Modules.Web.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
+</managedFiles>

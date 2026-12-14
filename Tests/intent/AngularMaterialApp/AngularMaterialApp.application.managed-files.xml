@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<managedFiles version="1" applicationId="4a869601-37c4-4a39-9a7c-7f488981c030">
+  <file path=".agents/instructions/angular-component-general.instructions.md" templateId="Intent.Angular.AI.GeneralAngularComponentInstructionsTemplate" />
+  <file path=".agents/skills/angular-dialog-adding-entity/SKILL.md" templateId="Intent.Angular.AI.DialogAddEntitySkillTemplate" />
+  <file path=".agents/skills/angular-dialog-adding-entity/add-entity-dialog-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-adding-entity/add-entity-dialog-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-adding-entity/add-entity-dialog-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-editing-entity/SKILL.md" templateId="Intent.Angular.AI.DialogEditEntitySkillTemplate" />
+  <file path=".agents/skills/angular-dialog-editing-entity/edit-entity-dialog-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-editing-entity/edit-entity-dialog-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-editing-entity/edit-entity-dialog-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-layout-application-shell/SKILL.md" templateId="Intent.Angular.AI.LayoutShellSkillTemplate" />
+  <file path=".agents/skills/angular-layout-application-shell/main-layout-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-layout-application-shell/main-layout-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-layout-application-shell/main-layout-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-adding-entity/SKILL.md" templateId="Intent.Angular.AI.PageAddEntitySkillTemplate" />
+  <file path=".agents/skills/angular-page-adding-entity/add-entity-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-adding-entity/add-entity-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-adding-entity/add-entity-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-editing-entity/SKILL.md" templateId="Intent.Angular.AI.PageEditEntitySkillTemplate" />
+  <file path=".agents/skills/angular-page-editing-entity/edit-entity-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-editing-entity/edit-entity-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-editing-entity/edit-entity-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/SKILL.md" templateId="Intent.Angular.AI.PageSearchEntitySkillTemplate" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-delete-dialog.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-delete-dialog.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-viewing-entity/SKILL.md" templateId="Intent.Angular.AI.PageViewEntitySkillTemplate" />
+  <file path=".agents/skills/angular-page-viewing-entity/view-entity-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-viewing-entity/view-entity-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-viewing-entity/view-entity-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".editorconfig" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path=".gitignore" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path=".vscode/extensions.json" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path=".vscode/launch.json" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path=".vscode/tasks.json" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path="README.md" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path="angular.json" templateId="Intent.Angular.Core.AngularDotJsonFileTemplate" />
+  <file path="package.json" templateId="Intent.Npm.PackageJsonFile" />
+  <file path="public/favicon.ico" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path="src/app/app.config.ts" templateId="Intent.Angular.Core.AppConfig" />
+  <file path="src/app/app.routes.ts" templateId="Intent.Angular.Core.AppRoutes" />
+  <file path="src/app/contracts/new-product.ts" templateId="Intent.Angular.Contract.Contract" elementId="3c71cc99-d5d0-40ae-9545-b34fb9545f9e" />
+  <file path="src/app/contracts/note-request.ts" templateId="Intent.Angular.Contract.Contract" elementId="3aa4104b-c10a-4324-8715-182475bb14fd" />
+  <file path="src/app/contracts/note.ts" templateId="Intent.Angular.Contract.Contract" elementId="ff87c33b-fe07-4ecb-a6d0-c0c3ca7d5179" />
+  <file path="src/app/contracts/weather-forecast.ts" templateId="Intent.Angular.Contract.Contract" elementId="f6114688-696c-4c62-93d8-06fc78805ece" />
+  <file path="src/app/intent/intent.decorators.ts" templateId="Intent.Angular.Shared.IntentDecorators" />
+  <file path="src/app/layout/main/main-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="a2a4f308-8a67-4be9-9dfd-7b9338d00476" />
+  <file path="src/app/layout/main/main-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="a2a4f308-8a67-4be9-9dfd-7b9338d00476" />
+  <file path="src/app/layout/main/main-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="a2a4f308-8a67-4be9-9dfd-7b9338d00476" />
+  <file path="src/app/layout/main/main-profile.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="97bc6803-0db5-4991-a183-44795e1dd2b8" />
+  <file path="src/app/layout/main/main-profile.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="97bc6803-0db5-4991-a183-44795e1dd2b8" />
+  <file path="src/app/layout/main/main-profile.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="97bc6803-0db5-4991-a183-44795e1dd2b8" />
+  <file path="src/app/layout/main/main-sider.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="72e79ce6-7d15-4af3-99d9-50a71354c7a9" />
+  <file path="src/app/layout/main/main-sider.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="72e79ce6-7d15-4af3-99d9-50a71354c7a9" />
+  <file path="src/app/layout/main/main-sider.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="72e79ce6-7d15-4af3-99d9-50a71354c7a9" />
+  <file path="src/app/layout/main/main.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" elementId="bd380d16-a4f8-4819-9e32-35281b478eee" />
+  <file path="src/app/layout/main/main.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" elementId="bd380d16-a4f8-4819-9e32-35281b478eee" />
+  <file path="src/app/layout/main/main.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" elementId="bd380d16-a4f8-4819-9e32-35281b478eee" />
+  <file path="src/app/layout/portal/portal-footer.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="ed33540f-925d-4dde-8900-9c6b746b6183" />
+  <file path="src/app/layout/portal/portal-footer.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="ed33540f-925d-4dde-8900-9c6b746b6183" />
+  <file path="src/app/layout/portal/portal-footer.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="ed33540f-925d-4dde-8900-9c6b746b6183" />
+  <file path="src/app/layout/portal/portal-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="9e30e6f9-fe6d-4302-ae9a-64a262002660" />
+  <file path="src/app/layout/portal/portal-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="9e30e6f9-fe6d-4302-ae9a-64a262002660" />
+  <file path="src/app/layout/portal/portal-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="9e30e6f9-fe6d-4302-ae9a-64a262002660" />
+  <file path="src/app/layout/portal/portal.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" elementId="e9a70747-9862-441b-9211-aa30e1283c15" />
+  <file path="src/app/layout/portal/portal.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" elementId="e9a70747-9862-441b-9211-aa30e1283c15" />
+  <file path="src/app/layout/portal/portal.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" elementId="e9a70747-9862-441b-9211-aa30e1283c15" />
+  <file path="src/app/pages/example-page/example-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="a5972061-18fe-49d8-b04f-dfec64ba02d7" />
+  <file path="src/app/pages/example-page/example-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="a5972061-18fe-49d8-b04f-dfec64ba02d7" />
+  <file path="src/app/pages/example-page/example-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="a5972061-18fe-49d8-b04f-dfec64ba02d7" />
+  <file path="src/app/pages/home/home.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="290f4c0d-c1b5-460f-bba3-0a80f794a3cf" />
+  <file path="src/app/pages/home/home.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="290f4c0d-c1b5-460f-bba3-0a80f794a3cf" />
+  <file path="src/app/pages/home/home.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="290f4c0d-c1b5-460f-bba3-0a80f794a3cf" />
+  <file path="src/app/products/about-page/about-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="b85b3dad-48aa-4752-83b5-9b1472057972" />
+  <file path="src/app/products/about-page/about-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="b85b3dad-48aa-4752-83b5-9b1472057972" />
+  <file path="src/app/products/about-page/about-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="b85b3dad-48aa-4752-83b5-9b1472057972" />
+  <file path="src/app/products/edit-product-dialog/edit-product-dialog.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="2cd22a4b-e06c-4a7e-94d9-0d3484e816ff" />
+  <file path="src/app/products/edit-product-dialog/edit-product-dialog.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="2cd22a4b-e06c-4a7e-94d9-0d3484e816ff" />
+  <file path="src/app/products/edit-product-dialog/edit-product-dialog.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="2cd22a4b-e06c-4a7e-94d9-0d3484e816ff" />
+  <file path="src/app/products/product-card/product-card.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="d65162a2-33f2-452f-9834-918cf6d72513" />
+  <file path="src/app/products/product-card/product-card.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="d65162a2-33f2-452f-9834-918cf6d72513" />
+  <file path="src/app/products/product-card/product-card.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="d65162a2-33f2-452f-9834-918cf6d72513" />
+  <file path="src/app/products/product-details-page/product-details-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="b14b2ff9-5dc7-472a-ab11-cb88d2ed1032" />
+  <file path="src/app/products/product-details-page/product-details-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="b14b2ff9-5dc7-472a-ab11-cb88d2ed1032" />
+  <file path="src/app/products/product-details-page/product-details-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="b14b2ff9-5dc7-472a-ab11-cb88d2ed1032" />
+  <file path="src/app/products/products-page/products-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="8a9a5d6b-8844-4793-adb2-e5fd74b391bf" />
+  <file path="src/app/products/products-page/products-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="8a9a5d6b-8844-4793-adb2-e5fd74b391bf" />
+  <file path="src/app/products/products-page/products-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="8a9a5d6b-8844-4793-adb2-e5fd74b391bf" />
+  <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/create-product-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" elementId="0ca0689c-3009-4e48-b4f5-e81ddbb6dd7c" />
+  <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/product-dto.ts" templateId="Intent.Angular.HttpClients.DtoContract" elementId="23627eb6-569c-4767-be6c-1976f8beab5f" />
+  <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/update-product-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" elementId="369fef90-b3c8-43d0-aa05-e504832b0acb" />
+  <file path="src/app/service-proxies/models/json-response.ts" templateId="Intent.Angular.HttpClients.JsonResponse" />
+  <file path="src/app/service-proxies/models/paged-result.ts" templateId="Intent.Angular.HttpClients.PagedResult" />
+  <file path="src/app/service-proxies/products/products-service.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" elementId="3da20a41-2fa0-4333-bf51-59781e700ec6" />
+  <file path="src/app/service-proxies/proxies/notes-api.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" elementId="575b00f0-cd28-4162-a677-b160910c0616" />
+  <file path="src/app/service-proxies/proxies/products-proxy.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" elementId="08bf45e8-b3ef-4478-86ca-cabbc09efdde" />
+  <file path="src/environments/environment-types.ts" templateId="Intent.Angular.Environment.EnvironmentTypes" />
+  <file path="src/environments/environment.development.ts" templateId="Intent.Angular.Environment.EnvironmentDotDevelopment" />
+  <file path="src/environments/environment.ts" templateId="Intent.Angular.Environment.Environment" />
+  <file path="src/index.html" templateId="Intent.Angular.Core.IndexHtmlTemplate" />
+  <file path="src/main.ts" templateId="Intent.Angular.Core.Main" />
+  <file path="src/styles.scss" templateId="Intent.Angular.Core.StylesDotScssFileTemplate" />
+  <file path="src/theme.scss" templateId="Intent.Angular.Core.ThemeDotScssFileTemplate" />
+  <file path="tsconfig.app.json" templateId="Intent.Angular.Core.TypescriptConfigAppJsonFileTemplate" />
+  <file path="tsconfig.json" templateId="Intent.Angular.Core.TypescriptConfigJsonFileTemplate" />
+  <file path="tsconfig.spec.json" templateId="Intent.Angular.Core.TypescriptConfigSpecJsonFileTemplate" />
+</managedFiles>

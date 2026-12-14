@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="b134674b-456f-4248-b4ef-4b48fafc2c6d" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>environments</name>
+  <display>environments</display>
+  <parentFolderId>e3fa672d-7a5a-43c6-a7ba-b7a49fb57139</parentFolderId>
+  <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+  <packageName>ProductStore.Default.Web</packageName>
+  <children>
+    <element id="be74ecce-f74c-4017-9da6-70e581b9a52b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.Environment</name>
+      <display>Intent.Angular.Environment.Environment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>b134674b-456f-4248-b4ef-4b48fafc2c6d</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="daaefb1b-d0cb-483f-afed-79745cbdb291" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentDotDevelopment</name>
+      <display>Intent.Angular.Environment.EnvironmentDotDevelopment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>b134674b-456f-4248-b4ef-4b48fafc2c6d</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="ba0c325a-f066-4f13-95c1-ded4ea8f9a76" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentTypes</name>
+      <display>Intent.Angular.Environment.EnvironmentTypes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>b134674b-456f-4248-b4ef-4b48fafc2c6d</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

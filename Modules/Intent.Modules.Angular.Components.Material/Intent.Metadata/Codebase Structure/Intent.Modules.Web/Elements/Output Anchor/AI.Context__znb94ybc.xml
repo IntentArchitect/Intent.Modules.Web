@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="87fb4e0e-6890-4f17-86cb-7b60f47348db" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+  <name>AI.Context</name>
+  <display>AI.Context</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>ef0d6525-b31f-4ad3-b43d-21623f530074</parentFolderId>
+  <packageId>587580ea-aa28-49c1-88fc-5dbbe2df4f4a</packageId>
+  <packageName>Intent.Modules.Web</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

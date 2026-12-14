@@ -1,6 +1,9 @@
 using System;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Intent.Engine;
+using Intent.Modelers.UI.Api;
+using Intent.Modules.Angular.Api;
 using Intent.Modules.Angular.Templates.Component.ComponentStyle;
 using Intent.Modules.Angular.Templates.Component.LayoutComponentHtml;
 using Intent.Modules.Angular.Templates.Component.LayoutComponentStyle;
@@ -41,48 +44,165 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
 
         private static void UpdateLayoutHtml(IApplication application)
         {
-            var layoutTemplates = application.FindTemplateInstances<LayoutComponentHtmlTemplate>(LayoutComponentHtmlTemplate.TemplateId);
+            var layoutTemplates = application.FindTemplateInstances<LayoutComponentHtmlTemplate>(LayoutComponentHtmlTemplate.TemplateId).ToList();
 
-            if (layoutTemplates.Any(t => t.LayoutName.Equals("main", System.StringComparison.CurrentCultureIgnoreCase)))
+            // A Layout with Header, Sider or Footer Regions gets the toolbar/sidenav shell hosting their components,
+            // as Intent.Blazor.Components.MudBlazor does for its layout.
+            foreach (var template in layoutTemplates.Where(t => HasShellRegions(t.Model)))
             {
-                var mainTemplate = layoutTemplates.First(t => t.LayoutName.Equals("main", System.StringComparison.CurrentCultureIgnoreCase));
+                template.SetContent(GetRegionShellHtml(template.Model));
+            }
+
+            if (layoutTemplates.Any(t => IsSampleMainLayout(t.LayoutName, t.Model)))
+            {
+                var mainTemplate = layoutTemplates.First(t => IsSampleMainLayout(t.LayoutName, t.Model));
                 mainTemplate.SetContent(MainLayoutDefaultHtml);
             }
         }
 
         private static void UpdateLayoutStyle(IApplication application)
         {
-            var layoutTemplates = application.FindTemplateInstances<LayoutComponentStyleTemplate>(LayoutComponentStyleTemplate.TemplateId);
+            var layoutTemplates = application.FindTemplateInstances<LayoutComponentStyleTemplate>(LayoutComponentStyleTemplate.TemplateId).ToList();
 
-            if (layoutTemplates.Any(t => t.LayoutName.Equals("main", System.StringComparison.CurrentCultureIgnoreCase)))
+            foreach (var template in layoutTemplates.Where(t => HasShellRegions(t.Model)))
             {
-                var mainTemplate = layoutTemplates.First(t => t.LayoutName.Equals("main", System.StringComparison.CurrentCultureIgnoreCase));
+                template.SetContent(RegionShellStyle);
+            }
+
+            if (layoutTemplates.Any(t => IsSampleMainLayout(t.LayoutName, t.Model)))
+            {
+                var mainTemplate = layoutTemplates.First(t => IsSampleMainLayout(t.LayoutName, t.Model));
                 mainTemplate.SetContent(MainLayoutDefaulStyle);
             }
         }
 
+        /// <summary>
+        /// The Material modules a layout's HTML can use, in the order they are imported, each with the markup that
+        /// needs it.
+        /// </summary>
+        private static readonly (Regex Usage, string Module, string Path)[] LayoutMaterialModules =
+        {
+            (new Regex(@"<mat-sidenav\b", RegexOptions.Compiled), "MatSidenavModule", "@angular/material/sidenav"),
+            (new Regex(@"<mat-toolbar\b", RegexOptions.Compiled), "MatToolbarModule", "@angular/material/toolbar"),
+            (new Regex(@"<mat-icon\b", RegexOptions.Compiled), "MatIconModule", "@angular/material/icon"),
+            (new Regex(@"\bmat-(?:icon-|raised-|flat-|stroked-|mini-)?(?:button|fab)\b", RegexOptions.Compiled), "MatButtonModule", "@angular/material/button"),
+            (new Regex(@"<mat-(?:nav-|action-|selection-)?list\b|\bmat-list-item\b", RegexOptions.Compiled), "MatListModule", "@angular/material/list"),
+        };
+
+        /// <summary>
+        /// Imports the Material modules each layout's HTML uses. The layout HTML is once-off, so this reads the file
+        /// on disk when there is one and the HTML about to be created otherwise. Deciding from the model instead
+        /// broke upgraded layouts: an old Main layout's HTML uses mat-nav-list, but once its 1.x regions became
+        /// Regions it no longer counted as the sample layout and lost MatListModule.
+        /// </summary>
         private static void UpdateLayoutTypescript(IApplication application)
         {
-            var layoutTemplates = application.FindTemplateInstances<LayoutComponentTypescriptTemplate>(LayoutComponentTypescriptTemplate.TemplateId);
+            var htmlTemplates = application.FindTemplateInstances<LayoutComponentHtmlTemplate>(LayoutComponentHtmlTemplate.TemplateId).ToList();
 
-            if (layoutTemplates.Any(t => t.LayoutName.Equals("main", System.StringComparison.CurrentCultureIgnoreCase)))
+            foreach (var template in application.FindTemplateInstances<LayoutComponentTypescriptTemplate>(LayoutComponentTypescriptTemplate.TemplateId))
             {
-                var mainTemplate = layoutTemplates.First(t => t.LayoutName.Equals("main", System.StringComparison.CurrentCultureIgnoreCase));
-                var file = mainTemplate.TypescriptFile;
+                var htmlTemplate = htmlTemplates.FirstOrDefault(t => t.Model.Id == template.Model.Id);
+                if (htmlTemplate is null)
+                {
+                    continue;
+                }
 
-                file.AddImport("MatSidenavModule", "@angular/material/sidenav");
-                file.AddImport("MatToolbarModule", "@angular/material/toolbar");
-                file.AddImport("MatIconModule", "@angular/material/icon");
-                file.AddImport("MatButtonModule", "@angular/material/button");
-                file.AddImport("MatListModule", "@angular/material/list");
-
-                mainTemplate.AddImports("MatSidenavModule");
-                mainTemplate.AddImports("MatToolbarModule");
-                mainTemplate.AddImports("MatIconModule");
-                mainTemplate.AddImports("MatButtonModule");
-                mainTemplate.AddImports("MatListModule");
+                var html = htmlTemplate.TryGetExistingFileContent(out var existing) ? existing : htmlTemplate.TransformText();
+                foreach (var (usage, module, path) in LayoutMaterialModules.Where(m => m.Usage.IsMatch(html)))
+                {
+                    template.TypescriptFile.AddImport(module, path);
+                    template.AddImports(module);
+                }
             }
         }
+
+        /// <summary>The inline sample shell is for a Main layout with no regions of its own to host.</summary>
+        private static bool IsSampleMainLayout(string layoutName, LayoutModel layout)
+        {
+            return layoutName.Equals("main", StringComparison.CurrentCultureIgnoreCase) && !HasShellRegions(layout);
+        }
+
+        private static bool HasShellRegions(LayoutModel layout)
+        {
+            return LayoutRegions.Of(layout, LayoutRegions.Header) is not null
+                || LayoutRegions.Of(layout, LayoutRegions.Sider) is not null
+                || LayoutRegions.Of(layout, LayoutRegions.Footer) is not null;
+        }
+
+        private static string GetRegionShellHtml(LayoutModel layout)
+        {
+            string Tag(string regionName, string indent, string cssClass = null)
+            {
+                var region = LayoutRegions.Of(layout, regionName);
+                if (region is null)
+                {
+                    return string.Empty;
+                }
+
+                var selector = LayoutRegions.Selector(region);
+                var classAttribute = cssClass is null ? string.Empty : $@" class=""{cssClass}""";
+                return $"{indent}<{selector}{classAttribute}></{selector}>{Environment.NewLine}";
+            }
+
+            var hasSider = LayoutRegions.Of(layout, LayoutRegions.Sider) is not null;
+            var menuButton = hasSider
+                ? @"  <button mat-icon-button (click)=""drawer.toggle()"" aria-label=""Toggle menu"">
+    <mat-icon>menu</mat-icon>
+  </button>
+"
+                : string.Empty;
+            var sidenav = hasSider
+                ? $@"  <mat-sidenav #drawer mode=""side"" opened class=""app-sidebar"">
+{Tag(LayoutRegions.Sider, "    ")}  </mat-sidenav>
+
+"
+                : string.Empty;
+
+            return $@"<mat-toolbar color=""primary"" class=""app-header"">
+{menuButton}{Tag(LayoutRegions.Header, "  ", "app-header-region")}</mat-toolbar>
+
+<mat-sidenav-container class=""app-layout"">
+{sidenav}  <mat-sidenav-content class=""app-content"">
+    <router-outlet></router-outlet>
+{Tag(LayoutRegions.Footer, "    ")}  </mat-sidenav-content>
+</mat-sidenav-container>
+";
+        }
+
+        private const string RegionShellStyle = @"// Default Layout Styles. This can overridden or modified as needed manually or using AI
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-header-region {
+  flex: 1 1 auto;
+}
+
+.app-layout {
+  flex: 1 1 auto;
+}
+
+.app-sidebar {
+  width: 240px;
+}
+
+.app-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+";
 
         private static void UpdateCoreStyles(IApplication application)
         {
@@ -286,8 +406,7 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
 }";
 
         private const string HomeDefaultStyle = @"// Default Home Component Styles. This can overridden or modified as needed manually or using AI
-@use '../../../theme' as theme;
-@use '../../../styles.scss' as *;
+@use '../../../theme' as *;
 
 :host {
   display: block;
@@ -296,19 +415,19 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
 }
 
 .home-container {
-  @extend .page-container;
+  @include page-container;
 }
 
 // Override icon badge with accent color
 .icon-badge {
   background: $accent-gradient;
-  box-shadow: 0 8px 20px rgba(theme.$accent-color, 0.3);
+  box-shadow: 0 8px 20px rgba($accent-color, 0.3);
 }
 
 // Override info-display to use accent color
 .info-display {
-  background: linear-gradient(135deg, rgba(theme.$accent-color, 0.08) 0%, rgba(theme.$accent-light, 0.12) 100%);
-  border-left: 4px solid theme.$accent-color;
+  background: linear-gradient(135deg, rgba($accent-color, 0.08) 0%, rgba($accent-light, 0.12) 100%);
+  border-left: 4px solid $accent-color;
 }
 
 // Component-specific description override
@@ -353,8 +472,7 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
 
         private const string ExamplePageDefaultStyle = @"// Default Home Component Styles. This can overridden or modified as needed manually or using AI
 // Default Example Component Styles. This can overridden or modified as needed manually or using AI
-@use '../../../theme' as theme;
-@use '../../../styles.scss' as *;
+@use '../../../theme' as *;
 
 :host {
   display: block;
@@ -363,34 +481,34 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
 }
 
 .example-container {
-  @extend .page-container;
+  @include page-container;
 }
 
 // Override icon badge with accent color (same as home page)
 .icon-badge {
   background: $accent-gradient;
-  box-shadow: 0 8px 20px rgba(theme.$accent-color, 0.3);
+  box-shadow: 0 8px 20px rgba($accent-color, 0.3);
 }
 
 // Component-specific param display
 .param-display {
-  @extend .info-display;
+  @include info-display;
   flex-wrap: wrap;
   gap: 0.5rem;
-  background: linear-gradient(135deg, rgba(theme.$accent-color, 0.08) 0%, rgba(theme.$accent-light, 0.12) 100%);
-  border-left: 4px solid theme.$accent-color;
+  background: linear-gradient(135deg, rgba($accent-color, 0.08) 0%, rgba($accent-light, 0.12) 100%);
+  border-left: 4px solid $accent-color;
 }
 
 .param-label {
   font-weight: 600;
-  color: theme.$primary-color;
+  color: $primary-color;
   font-size: 1.1rem;
 }
 
 .param-value {
   font-size: 1.5rem;
   font-weight: 700;
-  color: theme.$primary-light;
+  color: $primary-light;
   font-family: 'Courier New', monospace;
   background: white;
   padding: $spacing-xs $spacing-md;
@@ -401,57 +519,13 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
         private const string CoreStyleDefaultContent = @"// You can add global styles to this file, and also import other style files 
 
 @use '@angular/material' as mat;
-@use './theme' as theme;
+@use './theme' as *;
 
 // Include Material core styles
 @include mat.core();
 
 // Include theme styles for all components
-@include mat.all-component-themes(theme.$my-theme);
-$success-color: #00c853;
-$success-dark: #00a040;
-$text-primary: #333;
-$text-secondary: #555;
-$text-muted: #666;
-
-// Gradients
-$background-gradient: linear-gradient(135deg, #f5f5f5 0%, #e3f2fd 100%);
-$primary-gradient: linear-gradient(135deg, #{theme.$primary-color} 0%, #{theme.$primary-light} 100%);
-$primary-gradient-dark: linear-gradient(135deg, #{theme.$primary-dark} 0%, #{theme.$primary-color} 100%);
-$accent-gradient: linear-gradient(135deg, #{theme.$accent-color} 0%, #{theme.$accent-light} 100%);
-$accent-gradient-dark: linear-gradient(135deg, #{theme.$accent-dark} 0%, #{theme.$accent-color} 100%);
-$success-gradient: linear-gradient(135deg, #00c853 0%, #69f0ae 100%);
-$success-gradient-dark: linear-gradient(135deg, #00a040 0%, #00c853 100%);
-$info-gradient: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-$sidebar-gradient: linear-gradient(180deg, rgba(25, 118, 210, 0.03) 0%, rgba(66, 165, 245, 0.05) 100%);
-
-// Shadows
-$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-$shadow-md: 0 2px 8px rgba(0, 0, 0, 0.15);
-$shadow-primary: 0 8px 20px rgba(25, 118, 210, 0.3);
-$shadow-primary-md: 0 4px 12px rgba(25, 118, 210, 0.3);
-$shadow-primary-lg: 0 6px 16px rgba(25, 118, 210, 0.4);
-$shadow-accent-md: 0 4px 12px rgba(124, 77, 255, 0.3);
-$shadow-accent-lg: 0 6px 16px rgba(124, 77, 255, 0.4);
-$shadow-success-md: 0 4px 12px rgba(0, 200, 83, 0.3);
-$shadow-success-lg: 0 6px 16px rgba(0, 200, 83, 0.4);
-
-// Border radius
-$radius-sm: 4px;
-$radius-md: 6px;
-$radius-lg: 8px;
-
-// Transitions
-$transition-fast: 0.2s;
-$transition-normal: 0.3s;
-
-// Spacing
-$spacing-xs: 0.5rem;
-$spacing-sm: 0.75rem;
-$spacing-md: 1rem;
-$spacing-lg: 1.5rem;
-$spacing-xl: 2rem;
-$spacing-2xl: 3rem;
+@include mat.all-component-themes($my-theme);
 
 body { 
   margin: 0;
@@ -463,13 +537,7 @@ body {
 
 // Common page component styles
 .page-container {
-  height: 100%;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  background: $background-gradient;
-  padding: 3rem 2rem 0;
-  overflow: hidden;
+  @include page-container;
 }
 
 .content-wrapper {
@@ -496,7 +564,7 @@ body {
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: theme.$primary-color;
+  color: $primary-color;
   margin: 0 0 $spacing-xl 0;
   text-align: center;
   line-height: 1.2;
@@ -515,14 +583,14 @@ body {
 
   strong {
     font-weight: 600;
-    color: theme.$primary-color;
+    color: $primary-color;
   }
 
   code {
     background: #f5f5f5;
     padding: 0.2rem $spacing-xs;
     border-radius: $radius-sm;
-    color: theme.$primary-color;
+    color: $primary-color;
     font-family: 'Courier New', monospace;
     font-size: 0.95em;
   }
@@ -557,14 +625,7 @@ body {
 }
 
 .info-display {
-  background: $info-gradient;
-  border-left: 4px solid theme.$primary-light;
-  padding: $spacing-lg;
-  border-radius: $radius-lg;
-  margin-bottom: $spacing-xl;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include info-display;
 }
 
 // Common card container styles
@@ -585,8 +646,8 @@ body {
 
 // Common error message styles
 .error-message {
-  color: theme.$warn-color;
-  background-color: theme.$warn-light;
+  color: $warn-color;
+  background-color: $warn-light;
   border-radius: $radius-sm;
   padding: 8px 12px;
   font-size: 14px;
@@ -644,7 +705,7 @@ body {
 
 // Gradient header card
 .ux-gradient-primary {
-  background: linear-gradient(135deg, #{theme.$primary-color} 0%, #{theme.$primary-light} 100%);
+  background: linear-gradient(135deg, #{$primary-color} 0%, #{$primary-light} 100%);
   color: white;
   border: none;
   box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);

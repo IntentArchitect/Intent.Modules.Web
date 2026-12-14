@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="afc21b27-ce39-4e44-84a7-3d019b13e320" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Shows one product's details read-only. The user can go to Edit or back to the product list.</comment>
+  <name>ProductDetailsPage</name>
+  <display>ProductDetailsPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>c73553bf-236e-4879-beeb-db50e55ece66</parentFolderId>
+  <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+  <packageName>ProductStore.Default.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/products/{id}/view" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Product Details" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="fe183a16-6bdc-4118-8a8a-6a17618c2bdb" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>id</name>
+      <display>id: guid</display>
+      <typeReference id="4e9a6f04-0325-4836-a698-0ca0dfd2429e">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>afc21b27-ce39-4e44-84a7-3d019b13e320</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="f324c4ea-bac2-450d-b1b1-cc7f09ca3472" name="[Route Parameter]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="439981aa-b641-4336-873a-b6fb622527ac" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="23fc1a6c-7f82-461e-a2db-7541d980fe81" />
+      <parentFolderId>afc21b27-ce39-4e44-84a7-3d019b13e320</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="69546e9a-c4fc-40f9-8b51-51194772af2e" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Loads the product for the route id through GetProductByIdQuery and shows it.</comment>
+      <name>loadProduct</name>
+      <display>loadProduct(): void</display>
+      <typeReference id="3957ce7f-3d52-45b5-be9e-95a31bbc894f" />
+      <parentFolderId>afc21b27-ce39-4e44-84a7-3d019b13e320</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="8472b429-1667-4517-8a0d-fd25ba95e4fb">
+          <sourceEnd id="ec7922a0-d292-457f-8dbf-766c4486e7d8" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadProduct</display>
+            <typeReference id="c8596709-b2c7-47fd-8640-d240aee07590">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="8472b429-1667-4517-8a0d-fd25ba95e4fb" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetProductByIdQuery</name>
+            <display>[call] Products.GetProductByIdQuery: ProductDto</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="e42f9af5-df1c-4f17-b9a3-23f0f8d8551d">
+              <typeId>380db8c1-112a-46e8-b821-cd8a8901b27e</typeId>
+              <typeName>GetProductByIdQuery</typeName>
+              <typePackageName>ProductStore.Api.Services</typePackageName>
+              <typePackageId>8c40ff74-bc25-4d1f-ac46-7e2dc3a7ac06</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <association id="4613a15c-78b3-4391-bffd-89317d862388">
+      <sourceEnd id="8666d87a-e96f-4527-9fc7-3abd03e9967d" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: ProductDetailsPage</display>
+        <order>5</order>
+        <typeReference id="a8d47e68-742d-46f5-a096-9fa0dc381e15" />
+      </sourceEnd>
+      <targetEnd id="4613a15c-78b3-4391-bffd-89317d862388" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToProductEditPage</name>
+        <display>[navigate] ProductEditPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="0fc702bb-795d-42f2-b586-02ea85ca6114">
+          <typeId>aee7de07-d8bf-47b2-913e-8a2ff4a6e8bf</typeId>
+          <typeName>ProductEditPage</typeName>
+          <typePackageName>ProductStore.Default.Web.UI</typePackageName>
+          <typePackageId>61f5fb35-a1d5-438f-b656-48b773285c1e</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
+</class>

@@ -4,6 +4,7 @@ using System.Linq;
 using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modelers.UI.Api;
+using Intent.Modules.Angular.Api;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.Types.Api;
@@ -17,7 +18,7 @@ using Intent.Templates;
 namespace Intent.Modules.Angular.Templates.Component.ComponentStyle
 {
     [IntentManaged(Mode.Merge, Signature = Mode.Fully)]
-    partial class ComponentStyleTemplate : IntentTemplateBase<ComponentModel>
+    partial class ComponentStyleTemplate : IntentTemplateBase<IUIElementModel>
     {
         [IntentManaged(Mode.Fully)]
         public const string TemplateId = "Intent.Angular.Component.ComponentStyleTemplate";
@@ -25,7 +26,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentStyle
         private string _content = string.Empty;
 
         [IntentManaged(Mode.Merge, Signature = Mode.Fully)]
-        public ComponentStyleTemplate(IOutputTarget outputTarget, ComponentModel model) : base(TemplateId, outputTarget, model)
+        public ComponentStyleTemplate(IOutputTarget outputTarget, IUIElementModel model = null) : base(TemplateId, outputTarget, model)
         {
         }
 
@@ -33,11 +34,11 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentStyle
         {
             get
             {
-                if (Model.Name.EndsWith("Component", StringComparison.InvariantCultureIgnoreCase))
+                if (Model.InternalElement.Name.EndsWith("Component", StringComparison.InvariantCultureIgnoreCase))
                 {
-                    return Model.Name.Substring(0, Model.Name.Length - "Component".Length);
+                    return Model.InternalElement.Name.Substring(0, Model.InternalElement.Name.Length - "Component".Length);
                 }
-                return Model.Name;
+                return Model.InternalElement.Name;
             }
         }
 
@@ -55,7 +56,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentStyle
                 fileExtension: "scss",
                 overwriteBehaviour: OverwriteBehaviour.OverwriteDisabled
             )
-            .WithAISummary("Implementation of the styling for the " + Model.Name + " component/page.")
+            .WithAISummary("Implementation of the styling for the " + Model.InternalElement.Name + " component/page.")
             .WithAIContext(
                 """
                 - Search for and use any appropriate skills when implementing or modifying this file. If you find a qualifying skill, you MUST follow its instructions, unless specifically instructed otherwise.

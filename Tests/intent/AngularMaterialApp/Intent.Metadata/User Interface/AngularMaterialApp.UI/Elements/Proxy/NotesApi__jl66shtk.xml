@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="575b00f0-cd28-4162-a677-b160910c0616" type="Proxy" typeId="5da54fe1-4fcc-4103-b44b-9ec78b5115c7">
+  <comment>Client for an external notes API that isn't modelled in Intent.</comment>
+  <name>NotesApi</name>
+  <display>NotesApi</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>550f9fc8-6761-4d8a-97ec-e97fa28e6594</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+  <traits>
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="1a8ec31e-4d33-40ce-a7d4-e459f2121932" name="[Usable]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="1ff0f030-5e5f-4e7e-ac09-66e2de668f40" name="Base URL">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="be8f0cb5-7678-4156-9871-878d375a2138" display="Url" value="https://api.notes.example" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="6c06bfb5-70fc-48c8-aa7a-1a63a253d897" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>CreateNote</name>
+      <display>CreateNote(request: NoteRequest): Note</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="85d11397-25f1-47d0-a02e-86f7f672fa1a">
+        <typeId>ff87c33b-fe07-4ecb-a6d0-c0c3ca7d5179</typeId>
+        <typeName>Note</typeName>
+        <typePackageName>AngularMaterialApp.UI</typePackageName>
+        <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+      </typeReference>
+      <parentFolderId>575b00f0-cd28-4162-a677-b160910c0616</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="notes" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="ca811e6f-c8fe-4175-86bb-a1c7a9ff2049" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>request</name>
+          <display>in : request: NoteRequest</display>
+          <typeReference id="776cb914-58b8-43ce-b1f1-37e0b03653e6">
+            <typeId>3aa4104b-c10a-4324-8715-182475bb14fd</typeId>
+            <typeName>NoteRequest</typeName>
+            <typePackageName>AngularMaterialApp.UI</typePackageName>
+            <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+          </typeReference>
+          <parentFolderId>6c06bfb5-70fc-48c8-aa7a-1a63a253d897</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="6f22c603-d81e-438a-82e7-838a7ef1b36c" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>DeleteNote</name>
+      <display>DeleteNote(id: string): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="1dbffad3-045f-4a62-8074-087baade5535" />
+      <parentFolderId>575b00f0-cd28-4162-a677-b160910c0616</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="DELETE" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="notes/{id}" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="e22cd154-54dd-4d36-8740-9938401b1b89" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: string</display>
+          <typeReference id="1f8e61d0-6c37-409a-808b-0227804d3db3">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>6f22c603-d81e-438a-82e7-838a7ef1b36c</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="4f4d4429-5b7f-47be-a896-97bfa6480f5f" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>GetForecast</name>
+      <display>GetForecast(city: string, days: int): WeatherForecast[*]</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="2670b7b9-005f-4c2e-a819-211cdf395b9e">
+        <typeId>f6114688-696c-4c62-93d8-06fc78805ece</typeId>
+        <typeName>WeatherForecast</typeName>
+        <isCollection>true</isCollection>
+        <typePackageName>AngularMaterialApp.UI</typePackageName>
+        <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+      </typeReference>
+      <parentFolderId>575b00f0-cd28-4162-a677-b160910c0616</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="GET" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="forecast/{city}" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="767e7448-9f8a-47e5-8ef7-cfbc76005e8f" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>city</name>
+          <display>in : city: string</display>
+          <typeReference id="439f0b2d-885e-4d38-af44-efd40b8faae2">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>4f4d4429-5b7f-47be-a896-97bfa6480f5f</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <element id="69173d29-d76b-4478-8fee-68805ec9fe3f" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>days</name>
+          <display>in : days: int</display>
+          <typeReference id="9f47ac3d-a3bb-4820-aa54-4ade1412ff35">
+            <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+            <typeName>int</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>4f4d4429-5b7f-47be-a896-97bfa6480f5f</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="9a86f0e1-4337-492c-a35a-db6b2595975b" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>PatchNote</name>
+      <display>PatchNote(id: string, request: NoteRequest): Note</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="31a44ee4-d297-4afa-a89b-8627f78ee71e">
+        <typeId>ff87c33b-fe07-4ecb-a6d0-c0c3ca7d5179</typeId>
+        <typeName>Note</typeName>
+        <typePackageName>AngularMaterialApp.UI</typePackageName>
+        <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+      </typeReference>
+      <parentFolderId>575b00f0-cd28-4162-a677-b160910c0616</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="PATCH" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="notes/{id}" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="0a81e873-ce80-474d-a9b5-531276e1a432" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: string</display>
+          <typeReference id="7eb934e4-1ce2-4edd-9c73-9a4e040cdbe7">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>9a86f0e1-4337-492c-a35a-db6b2595975b</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <element id="95ca4926-e86a-4aed-a673-b14a500a756a" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>request</name>
+          <display>in : request: NoteRequest</display>
+          <typeReference id="f6ce7330-3640-40d4-9ec5-75a7de9af7c0">
+            <typeId>3aa4104b-c10a-4324-8715-182475bb14fd</typeId>
+            <typeName>NoteRequest</typeName>
+            <typePackageName>AngularMaterialApp.UI</typePackageName>
+            <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+          </typeReference>
+          <parentFolderId>9a86f0e1-4337-492c-a35a-db6b2595975b</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="18d4efcd-2def-4fc9-a5aa-f1b81f7503cb" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ReplaceNote</name>
+      <display>ReplaceNote(id: string, request: NoteRequest): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="db286d37-6e18-4a8f-ba23-a4668a394f5d" />
+      <parentFolderId>575b00f0-cd28-4162-a677-b160910c0616</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="PUT" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="notes/{id}" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="26b4e37e-f250-4f32-abc6-1385fa3d79ff" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: string</display>
+          <typeReference id="f4690ad8-3d0c-4556-bf41-9f88e6f1270b">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>18d4efcd-2def-4fc9-a5aa-f1b81f7503cb</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <element id="455bb621-5c3e-4d71-b1dd-4a2bf6f421cb" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>request</name>
+          <display>in : request: NoteRequest</display>
+          <typeReference id="27d0f0fb-378a-4996-969b-0c2e7e09085d">
+            <typeId>3aa4104b-c10a-4324-8715-182475bb14fd</typeId>
+            <typeName>NoteRequest</typeName>
+            <typePackageName>AngularMaterialApp.UI</typePackageName>
+            <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+          </typeReference>
+          <parentFolderId>18d4efcd-2def-4fc9-a5aa-f1b81f7503cb</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+      </children>
+    </element>
+  </children>
+</class>

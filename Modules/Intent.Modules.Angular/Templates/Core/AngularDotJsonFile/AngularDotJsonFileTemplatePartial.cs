@@ -91,8 +91,8 @@ namespace Intent.Modules.Angular.Templates.Core.AngularDotJsonFile
                                                                 {
                                                                     budgetObj
                                                                         .WithValue("type", "initial")
-                                                                        .WithValue("maximumWarning", "500kB")
-                                                                        .WithValue("maximumError", "1MB");
+                                                                        .WithValue("maximumWarning", "1MB")
+                                                                        .WithValue("maximumError", "1.5MB");
                                                                 });
                                                                 budgets.WithObject(budgetObj =>
                                                                 {
@@ -102,15 +102,15 @@ namespace Intent.Modules.Angular.Templates.Core.AngularDotJsonFile
                                                                         .WithValue("maximumError", "8kB");
                                                                 });
                                                             })
-                                                            .WithValue("outputHashing", "all");
+                                                                .WithValue("outputHashing", "all");
                                                         })
-                                                        .WithObject("development", dev =>
-                                                        {
-                                                            dev
-                                                              .WithValue("optimization", false)
-                                                              .WithValue("extractLicenses", false)
-                                                              .WithValue("sourceMap", true);
-                                                        });
+                                                            .WithObject("development", dev =>
+                                                            {
+                                                                dev
+                                                                    .WithValue("optimization", false)
+                                                                    .WithValue("extractLicenses", false)
+                                                                    .WithValue("sourceMap", true);
+                                                            });
                                                     })
                                                     .WithValue("defaultConfiguration", "production");
                                             })
@@ -132,7 +132,7 @@ namespace Intent.Modules.Angular.Templates.Core.AngularDotJsonFile
                                                     .WithValue("defaultConfiguration", "development");
                                             });
                                     })
-                                ;
+                                    ;
                             });
                         });
                 }).OnBuild(file =>
@@ -144,14 +144,14 @@ namespace Intent.Modules.Angular.Templates.Core.AngularDotJsonFile
         private void PatchAngularJsonFile(IDataFile file)
         {
             List<IAngularJsonPatch> Patches =
-            [
+                [
                 new CliObjectPatch(ExecutionContext.Settings.GetAngularSettings().AngularVersion().AsEnum()),
                 new BuildOptionsPatch(ExecutionContext.Settings.GetAngularSettings().AngularVersion().AsEnum(), AppNameCamelCased, AppNameKebabCased),
                 new OptionsPolyFillsPatch(ExecutionContext.Settings.GetAngularSettings().AngularVersion().AsEnum(), AppNameCamelCased),
                 new ExtractBuilderApplication(ExecutionContext.Settings.GetAngularSettings().AngularVersion().AsEnum(), AppNameCamelCased),
                 new TestBuilderBuildPatch(ExecutionContext.Settings.GetAngularSettings().AngularVersion().AsEnum(), AppNameCamelCased),
                 new TestBuilderUnitTestPatch(ExecutionContext.Settings.GetAngularSettings().AngularVersion().AsEnum(), AppNameCamelCased),
-            ];
+                ];
 
             foreach (var patch in Patches
                 .Where(p => p.Applicable())

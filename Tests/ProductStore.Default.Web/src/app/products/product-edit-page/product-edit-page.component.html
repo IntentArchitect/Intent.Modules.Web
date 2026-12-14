@@ -1,0 +1,59 @@
+<div class="crud-page">
+  <div class="hero-card">
+    <h1>Edit Product</h1>
+    <p>Update the details of this product.</p>
+  </div>
+
+  <div class="card">
+    <div *ngIf="serviceErrors.loadProductError" class="error-container">{{ serviceErrors.loadProductError }}</div>
+
+    <ng-container *ngIf="productByIdModels; else loadingTpl">
+      <form #form="ngForm" (ngSubmit)="save(form)" novalidate>
+        <div *ngIf="serviceErrors.saveProductError" class="error-container">{{ serviceErrors.saveProductError }}</div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" required [(ngModel)]="productByIdModels.name" #nameCtrl="ngModel" />
+            <span class="field-error" *ngIf="nameCtrl.invalid && nameCtrl.touched">Name is required</span>
+          </div>
+
+          <div class="field">
+            <label for="sku">SKU</label>
+            <input id="sku" name="sku" required [(ngModel)]="productByIdModels.sku" #skuCtrl="ngModel" />
+            <span class="field-error" *ngIf="skuCtrl.invalid && skuCtrl.touched">SKU is required</span>
+          </div>
+
+          <div class="field">
+            <label for="price">Price</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" required [(ngModel)]="productByIdModels.price" #priceCtrl="ngModel" />
+            <span class="field-error" *ngIf="priceCtrl.invalid && priceCtrl.touched">Price is required</span>
+          </div>
+
+          <div class="field">
+            <label for="stockQuantity">Stock Quantity</label>
+            <input id="stockQuantity" name="stockQuantity" type="number" min="0" step="1" required [(ngModel)]="productByIdModels.stockQuantity" #stockCtrl="ngModel" />
+            <span class="field-error" *ngIf="stockCtrl.invalid && stockCtrl.touched">Stock quantity is required</span>
+          </div>
+
+          <div class="field wide">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" [(ngModel)]="productByIdModels.description"></textarea>
+          </div>
+        </div>
+
+        <div class="button-row form-actions">
+          <button type="submit" class="btn btn-primary save-button" [disabled]="isLoading || form.invalid">
+            {{ isLoading ? 'Saving…' : 'Save' }}
+          </button>
+          <button type="button" class="btn btn-outline" [disabled]="isLoading" (click)="navigateToProductDetailsPage(id)">View</button>
+          <button type="button" class="btn btn-accent" [disabled]="isLoading" (click)="navigateToProductListPage()">Back to list</button>
+        </div>
+      </form>
+    </ng-container>
+
+    <ng-template #loadingTpl>
+      <div class="loading-text" *ngIf="!serviceErrors.loadProductError">Loading product...</div>
+    </ng-template>
+  </div>
+</div>

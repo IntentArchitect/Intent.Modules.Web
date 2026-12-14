@@ -1,0 +1,43 @@
+// Default Home Component Styles. This can overridden or modified as needed manually or using AI
+// Default Example Component Styles. This can overridden or modified as needed manually or using AI
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+.example-container {
+  @include page-container;
+}
+
+// Override icon badge with accent color (same as home page)
+.icon-badge {
+  background: $accent-gradient;
+  box-shadow: 0 8px 20px rgba(124, 77, 255, 0.3);
+}
+
+// Component-specific param display
+.param-display {
+  @include info-display;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.param-label {
+  font-weight: 600;
+  color: $primary-color;
+  font-size: 1.1rem;
+}
+
+.param-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $primary-light;
+  font-family: 'Courier New', monospace;
+  background: white;
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+}

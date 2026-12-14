@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="18a719fb-a784-4103-96f4-68a5f55ee7fb" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>ProductFilter</name>
+  <display>ProductFilter</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <order>9</order>
+  <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+  <children>
+    <element id="42e06af2-62ae-413c-8c22-60fa3f7d49df" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Search</name>
+      <display>Search: string?</display>
+      <typeReference id="fa0146b1-1b42-41b9-9276-678d32648863">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>18a719fb-a784-4103-96f4-68a5f55ee7fb</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+    </element>
+  </children>
+</class>

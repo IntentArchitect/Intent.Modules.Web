@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5821767e-bf62-43d3-9e61-41419dc274a5" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>skills</name>
+  <display>skills</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>d5464250-c557-4dfc-aa5d-6a8ee07c2a30</parentFolderId>
+  <packageId>8e5c7d46-90fe-4828-b4cd-61e44c9b2a2c</packageId>
+  <packageName>${application.name}</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

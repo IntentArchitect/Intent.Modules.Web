@@ -179,6 +179,7 @@ Do NOT:
 - **The generated layout must visually match the sample layout**
 - **Add new utilities to `styles.scss`** only when reusable across multiple pages
 - **NEVER modify** existing styles in `styles.scss` or `theme.scss`—only add new ones
+- **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: The main-layout sample relies on component SCSS for viewport-filling layout. Copy/adapt sample SCSS unless those exact styles exist globally. Do not leave component SCSS empty if template uses classes that aren't confirmed global.
 
 ## Definition of Done

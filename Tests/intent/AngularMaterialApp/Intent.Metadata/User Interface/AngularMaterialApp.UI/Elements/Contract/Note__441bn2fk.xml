@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="ff87c33b-fe07-4ecb-a6d0-c0c3ca7d5179" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>Note</name>
+  <display>Note</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>c301735a-9954-4b36-9558-bb1e53bca0ee</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+  <children>
+    <element id="a0ebf594-5066-4987-b9f2-309dddb9f84f" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Id</name>
+      <display>Id: string</display>
+      <typeReference id="9b54f051-8215-4237-86e9-0de2b1449975">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>ff87c33b-fe07-4ecb-a6d0-c0c3ca7d5179</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+    </element>
+    <element id="ade8e29a-80a0-4f90-a876-78a810777221" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Text</name>
+      <display>Text: string</display>
+      <typeReference id="782b377c-025b-4195-aff0-1690a73521e1">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>ff87c33b-fe07-4ecb-a6d0-c0c3ca7d5179</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+    </element>
+  </children>
+</class>

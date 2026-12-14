@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="aee7de07-d8bf-47b2-913e-8a2ff4a6e8bf" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>A form to edit an existing product, pre-filled with its current values. Save updates it through UpdateProductCommand and returns to the product list; Cancel returns without saving.</comment>
+  <name>ProductEditPage</name>
+  <display>ProductEditPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>c73553bf-236e-4879-beeb-db50e55ece66</parentFolderId>
+  <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+  <packageName>ProductStore.Default.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/products/{id}/edit" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Edit Product" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="8edbd387-12d4-4fa8-b66e-7f3a150445c1" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>id</name>
+      <display>id: guid</display>
+      <typeReference id="8e0ff271-a97b-44cd-9221-6fd7c6fdfe77">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>aee7de07-d8bf-47b2-913e-8a2ff4a6e8bf</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="f324c4ea-bac2-450d-b1b1-cc7f09ca3472" name="[Route Parameter]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="9127a631-c06e-4dbf-860d-bee1d1665c79" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="88a143df-1072-4b32-b290-ea3931edc3c7" />
+      <parentFolderId>aee7de07-d8bf-47b2-913e-8a2ff4a6e8bf</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="9f8ae400-6c3a-4da7-929c-f60d79eddca3" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Loads the product for the route id through GetProductByIdQuery and fills the form with it.</comment>
+      <name>loadProduct</name>
+      <display>loadProduct(): void</display>
+      <typeReference id="e109fa7e-a016-4637-ade3-c6cd5fc42493" />
+      <parentFolderId>aee7de07-d8bf-47b2-913e-8a2ff4a6e8bf</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="f1ceff99-5be6-4328-87c4-532e9a275778">
+          <sourceEnd id="398053b2-82b8-4f30-8bad-278b7cabd21c" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadProduct</display>
+            <typeReference id="464c67e8-7011-4e41-8fb1-6e0b43787193">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="f1ceff99-5be6-4328-87c4-532e9a275778" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetProductByIdQuery</name>
+            <display>[call] Products.GetProductByIdQuery: ProductDto</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="bee5825f-3c03-4977-b86f-f3082895f374">
+              <typeId>380db8c1-112a-46e8-b821-cd8a8901b27e</typeId>
+              <typeName>GetProductByIdQuery</typeName>
+              <typePackageName>ProductStore.Api.Services</typePackageName>
+              <typePackageId>8c40ff74-bc25-4d1f-ac46-7e2dc3a7ac06</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="f7e280a2-c5bc-468f-919f-d97e36b110a9" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Validates the form and saves it through UpdateProductCommand (with the route id), then navigates back to ProductListPage.</comment>
+      <name>saveProduct</name>
+      <display>saveProduct(): void</display>
+      <typeReference id="11fe086a-09ec-4ceb-928b-d2a9a33667fa" />
+      <parentFolderId>aee7de07-d8bf-47b2-913e-8a2ff4a6e8bf</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="6dc79a24-e3fc-4e7f-b17e-e4811eabe3e4">
+          <sourceEnd id="cb68f452-14b9-43ee-a483-1bf3c85e5fe7" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: saveProduct</display>
+            <typeReference id="d1390b4a-9b84-4895-be55-732ecc12e98a">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="6dc79a24-e3fc-4e7f-b17e-e4811eabe3e4" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>UpdateProductCommand</name>
+            <display>[call] Products.UpdateProductCommand: void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="101bad90-a21a-4e5d-89fc-742a9b882530">
+              <typeId>66302a6f-7f0c-4134-8f21-ae317d2ecb2c</typeId>
+              <typeName>UpdateProductCommand</typeName>
+              <typePackageName>ProductStore.Api.Services</typePackageName>
+              <typePackageId>8c40ff74-bc25-4d1f-ac46-7e2dc3a7ac06</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

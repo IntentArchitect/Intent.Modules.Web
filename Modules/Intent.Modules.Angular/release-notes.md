@@ -1,3 +1,17 @@
+### Version 6.0.0
+
+> ⚠️ **NOTE**
+>
+> Breaking release, requiring Intent Architect 5.1.0 or later and Intent.Modelers.UI 2.0. Updating converts your User Interface model; see [Upgrading to 6.0](https://docs.intentarchitect.com/articles/modules-web/intent-angular/intent-angular.html#upgrading-to-60) for what to check.
+
+- New Feature: Built on Intent.Modelers.UI 2.0 (Pages, Dialogs and Components). Existing applications keep their files.
+- New Feature: Contracts in a folder or the package get their own TypeScript interface files.
+- New Feature: A Layout's Header, Sider, Footer and Profile Regions are scaffolded as their own components.
+- New Feature: A Component Operation's body is generated only when all of it can be; otherwise it's left for you or the AI to implement.
+- Improvement: A Page with no Route is routed at its name.
+- Fixed: Component styles no longer import `styles.scss`, which made production builds fail their budgets.
+- Fixed: A screen with two or more operations that call services didn't compile.
+
 ### Version 5.1.1
 
 - Improvement: Updated module dependencies to their latest versions.

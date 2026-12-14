@@ -1,4 +1,4 @@
-﻿using Intent.Engine;
+using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Metadata.WebApi.Api;
 using Intent.Modelers.Services.Api;
@@ -99,11 +99,18 @@ public static class ServiceProxyHelper
             .Concat(designers.SelectMany(x => x.GetAssociationsOfType(uiCallServiceOperationTypeId)))
             .Where(x =>
             {
+                // A Modelers.UI 2.0 Proxy Operation that calls a backend operation is generated as part of its
+                // Proxy's service (see ModelersUiProxyHelpers), so it doesn't make an implicit proxy too.
+                if ((x.SourceEnd.TypeReference?.Element as IElement)?.SpecializationTypeId == ProxyOperationSpecializationTypeId)
+                {
+                    return false;
+                }
+
                 var targetElement = x.TargetEnd.TypeReference?.Element as IElement;
 
                 return targetElement?.Package.Id != null &&
-                       !localPackageIds.Contains(targetElement.Package.Id) &&
-                       targetElement.HasHttpSettings();
+                    !localPackageIds.Contains(targetElement.Package.Id) &&
+                    targetElement.HasHttpSettings();
             })
             .Select(x => (IElement)x.TargetEnd.TypeReference.Element)
             .DistinctBy(x => x.Id)
@@ -117,6 +124,9 @@ public static class ServiceProxyHelper
     }
 
     public const string HttpSettingsDefinitionId = "b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6";
+
+    /// <summary>Modelers.UI 2.0's Proxy Operation.</summary>
+    private const string ProxyOperationSpecializationTypeId = "240c07ea-70a8-4479-b5ee-b2f5476212d3";
     public static bool HasHttpSettings(this IHasStereotypes? hasStereotypes)
     {
         return hasStereotypes?.HasStereotype(HttpSettingsDefinitionId) == true;

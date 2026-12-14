@@ -7,6 +7,7 @@ using Intent.Metadata.Models;
 using Intent.Modelers.UI.Api;
 using Intent.Modules.Angular.Api;
 using Intent.Modules.Angular.Api.Mappings;
+using Intent.Modules.Angular.Templates.Contract.Contract;
 using Intent.Modules.Angular.Templates.Shared.IntentDecorators;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
@@ -25,13 +26,13 @@ using Intent.Templates;
 namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
 {
     [IntentManaged(Mode.Merge, Signature = Mode.Fully)]
-    public partial class ComponentTypeScriptTemplate : TypeScriptTemplateBase<Intent.Modelers.UI.Api.ComponentModel>, ITypescriptFileBuilderTemplate
+    public partial class ComponentTypeScriptTemplate : TypeScriptTemplateBase<IUIElementModel>, ITypescriptFileBuilderTemplate
     {
         [IntentManaged(Mode.Fully)]
         public const string TemplateId = "Intent.Angular.Component.ComponentTypeScript";
 
         [IntentManaged(Mode.Merge, Signature = Mode.Fully, Body = Mode.Ignore)]
-        public ComponentTypeScriptTemplate(IOutputTarget outputTarget, Intent.Modelers.UI.Api.ComponentModel model) : base(TemplateId, outputTarget, model)
+        public ComponentTypeScriptTemplate(IOutputTarget outputTarget, IUIElementModel model = null) : base(TemplateId, outputTarget, model)
         {
             AddImport("Component", "@angular/core");
             AddImport("OnInit", "@angular/core");
@@ -41,12 +42,13 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
             AddTypeSource("Intent.Angular.HttpClients.PagedResult");
             AddTypeSource("Intent.Angular.HttpClients.HttpServiceProxy");
             AddTypeSource("Intent.Application.Dtos.DtoModel");
+            AddTypeSource(ContractTemplate.TemplateId);
             AddTypeSource(TemplateId);
 
             TypescriptFile = new TypescriptFile(this.GetFolderPath(), this)
                 .IntentManagedMerge();
 
-            AddModelDefinitions(model);
+            AddContracts(model);
 
             TypescriptFile.AddClass($"{ComponentName}Component", @class =>
             {
@@ -67,7 +69,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                     component.AddArgument(obj.GetText(""));
                 });
 
-                if (model.Operations.Any(o => o.Name == "ngOnInit"))
+                if (model.GetOperations().Any(o => o.Name == "ngOnInit"))
                 {
                     @class.ImplementsInterface("OnInit");
                 }
@@ -77,7 +79,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                     ctor.IntentManagedMerge();
                 });
 
-                foreach (var operation in model.Operations)
+                foreach (var operation in model.GetOperations())
                 {
                     @class.AddMethod(operation.Name.ToCamelCase(true), operation.ReturnType is null ? "void" : GetTypeName(operation.ReturnType), method =>
                     {
@@ -101,16 +103,22 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
 
                         TypescriptFile.AfterBuild(file =>
                         {
+                            if (TryHandOverBody(@class, method, operation))
+                            {
+                                return;
+                            }
+
                             var mappingManager = CreateMappingManager();
                             mappingManager.SetFromReplacement(operation, null);
 
+                            // TryHandOverBody has established that every action is an Invocation or a backend call
+                            // with the mapping it needs.
                             foreach (var action in operation.GetProcessingActions())
                             {
-                                if (action.IsInvocationModel() && action.Mappings.Count() == 1)
+                                if (action.IsInvocationModel())
                                 {
-                                    var operationMapping = action.Mappings.Single();
-                                    var mappedEnd = operationMapping.MappedEnds.FirstOrDefault(x => x.SourceElement.Id == action.Id) ?? throw new ElementException(action, "Mapping required for this invocation");
-                                    var invocation = mappingManager.GenerateSourceStatementForMapping(operationMapping, mappedEnd);
+                                    var mappedEnd = GetInvocationMappedEnd(action)!;
+                                    var invocation = mappingManager.GenerateSourceStatementForMapping(action.Mappings.Single(), mappedEnd);
                                     method.AddStatement(invocation);
                                     continue;
                                 }
@@ -119,7 +127,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                                 {
                                     var serviceCall = action.AsCallServiceOperationActionTargetEndModel();
                                     var parentElement = ((IElement)serviceCall.Element).ParentElement;
-                                    var invocationMapping = serviceCall.GetMapInvocationMapping();
+                                    var invocationMapping = serviceCall.GetMapInvocationMapping()!;
                                     var targetElement = (IElement)invocationMapping.TargetElement;
 
                                     const string commandSpecializationTypeId = "ccf14eb6-3a55-4d81-b5b9-d27311c70cb9";
@@ -151,7 +159,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                                             .Select(x => x.Template)
                                             .OfType<ITypescriptTemplate>()
                                             .FirstOrDefault(x => x.RootCodeContext.TryGetReferenceForModel(targetElement.Id, out _))
-                                                ?.RootCodeContext.GetReferenceForModel(targetElement.Id).Name) ?? throw new FriendlyException("Unable to resolve the service type for the service call to `" + targetElement.DisplayText + "`. Try installing a module to realize this service (e.g. `Intent.Blazor.HttpClients`)");
+                                            ?.RootCodeContext.GetReferenceForModel(targetElement.Id).Name) ?? throw new FriendlyException("Unable to resolve the service type for the service call to `" + targetElement.DisplayText + "`. Try installing a module to realize this service (e.g. `Intent.Blazor.HttpClients`)");
 
                                         var arguments = new List<TypescriptStatement>();
                                         if (targetElement.ChildElements.Any(x => x.SpecializationTypeId is dtoFieldTypeId))
@@ -178,34 +186,27 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                 foreach (var navigation in model.InternalElement.AssociatedElements.Where(e => e.IsNavigationEndModel() && e.IsNavigable))
                 {
                     var navigationModel = navigation.AsNavigationEndModel();
-                    if (!navigationModel.Element.AsComponentModel().HasPage())
+                    if (!navigationModel.Element.IsPageModel())
                     {
-                        throw new ElementException(navigationModel.Element, "Navigation is targeting a Component that isn't a page. Please add the Page stereotype to the targeted Component.");
+                        var target = (IElement)navigationModel.Element;
+                        throw new ElementException(target, $"A Navigation from `{model.InternalElement.Name}` targets `{target.Name}`, which is a {target.SpecializationType}. Navigation must target a Page: open a Dialog with Show Dialog, and place a Component with Composition.");
                     }
 
-                    var toComponent = navigationModel.Element.AsComponentModel();
+                    var toComponent = navigationModel.Element.AsPageModel();
 
                     @class.AddMethod(navigation.Name?.ToCamelCase(true) ?? $"navigateTo{toComponent.Name}", "void", method =>
                     {
                         var parameters = toComponent.Properties.Where(x => x.HasRouteParameter() || x.HasQueryParameter());
-                        var routeManager = new RouteManager(toComponent.GetPage().Route(), [.. parameters]);
+                        var routeManager = new RouteManager(toComponent.GetAngularRoute(), [.. parameters]);
 
-                        this.AddImport("Router", "@angular/router");
-                        var ctor = @class.Constructors.First();
-                        if (!ctor.Parameters.Any(p => p.Name == "router"))
-                        {
-                            ctor.AddParameter("router", this.UseType("Router", "@angular/router"), param =>
-                            {
-                                param.WithPrivateFieldAssignment();
-                            });
-                        }
+                        InjectRouter(@class);
 
                         method.AddStatement(routeManager.GetRouteInvocationText(this, method));
                     });
                 }
             }).AfterBuild(file =>
             {
-                foreach (var model in Model.Properties)
+                foreach (var model in Model.GetProperties())
                 {
                     var fieldType = GetTypeName(model.TypeReference);
                     if (model.TypeReference.IsNullable)
@@ -259,97 +260,183 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
             return mappingManager;
         }
 
-        private void AddModelDefinitions(ComponentModel model)
+        /// <summary>
+        /// A Contract nested in the screen is generated inside its file, as an interface: a Contract has properties
+        /// only. A Contract in a folder or the package gets a file of its own from the Contract template.
+        /// </summary>
+        private void AddContracts(IUIElementModel model)
         {
-            foreach (var modelDef in model.ModelDefinitions)
+            foreach (var contract in model.GetContracts())
             {
-                // the defacto standard should be interfaces, but they cannot contain operations
-                // or contructors. So add class if required, but otherwise add interface
-                if (modelDef.Constructors.Any() || modelDef.Operations.Any())
+                TypescriptFile.AddInterface(contract.Name, @interface =>
                 {
-                    AddClassModelDefinition(model, modelDef);
-                    continue;
-                }
+                    foreach (var propertyModel in contract.Properties)
+                    {
+                        var fieldType = GetTypeName(propertyModel.TypeReference);
+                        if (propertyModel.TypeReference.IsNullable)
+                        {
+                            fieldType = $"{fieldType} | null";
+                        }
 
-                AddInterfaceModelDefinition(model, modelDef);
+                        @interface.AddField(propertyModel.Name.ToCamelCase(true), fieldType);
+                    }
+                });
             }
         }
 
-        private void AddInterfaceModelDefinition(ComponentModel model, ModelDefinitionModel modelDef)
+        /// <summary>
+        /// An operation's body is generated whole or not at all, as in Intent.Blazor. When any of its actions can't be
+        /// generated, or it returns a value, the body is handed over to the developer or AI instead. Emitting only the
+        /// parts that can be generated would leave a body that does some of what the model says, or that doesn't
+        /// compile. It is handed over when the operation:
+        /// <list type="bullet">
+        /// <item>invokes another operation with no Invocation mapping to build the call from;</item>
+        /// <item>calls a Modelers.UI 2.0 Proxy Operation;</item>
+        /// <item>calls a backend operation with no Invocation mapping, the normal case in a 2.0 model, whose designer
+        /// rules leave field mappings to code;</item>
+        /// <item>navigates or shows a dialog, which this module doesn't generate inside an operation;</item>
+        /// <item>returns a value, which a generated body never does: its service calls subscribe rather than
+        /// return.</item>
+        /// </list>
+        /// A mapping that exists is trusted, as in Intent.Blazor, even if it leaves fields unmapped.
+        /// <para>
+        /// The services the body needs are injected: a Proxy's service (from Intent.Angular.HttpClients, resolved by
+        /// the Proxy's id), the service of every backend operation it calls, and <c>Router</c> when it navigates. An
+        /// operation that calls a service also keeps <c>isLoading</c> and <c>serviceErrors.{method}Error</c>. The
+        /// method gets <c>@IntentIgnoreBody()</c>, and its body starts empty (apart from <c>ngOnInit</c>'s reading of
+        /// route and query parameters), or throwing when the operation returns a value. Once handed over,
+        /// <c>@IntentIgnoreBody()</c> keeps the body even if the model later changes.
+        /// </para>
+        /// <para>
+        /// A method already in the file keeps its body instead: the weaver keeps its decorator from the file (usually
+        /// <c>@IntentMerge()</c> on a body that was generated), so the body is read back from the file and written
+        /// again on every run.
+        /// </para>
+        /// </summary>
+        private bool TryHandOverBody(TypescriptClass @class, TypescriptMethod method, ComponentOperationModel operation)
         {
-            TypescriptFile.AddInterface(modelDef.Name, @interface =>
+            var actions = operation.GetProcessingActions();
+            var calls = actions
+                .Where(action => action.IsCallServiceOperationActionTargetEndModel())
+                .Select(action => action.AsCallServiceOperationActionTargetEndModel())
+                .ToList();
+            var proxyCalls = calls.Where(IsProxyCall).ToList();
+            var backendCalls = calls.Where(call => !IsProxyCall(call)).ToList();
+            var navigates = actions.Any(action => action.IsNavigationTargetEndModel());
+
+            var isComplete = !actions.Any(action => action.IsInvocationModel() && GetInvocationMappedEnd(action) is null)
+                             && proxyCalls.Count == 0
+                             && backendCalls.All(call => call.GetMapInvocationMapping() is not null)
+                             && !navigates
+                             && !actions.Any(action => action.IsShowDialogTargetEndModel())
+                             && operation.ReturnType is null;
+            if (isComplete)
             {
-                foreach (var propertyModel in modelDef.Properties)
+                return false;
+            }
+
+            foreach (var proxyId in proxyCalls.Select(call => ((IElement)call.Element).ParentElement?.Id).Where(id => id is not null).Distinct())
+            {
+                if (TryGetTypeName(HttpServiceProxyTemplateId, proxyId, out var proxyServiceName))
                 {
-                    var propName = propertyModel.Name.ToCamelCase(true);
-                    var fieldType = GetTypeName(propertyModel.TypeReference);
-
-                    if (propertyModel.TypeReference.IsNullable)
-                    {
-                        fieldType = $"{fieldType} | null";
-                    }
-
-                    @interface.AddField(propName, fieldType);
+                    @class.InjectServiceProperty(this, proxyServiceName);
                 }
-            });
+            }
+
+            // The same service a generated call would use: the backend operation's parent (its service, or the
+            // folder an implicit proxy groups a Command or Query by), else its package.
+            foreach (var call in backendCalls)
+            {
+                var parentElement = ((IElement)call.Element)?.ParentElement;
+                var serviceType = parentElement is not null
+                    ? GetTypeName(parentElement)
+                    : GetTypeName(call.Package.AsTypeReference());
+                @class.InjectServiceProperty(this, serviceType);
+            }
+
+            // The members a generated service call uses (isLoading, serviceErrors.{method}Error, finalize) are kept
+            // too. A body that was generated before it was handed over, such as an upgraded 1.x operation that also
+            // shows a dialog, still uses them, and its HTML may show the error.
+            if (calls.Count > 0)
+            {
+                @class.InjectServiceUtilityFields(method.Name);
+                this.AddImport("finalize", "rxjs");
+            }
+
+            if (navigates)
+            {
+                InjectRouter(@class);
+            }
+
+            // The only statements already in the body are ngOnInit's reads of route and query parameters, which
+            // compile and which the hand-written body still needs. Nothing an action generates has been added yet.
+            method.Decorators.RemoveAll(decorator => decorator.Name is "IntentMerge" or "IntentIgnoreBody");
+            method.AddDecorator("IntentIgnoreBody");
+
+            // The weaver keeps the decorator on disk, so a method whose body was generated keeps @IntentMerge() and
+            // would take this empty body in place of its own. Writing its current body back keeps it, and keeps it
+            // on every later run, as Intent.Blazor keeps a body it hands over.
+            if (TryGetExistingFileContent(out var existingContent) &&
+                TypescriptMethodBodyReader.TryGetMethodBody(existingContent, @class.Name, method.Name, out var existingBody) &&
+                !string.IsNullOrWhiteSpace(existingBody))
+            {
+                method.Statements.Clear();
+                method.AddStatement(ToStatementText(existingBody));
+                return true;
+            }
+
+            if (operation.ReturnType is not null)
+            {
+                method.AddStatement("throw new Error('Not implemented');");
+            }
+
+            return true;
         }
 
-        private void AddClassModelDefinition(ComponentModel model, ModelDefinitionModel modelDef)
+        /// <summary>
+        /// A body read from the file as one statement. The builder indents a statement's first line, so that line's
+        /// indentation is removed; the others keep theirs, as the multi-line statements this template writes do.
+        /// </summary>
+        private static string ToStatementText(string body)
         {
-            TypescriptFile.AddClass(modelDef.Name, @class =>
+            var lines = body.Replace("\r\n", "\n").Split('\n').ToList();
+            while (lines.Count > 0 && string.IsNullOrWhiteSpace(lines[0]))
             {
-                foreach (var constructorModel in modelDef.Constructors)
-                {
-                    @class.AddConstructor(ctor =>
-                    {
-                        foreach (var parameter in constructorModel.Parameters)
-                        {
-                            ctor.AddParameter(parameter.Name.ToCamelCase(true), GetTypeName(parameter.TypeReference));
-                        }
-                    });
-                }
+                lines.RemoveAt(0);
+            }
 
-                foreach (var propertyModel in modelDef.Properties)
-                {
-                    var propName = propertyModel.Name.ToCamelCase(true);
-                    var fieldType = GetTypeName(propertyModel.TypeReference);
-
-                    if (propertyModel.TypeReference.IsNullable)
-                    {
-                        fieldType = $"{fieldType} | null";
-                    }
-
-                    @class.AddField(propName, fieldType, @field =>
-                    {
-                        if (propertyModel.TypeReference.IsNullable && string.IsNullOrWhiteSpace(propertyModel.Value))
-                        {
-                            @field.WithValue("null");
-                        }
-
-                        if (!string.IsNullOrWhiteSpace(propertyModel.Value))
-                        {
-                            field.WithValue(propertyModel.Value);
-                        }
-
-                    });
-                }
-
-                foreach (var operationModel in modelDef.Operations)
-                {
-                    @class.AddMethod(operationModel.Name.ToCamelCase(true), GetTypeName(operationModel.TypeReference), method =>
-                    {
-                        foreach (var parameter in operationModel.Parameters)
-                        {
-                            method.AddParameter(parameter.Name.ToCamelCase(true), GetTypeName(parameter.TypeReference));
-                        }
-                    });
-                }
-            });
+            lines[0] = lines[0].TrimStart();
+            return string.Join("\n", lines).TrimEnd();
         }
+
+        private static bool IsProxyCall(CallServiceOperationActionTargetEndModel call) =>
+            call.Element?.SpecializationTypeId == ProxyOperationModel.SpecializationTypeId;
+
+        /// <summary>The end of an Invocation's one mapping that the call is built from, or null when there is none.</summary>
+        private static IElementToElementMappedEnd? GetInvocationMappedEnd(IElement invocation) =>
+            invocation.Mappings.Count() == 1
+                ? invocation.Mappings.Single().MappedEnds.FirstOrDefault(x => x.SourceElement?.Id == invocation.Id)
+                : null;
+
+        private void InjectRouter(TypescriptClass @class)
+        {
+            this.AddImport("Router", "@angular/router");
+            var ctor = @class.Constructors.First();
+            if (!ctor.Parameters.Any(p => p.Name == "router"))
+            {
+                ctor.AddParameter("router", this.UseType("Router", "@angular/router"), param =>
+                {
+                    param.WithPrivateFieldAssignment();
+                });
+            }
+        }
+
+        /// <summary>The Intent.Angular.HttpClients template that generates a Proxy's service. Referenced by id so this module takes no dependency on it.</summary>
+        private const string HttpServiceProxyTemplateId = "Intent.Angular.HttpClients.HttpServiceProxy";
 
         private void ConfigureOnInitOperation(TypescriptClass @class, TypescriptMethod method)
         {
-            var addRouteExtraction = Model.HasPage() && Model.Properties.Any(p => p.HasRouteParameter() || p.HasQueryParameter());
+            var addRouteExtraction = Model is PageModel && Model.GetProperties().Any(p => p.HasRouteParameter() || p.HasQueryParameter());
 
             if (addRouteExtraction)
             {
@@ -365,7 +452,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
 
             if (addRouteExtraction)
             {
-                foreach (var prop in Model.Properties.Where(p => p.HasRouteParameter() || p.HasQueryParameter()))
+                foreach (var prop in Model.GetProperties().Where(p => p.HasRouteParameter() || p.HasQueryParameter()))
                 {
                     // set some defaults
                     var propertyNullable = false;
@@ -406,10 +493,10 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
 
         public override void BeforeTemplateExecution()
         {
-            if (Model.HasPage())
+            if (Model is PageModel page)
             {
                 ExecutionContext.EventDispatcher.Publish(new ComponentCreatedEvent($"{ComponentName}Component", $"app-{ComponentName.ToKebabCase().ToLower()}",
-                    Model.GetPage().Route(), Model));
+                    page.GetAngularRoute(), page));
             }
 
             base.BeforeTemplateExecution();
@@ -419,11 +506,11 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
         {
             get
             {
-                if (Model.Name.EndsWith("Component", StringComparison.InvariantCultureIgnoreCase))
+                if (Model.InternalElement.Name.EndsWith("Component", StringComparison.InvariantCultureIgnoreCase))
                 {
-                    return Model.Name.Substring(0, Model.Name.Length - "Component".Length);
+                    return Model.InternalElement.Name.Substring(0, Model.InternalElement.Name.Length - "Component".Length);
                 }
-                return Model.Name;
+                return Model.InternalElement.Name;
             }
         }
 
@@ -439,9 +526,9 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                 relativeLocation: $"{string.Join("/", Model.GetParentFolderNames().Select(f => f.ToKebabCase()))}/{ComponentName.ToKebabCase()}",
                 className: $"{ComponentName}Component"
             )
-            .WithAISummary("Implementation of the typescript codebehind for the " + Model.Name + " component/page.")
-            .WithAIContext(
-                """
+                .WithAISummary("Implementation of the typescript codebehind for the " + Model.InternalElement.Name + " component/page.")
+                .WithAIContext(
+                    """
                 - Search for and use any appropriate skills when implementing or modiying this file. If you find a qualifying skill, you MUST follow its instructions, unless specifically instructed otherwise.
                 - Treat 'use an applicable skill' as a hard requirement; do not proceed with implementation until you’ve either used a skill or explicitly confirmed no skill applies.
                 """);

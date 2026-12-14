@@ -50,7 +50,7 @@
             <sources>
               <source identifier="LoadProducts.GetProductsQuery" mappingType="Invocation Mapping" mappingTypeId="ab447316-1252-49bc-a695-f34cb00a3cdc">
                 <path>
-                  <target id="2ade55d1-e679-4a33-90b5-a8d36adccde8" name="ProductList" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="2ade55d1-e679-4a33-90b5-a8d36adccde8" name="ProductList" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="b956b87c-7d5b-462f-bd16-03d9fdeb6f50" name="LoadProducts" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="8a486d6a-3216-4bfe-bf9c-210c91715216" name="GetProductsQuery" type="association" specialization="Call Service Operation Action Target End" specializationId="475f0810-2b4a-40da-8eb8-697cb62f7dbe" />
                 </path>
@@ -66,16 +66,16 @@
           <mappedEnd>
             <expression>{LoadProducts.GetProductsQuery.response}</expression>
             <path>
-              <target id="2ade55d1-e679-4a33-90b5-a8d36adccde8" name="ProductList" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+              <target id="2ade55d1-e679-4a33-90b5-a8d36adccde8" name="ProductList" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
               <target id="e8598309-3a46-4415-b408-5274b9568021" name="ProductsModels" type="element" specialization="Property" specializationId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
             </path>
             <sources>
               <source identifier="LoadProducts.GetProductsQuery.response" mappingType="Data Mapping" mappingTypeId="9cccf6be-31be-4ac0-a026-ed0c4f5578bf">
                 <path>
-                  <target id="2ade55d1-e679-4a33-90b5-a8d36adccde8" name="ProductList" type="element" specialization="Component" specializationId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+                  <target id="2ade55d1-e679-4a33-90b5-a8d36adccde8" name="ProductList" type="element" specialization="Page" specializationId="52a93994-676d-4eee-af93-8ec3522a2684" />
                   <target id="b956b87c-7d5b-462f-bd16-03d9fdeb6f50" name="LoadProducts" type="element" specialization="Component Operation" specializationId="e030c97a-e066-40a7-8188-808c275df3cb" />
                   <target id="8a486d6a-3216-4bfe-bf9c-210c91715216" name="GetProductsQuery" type="association" specialization="Call Service Operation Action Target End" specializationId="475f0810-2b4a-40da-8eb8-697cb62f7dbe" />
-                  <target id="2f68b1a4-a523-4987-b3da-f35e6e8e146b" name="response" type="static-mappable" specialization="response" specializationId="2f68b1a4-a523-4987-b3da-f35e6e8e146b">
+                  <target id="616f2c2d-8bb0-4bfc-8833-30fa38c1f667" name="response" type="static-mappable" specialization="response" specializationId="616f2c2d-8bb0-4bfc-8833-30fa38c1f667">
                     <typeReference>
                       <typeId>23627eb6-569c-4767-be6c-1976f8beab5f</typeId>
                       <isNavigable>true</isNavigable>

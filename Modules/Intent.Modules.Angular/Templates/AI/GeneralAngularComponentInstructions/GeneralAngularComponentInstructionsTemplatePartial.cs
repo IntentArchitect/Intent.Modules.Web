@@ -37,9 +37,10 @@ You are a senior Angular engineer. Build modern Angular Material UIs that compil
 ## Core Rules
 
 ### Styling
-- Prefer existing global styles from `styles.scss` and theme variables from `theme.scss`.
+- Prefer existing global classes from `styles.scss` (used by class name in templates) and tokens/mixins from `theme.scss`.
+- A component `.scss` must NEVER `@use` `styles.scss`: that copies all global and Material theme CSS into the component and breaks the `anyComponentStyle` budget. It may `@use` only `theme.scss` (e.g. `@use '../../../theme' as *;`), which emits no CSS, and should `@include` its mixins rather than `@extend` global classes.
 - Keep component `.scss` files minimal and component-specific.
-- You may add new utilities/patterns to `styles.scss` and new variables to `theme.scss` if needed.
+- You may add new global classes to `styles.scss`, and new shared tokens or mixins (never CSS rules) to `theme.scss`, if needed.
 - Do not modify or override existing styles, classes, or theme values.
 
 ### File Safety
@@ -155,6 +156,7 @@ Use `mat-datepicker` for dates, `mat-slide-toggle` or `mat-checkbox` for boolean
 - [ ] No comments were added.
 - [ ] Existing styles in `styles.scss` and `theme.scss` were not changed.
 - [ ] Component `.scss` remains minimal and component-specific.
+- [ ] Component `.scss` does not `@use` `styles.scss` (only `theme.scss`).
 - [ ] Forms are validated for create, save, and update flows.
 """).WithFrontMatter(fm =>
                 {

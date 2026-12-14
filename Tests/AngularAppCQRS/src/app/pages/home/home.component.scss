@@ -1,6 +1,5 @@
 // Default Home Component Styles. This can overridden or modified as needed manually or using AI
-@use '../../../theme' as theme;
-@use '../../../styles.scss' as *;
+@use '../../../theme' as *;
 
 :host {
   display: block;
@@ -9,19 +8,19 @@
 }
 
 .home-container {
-  @extend .page-container;
+  @include page-container;
 }
 
 // Override icon badge with accent color
 .icon-badge {
   background: $accent-gradient;
-  box-shadow: 0 8px 20px rgba(theme.$accent-color, 0.3);
+  box-shadow: 0 8px 20px rgba($accent-color, 0.3);
 }
 
 // Override info-display to use accent color
 .info-display {
-  background: linear-gradient(135deg, rgba(theme.$accent-color, 0.08) 0%, rgba(theme.$accent-light, 0.12) 100%);
-  border-left: 4px solid theme.$accent-color;
+  background: linear-gradient(135deg, rgba($accent-color, 0.08) 0%, rgba($accent-light, 0.12) 100%);
+  border-left: 4px solid $accent-color;
 }
 
 // Component-specific description override

@@ -9,6 +9,14 @@
   <parentFolderId>f30d6d44-48bb-4511-9345-dca368e03234</parentFolderId>
   <packageId>2f554248-0cba-4543-bb70-00ac850dc428</packageId>
   <packageName>AngularAppCQRS.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
   <stereotypes />
   <metadata />
   <childElements />

@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using Intent.Modelers.UI.Api;
 using Intent.Modules.Angular.Templates.Component.ComponentTypeScript;
 using Intent.Modules.Angular.Templates.Component.LayoutComponentTypescript;
+using Intent.Modules.Angular.Templates.Component.LayoutRegionTypeScript;
+using Intent.Modules.Angular.Templates.Contract.Contract;
 using Intent.Modules.Angular.Templates.Core.AppComponent;
 using Intent.Modules.Angular.Templates.Core.AppConfig;
 using Intent.Modules.Angular.Templates.Core.AppRoutes;
@@ -22,12 +24,12 @@ namespace Intent.Modules.Angular.Templates
 {
     public static class TemplateExtensions
     {
-        public static string GetComponentTypeScriptTemplateName<T>(this IIntentTemplate<T> template) where T : ComponentModel
+        public static string GetComponentTypeScriptTemplateName<T>(this IIntentTemplate<T> template) where T : IUIElementModel
         {
             return template.GetTypeName(ComponentTypeScriptTemplate.TemplateId, template.Model);
         }
 
-        public static string GetComponentTypeScriptTemplateName(this IIntentTemplate template, ComponentModel model)
+        public static string GetComponentTypeScriptTemplateName(this IIntentTemplate template, IUIElementModel model)
         {
             return template.GetTypeName(ComponentTypeScriptTemplate.TemplateId, model);
         }
@@ -40,6 +42,26 @@ namespace Intent.Modules.Angular.Templates
         public static string GetLayoutComponentTypescriptTemplateName(this IIntentTemplate template, LayoutModel model)
         {
             return template.GetTypeName(LayoutComponentTypescriptTemplate.TemplateId, model);
+        }
+
+        public static string GetLayoutRegionTypeScriptTemplateName<T>(this IIntentTemplate<T> template) where T : RegionModel
+        {
+            return template.GetTypeName(LayoutRegionTypeScriptTemplate.TemplateId, template.Model);
+        }
+
+        public static string GetLayoutRegionTypeScriptTemplateName(this IIntentTemplate template, RegionModel model)
+        {
+            return template.GetTypeName(LayoutRegionTypeScriptTemplate.TemplateId, model);
+        }
+
+        public static string GetContractTemplateName<T>(this IIntentTemplate<T> template) where T : ContractModel
+        {
+            return template.GetTypeName(ContractTemplate.TemplateId, template.Model);
+        }
+
+        public static string GetContractTemplateName(this IIntentTemplate template, ContractModel model)
+        {
+            return template.GetTypeName(ContractTemplate.TemplateId, model);
         }
 
         public static string GetAppComponentTemplateName(this IIntentTemplate template)

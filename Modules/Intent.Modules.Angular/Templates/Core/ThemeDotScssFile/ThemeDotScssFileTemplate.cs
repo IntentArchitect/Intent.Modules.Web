@@ -29,6 +29,8 @@ namespace Intent.Modules.Angular.Templates.Core.ThemeDotScssFile
             // return default content
             return @$"// You can add theme styles to this file, and also import other style files
 // Theme Variables - Colors, Gradients, Shadows, and Design Tokens
+// This file must not emit any CSS: component styles `@use` it (never styles.scss), so anything
+// it outputs would be duplicated into every component.
 
 // Primary Colors
 $primary-color: #1976d2;
@@ -87,6 +89,28 @@ $spacing-md: 1rem;
 $spacing-lg: 1.5rem;
 $spacing-xl: 2rem;
 $spacing-2xl: 3rem;
+
+// Shared mixins - `@include` these from component styles instead of `@extend`ing global classes
+@mixin page-container {{
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: $background-gradient;
+  padding: 3rem 2rem 0;
+  overflow: hidden;
+}}
+
+@mixin info-display {{
+  background: $info-gradient;
+  border-left: 4px solid $primary-light;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}}
 ";
         }
     }

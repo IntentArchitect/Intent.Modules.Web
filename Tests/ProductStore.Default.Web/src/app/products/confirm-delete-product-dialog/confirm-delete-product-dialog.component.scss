@@ -1,0 +1,36 @@
+@use '../../../theme' as *;
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.dialog {
+  background: white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: $spacing-lg;
+  width: min(400px, 90vw);
+
+  h2 {
+    margin: 0 0 $spacing-sm;
+    font-size: 1.25rem;
+    color: $text-primary;
+  }
+
+  p {
+    margin: 0;
+    color: $text-secondary;
+    line-height: 1.5;
+  }
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: $spacing-lg;
+}

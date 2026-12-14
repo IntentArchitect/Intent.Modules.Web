@@ -19,9 +19,9 @@ namespace Intent.Modules.Angular.Templates.Core.StylesDotScssFile
             }
 
             return $@"// You can add global styles to this file, and also import other style files 
+// Component styles must never `@use` this file (that duplicates all of it into every component);
+// they `@use` theme.scss for the shared tokens and mixins instead.
 
-// Forward theme variables so they're available to files that import this file
-@forward 'theme.scss';
 @use './theme.scss' as *;
 
 body {{ 
@@ -34,13 +34,7 @@ body {{
 
 // Common page component styles
 .page-container {{
-  height: 100%;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  background: $background-gradient;
-  padding: 3rem 2rem 0;
-  overflow: hidden;
+  @include page-container;
 }}
 
 .content-wrapper {{
@@ -128,14 +122,7 @@ body {{
 }}
 
 .info-display {{
-  background: $info-gradient;
-  border-left: 4px solid $primary-light;
-  padding: $spacing-lg;
-  border-radius: $radius-lg;
-  margin-bottom: $spacing-xl;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include info-display;
 }}";
         }
     }

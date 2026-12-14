@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="8c6aa07a-981e-4c5e-8103-6998a6d5487b" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>models</name>
+  <display>models</display>
+  <parentFolderId>ea7e79e1-1f47-4492-a5ff-df0164d5b76a</parentFolderId>
+  <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+  <packageName>ProductStore.Default.Web</packageName>
+  <children>
+    <element id="f7da0f81-cf53-4deb-bc7b-cd002f5d6732" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.DtoContract</name>
+      <display>Intent.Angular.HttpClients.DtoContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>8c6aa07a-981e-4c5e-8103-6998a6d5487b</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="5a309a6d-b05d-4afa-a6cc-f4340416a9ee" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.EnumContract</name>
+      <display>Intent.Angular.HttpClients.EnumContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>8c6aa07a-981e-4c5e-8103-6998a6d5487b</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="3b48bbd0-4e3e-477c-907a-e83fedf0afa6" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.JsonResponse</name>
+      <display>Intent.Angular.HttpClients.JsonResponse</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>8c6aa07a-981e-4c5e-8103-6998a6d5487b</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="d7720be3-0fa2-46be-91bf-4b96844c62db" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.PagedResult</name>
+      <display>Intent.Angular.HttpClients.PagedResult</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>8c6aa07a-981e-4c5e-8103-6998a6d5487b</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

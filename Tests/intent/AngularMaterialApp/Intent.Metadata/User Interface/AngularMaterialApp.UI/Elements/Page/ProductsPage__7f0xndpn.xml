@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="8a9a5d6b-8844-4793-adb2-e5fd74b391bf" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Lists products as cards. The user can edit a product in a dialog, load a weather forecast and add a note.</comment>
+  <name>ProductsPage</name>
+  <display>ProductsPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>d739e4df-4b42-4d30-a86d-0f85efe96ebd</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/products" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="6b425664-0e81-400a-8b18-159791e33abf" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="1b67b19b-bd6b-4b6f-bc72-8822e41b5667" />
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="103a4361-029e-4d1e-8e35-dc6e4b892ab8" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>loadProducts</name>
+      <display>loadProducts(): void</display>
+      <typeReference id="f226d0fe-672a-4ca0-9937-3a0366b9c9a5" />
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="7b766750-23e9-4a21-bf26-de3d237cc697">
+          <sourceEnd id="8dadd42f-a3d8-43c0-a17d-d25729f48dee" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadProducts</display>
+            <typeReference id="79d2aa40-8d5f-45bd-a21f-8530c886c758">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="7b766750-23e9-4a21-bf26-de3d237cc697" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetProductsQuery</name>
+            <display>[call] Products.GetProductsQuery: ProductDto[*]</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="941f4546-8c52-4984-a193-66d6b7dfbb08">
+              <typeId>f94c172b-7042-4cf5-a12f-cc24348e5bef</typeId>
+              <typeName>GetProductsQuery</typeName>
+              <typePackageName>DotNetBackEndService.Services</typePackageName>
+              <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="91ed68c9-3c23-4041-b5f4-0277cf67efc5" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>loadProductsViaProxy</name>
+      <display>loadProductsViaProxy(): void</display>
+      <typeReference id="2590642e-6fde-40f8-b8b1-686fbb8651aa" />
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="68b910da-ac35-48e2-b94a-b01766a5ed5f">
+          <sourceEnd id="7462b642-545a-4ad2-8828-3470d22b8853" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadProductsViaProxy</display>
+            <typeReference id="dd285223-f241-495c-93d6-9b24bd2845d5">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="68b910da-ac35-48e2-b94a-b01766a5ed5f" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ListProducts</name>
+            <display>[call] ProductsProxy.ListProducts(): ProductDto[*]</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="63f1de83-14be-4fe8-91c0-597b38035904">
+              <typeId>fa8b90ed-2345-4f0d-a98d-62a723e5c39c</typeId>
+              <typeName>ListProducts</typeName>
+              <typePackageName>AngularMaterialApp.UI</typePackageName>
+              <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="6fbdf558-2a40-43fd-8f4b-3b8ef2cf0e80" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>loadWeather</name>
+      <display>loadWeather(city: string): WeatherForecast[*]</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="7f369f7e-ceb8-42d9-9c60-266c7149d477">
+        <typeId>f6114688-696c-4c62-93d8-06fc78805ece</typeId>
+        <typeName>WeatherForecast</typeName>
+        <isCollection>true</isCollection>
+        <typePackageName>AngularMaterialApp.UI</typePackageName>
+        <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+      </typeReference>
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="15a35ee6-8fbe-47eb-a68b-00be9549a7a6" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>city</name>
+          <display>in : city: string</display>
+          <typeReference id="5008b826-4129-4af2-8e59-8619d05d62e9">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>6fbdf558-2a40-43fd-8f4b-3b8ef2cf0e80</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="0f67d1e0-0461-43c2-bb73-2d7037a17bf8">
+          <sourceEnd id="027df7da-669a-48c1-ad0a-b3f2aed15633" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadWeather</display>
+            <typeReference id="fb476531-de98-4d36-8b64-12af3a58f268">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="0f67d1e0-0461-43c2-bb73-2d7037a17bf8" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetForecast</name>
+            <display>[call] NotesApi.GetForecast(city: string, days: int): WeatherForecast[*]</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="f53de952-580d-48f5-9108-4d468280e1a0">
+              <typeId>4f4d4429-5b7f-47be-a896-97bfa6480f5f</typeId>
+              <typeName>GetForecast</typeName>
+              <typePackageName>AngularMaterialApp.UI</typePackageName>
+              <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="ef9f85f5-7698-47f1-8ac5-066c67c73d8c" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>addNote</name>
+      <display>addNote(text: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="d1864fe7-2b96-48e4-b0f0-624fa324c880" />
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="de6f5dbc-7483-44fc-b11c-e531d71f325d" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>text</name>
+          <display>in : text: string</display>
+          <typeReference id="1a29dc1d-5abf-44f4-915b-f0fbb0c687e3">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>ef9f85f5-7698-47f1-8ac5-066c67c73d8c</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="afc891e9-6183-4d44-ad9e-d88e6fded1b9">
+          <sourceEnd id="8c4a028f-9975-4360-8657-8d3d30e61bd4" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: addNote</display>
+            <typeReference id="4fe6e74b-40ea-43eb-9a76-a38e602786d0">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="afc891e9-6183-4d44-ad9e-d88e6fded1b9" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>CreateNote</name>
+            <display>[call] NotesApi.CreateNote(request: NoteRequest): Note</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="1e86e524-937b-4fc9-8e58-74b648b655e8">
+              <typeId>6c06bfb5-70fc-48c8-aa7a-1a63a253d897</typeId>
+              <typeName>CreateNote</typeName>
+              <typePackageName>AngularMaterialApp.UI</typePackageName>
+              <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="62bb01af-0470-4955-83fa-1893759fc8b2" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>editProduct</name>
+      <display>editProduct(productId: guid): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="826cd358-e4d5-4567-b337-81150996305c" />
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="9cb43fa5-e433-49c9-873e-9976fecb1434" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>productId</name>
+          <display>in : productId: guid</display>
+          <typeReference id="c0ac8e3c-8a60-4dcf-a66d-a60ea21dda64">
+            <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+            <typeName>guid</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>62bb01af-0470-4955-83fa-1893759fc8b2</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="cfaa2631-e1ba-49e0-bfbb-d6e009601f84">
+          <sourceEnd id="71593ef2-868c-434e-9a21-4e54566c831e" type="Show Dialog Source End" typeId="ad3de626-cb72-4dde-966b-122a6b386fb7">
+            <display>: editProduct</display>
+            <typeReference id="21396457-f04c-46ae-b43a-2025accdfd1e">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="cfaa2631-e1ba-49e0-bfbb-d6e009601f84" type="Show Dialog Target End" typeId="c44a7969-abfa-4073-ab2c-d2d0f1f6bd2f">
+            <name>ShowEditProductDialog</name>
+            <display>[show] EditProductDialog</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="e24d45e0-864c-4d4f-8a04-6aa484f26f16">
+              <typeId>2cd22a4b-e06c-4a7e-94d9-0d3484e816ff</typeId>
+              <typeName>EditProductDialog</typeName>
+              <typePackageName>AngularMaterialApp.UI</typePackageName>
+              <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Show Dialog</associationType>
+          <associationTypeId>2a309fb2-c487-4c00-9462-16dac9824731</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="930d9906-54cb-4d2b-b4a8-ab300689be07" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Opens a product's details page. Test: a Navigation inside an operation hands the body over and injects Router.</comment>
+      <name>openProduct</name>
+      <display>openProduct(id: guid): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="a20ada66-23b0-476b-9866-52b4fe27d457" />
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="905c2873-38d8-44f5-8c1b-304e29e141af" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: guid</display>
+          <typeReference id="33dee9f1-ab09-4602-8218-47889597e803">
+            <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+            <typeName>guid</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>930d9906-54cb-4d2b-b4a8-ab300689be07</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="53146cb3-98b6-458d-8f45-87931245a0bf">
+          <sourceEnd id="bfde02b9-ff62-438b-9f31-c325a7fda124" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+            <display>: openProduct</display>
+            <typeReference id="5bba7f58-0edf-4def-b488-80fdac2546af">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="53146cb3-98b6-458d-8f45-87931245a0bf" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+            <name>NavigateToProductDetailsPage</name>
+            <display>[navigate] ProductDetailsPage</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="376a7fb9-e6e9-4584-9812-8eb88370c97c">
+              <typeId>b14b2ff9-5dc7-472a-ab11-cb88d2ed1032</typeId>
+              <typeName>ProductDetailsPage</typeName>
+              <typePackageName>AngularMaterialApp.UI</typePackageName>
+              <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Navigation</associationType>
+          <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="3c8b88c4-ac10-4ddf-aeb5-89fd9dcb4dad" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Opens the edit dialog for a product. Test: a Show Dialog inside an operation hands the body over.</comment>
+      <name>editInDialog</name>
+      <display>editInDialog(productId: guid): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="ebbe0720-7641-4bc1-b582-9be5b0758344" />
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="47e5af5e-df57-496a-9a48-470a9a73b918" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>productId</name>
+          <display>in : productId: guid</display>
+          <typeReference id="50bd689f-a388-4403-99d1-7afa5fb4c25b">
+            <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+            <typeName>guid</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>3c8b88c4-ac10-4ddf-aeb5-89fd9dcb4dad</parentFolderId>
+          <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+          <packageName>AngularMaterialApp.UI</packageName>
+        </element>
+        <association id="3ecc3e43-dc94-4ea2-a9c6-7e7b2ca05e22">
+          <sourceEnd id="3062e12c-c205-4cc1-9a64-e197e69744ab" type="Show Dialog Source End" typeId="ad3de626-cb72-4dde-966b-122a6b386fb7">
+            <display>: editInDialog</display>
+            <typeReference id="526ba69e-846e-4627-a92d-b33dfa840b03">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="3ecc3e43-dc94-4ea2-a9c6-7e7b2ca05e22" type="Show Dialog Target End" typeId="c44a7969-abfa-4073-ab2c-d2d0f1f6bd2f">
+            <name>ShowEditProductDialog</name>
+            <display>[show] EditProductDialog</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="fe0a847f-8d00-4e3c-be4b-17a686b96afc">
+              <typeId>2cd22a4b-e06c-4a7e-94d9-0d3484e816ff</typeId>
+              <typeName>EditProductDialog</typeName>
+              <typePackageName>AngularMaterialApp.UI</typePackageName>
+              <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Show Dialog</associationType>
+          <associationTypeId>2a309fb2-c487-4c00-9462-16dac9824731</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="5cb51e46-ec93-4b74-9494-2df64d28f1bd" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Returns how many products are shown. Test: an operation that returns a value hands the body over.</comment>
+      <name>productCount</name>
+      <display>productCount(): int</display>
+      <typeReference id="d06f852b-3c6d-48ac-90af-cfcd42cad1c0">
+        <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+        <typeName>int</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>8a9a5d6b-8844-4793-adb2-e5fd74b391bf</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <association id="fe52fca4-ec33-420b-a444-c6943b88d5f4">
+      <sourceEnd id="fda5be20-a0e6-4389-9155-7c26d2be6bab" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: ProductsPage</display>
+        <order>4</order>
+        <typeReference id="b927f146-98d6-4fdb-a622-68e0fefaae43" />
+      </sourceEnd>
+      <targetEnd id="fe52fca4-ec33-420b-a444-c6943b88d5f4" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToProductDetailsPage</name>
+        <display>[navigate] ProductDetailsPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="bff5a696-6277-4e26-9c64-fba88bbdf51c">
+          <typeId>b14b2ff9-5dc7-472a-ab11-cb88d2ed1032</typeId>
+          <typeName>ProductDetailsPage</typeName>
+          <typePackageName>AngularMaterialApp.UI</typePackageName>
+          <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="17f2f925-add3-42a5-b4c1-b73f8be5e14f">
+      <sourceEnd id="1228f366-9e53-42ca-99b8-78bc892c9442" type="Composition Source End" typeId="e5e22007-149b-499c-b2e9-5c17064b606a">
+        <display>: ProductsPage</display>
+        <typeReference id="2a52381d-3a9c-4c6f-93a4-c9820ee1c4a5">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="17f2f925-add3-42a5-b4c1-b73f8be5e14f" type="Composition Target End" typeId="15131ce2-31a6-461a-9889-42ec0f8f980b">
+        <name>ComposedOfProductCard</name>
+        <display>[composed of] ProductCard</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="91ddd18d-66f2-4a44-9369-dc5f6c53d688">
+          <typeId>d65162a2-33f2-452f-9834-918cf6d72513</typeId>
+          <typeName>ProductCard</typeName>
+          <typePackageName>AngularMaterialApp.UI</typePackageName>
+          <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Composition</associationType>
+      <associationTypeId>503b9ea9-4e8b-41d7-bbc6-92c97666c476</associationTypeId>
+    </association>
+  </children>
+</class>

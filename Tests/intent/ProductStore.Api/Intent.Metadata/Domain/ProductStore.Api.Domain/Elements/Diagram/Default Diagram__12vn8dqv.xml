@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="92cfcd0f-f1e3-4f79-9994-b0d08ebdf596" type="Diagram" typeId="4d66fecd-e9b8-436f-aa50-c59040ad0879">
+  <name>Default Diagram</name>
+  <display>Default Diagram</display>
+  <externalReference>1b7fb00b-5ce4-45b8-876c-8f0f1874fdbb</externalReference>
+  <parentFolderId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</parentFolderId>
+  <packageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</packageId>
+  <packageName>ProductStore.Api.Domain</packageName>
+  <diagram>
+    <targetPackageId>0dd4a2d5-2b05-4d65-aebb-7b4387292e03</targetPackageId>
+  </diagram>
+</class>

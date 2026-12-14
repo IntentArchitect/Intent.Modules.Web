@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="af37fd0d-9dee-49d6-885b-f85bf253f74e" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Lists products in a paged table (Name, SKU, Price, Stock) with a search box that filters by text. The user can page through results, open Add Product, view or edit a product, and delete one after confirming in ConfirmDeleteProductDialog.</comment>
+  <name>ProductListPage</name>
+  <display>ProductListPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>c73553bf-236e-4879-beeb-db50e55ece66</parentFolderId>
+  <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+  <packageName>ProductStore.Default.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/products" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Products" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="9b638b15-cb58-404d-8b32-e7523707a43c" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="41588504-385a-4b64-b89d-94f7b6a72b2f" />
+      <parentFolderId>af37fd0d-9dee-49d6-885b-f85bf253f74e</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="a7336b12-e146-4146-8984-85c995a643ee" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Loads the current page of products through GetProductsQuery, passing the search text, page number and page size, and shows them in the table. Called on init, when the search text changes and when the page changes.</comment>
+      <name>loadProducts</name>
+      <display>loadProducts(): void</display>
+      <typeReference id="268d02e2-2988-4cc6-be76-f97429143220" />
+      <parentFolderId>af37fd0d-9dee-49d6-885b-f85bf253f74e</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="0c03b5b1-7e0d-44e0-8baa-0f132e790131">
+          <sourceEnd id="562da08d-b12a-4bd4-9684-3b994e355aa9" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadProducts</display>
+            <typeReference id="2c79f612-6dd6-41ca-a5ca-485535e78287">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="0c03b5b1-7e0d-44e0-8baa-0f132e790131" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetProductsQuery</name>
+            <display>[call] Products.GetProductsQuery: PagedResult&lt;ProductDto&gt;</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="6ed9ec81-aaf6-47e2-8599-f45747c81b3a">
+              <typeId>add14df8-6a35-4498-a114-d6747a1e9175</typeId>
+              <typeName>GetProductsQuery</typeName>
+              <typePackageName>ProductStore.Api.Services</typePackageName>
+              <typePackageId>8c40ff74-bc25-4d1f-ac46-7e2dc3a7ac06</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="d4b46b08-52a9-4f16-b1e0-2def6a9cd924" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Opens ConfirmDeleteProductDialog for the product; when the user confirms, deletes it through DeleteProductCommand and reloads the list.</comment>
+      <name>deleteProduct</name>
+      <display>deleteProduct(id: guid, name: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="6c2bdf46-506b-4e04-8f31-51759b211f35" />
+      <parentFolderId>af37fd0d-9dee-49d6-885b-f85bf253f74e</parentFolderId>
+      <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+      <packageName>ProductStore.Default.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="c51ef515-da9d-4d50-8b52-5adc9ffd5182" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: guid</display>
+          <typeReference id="0845311a-a5b7-42e1-a5db-80e5da50970c">
+            <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+            <typeName>guid</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>d4b46b08-52a9-4f16-b1e0-2def6a9cd924</parentFolderId>
+          <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+          <packageName>ProductStore.Default.Web.UI</packageName>
+        </element>
+        <element id="716f9d92-b970-4960-9331-fdb9c7c9977a" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>name</name>
+          <display>in : name: string</display>
+          <typeReference id="0f18f9eb-6beb-4090-a860-bff60435a143">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>d4b46b08-52a9-4f16-b1e0-2def6a9cd924</parentFolderId>
+          <packageId>61f5fb35-a1d5-438f-b656-48b773285c1e</packageId>
+          <packageName>ProductStore.Default.Web.UI</packageName>
+        </element>
+        <association id="5dff443a-5f35-4d6f-80d7-28e43b6e4470">
+          <sourceEnd id="355a02ea-c31c-4192-b12b-bc7748cc9082" type="Show Dialog Source End" typeId="ad3de626-cb72-4dde-966b-122a6b386fb7">
+            <display>: deleteProduct</display>
+            <typeReference id="31d9273c-d97a-4086-89fe-975ce5e50cc7">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="5dff443a-5f35-4d6f-80d7-28e43b6e4470" type="Show Dialog Target End" typeId="c44a7969-abfa-4073-ab2c-d2d0f1f6bd2f">
+            <name>ShowConfirmDeleteProductDialog</name>
+            <display>[show] ConfirmDeleteProductDialog</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="254677dc-0f37-48b9-a4bc-2abd74b29624">
+              <typeId>c93a07a1-78a2-4a8b-937c-a229f2e299e0</typeId>
+              <typeName>ConfirmDeleteProductDialog</typeName>
+              <typePackageName>ProductStore.Default.Web.UI</typePackageName>
+              <typePackageId>61f5fb35-a1d5-438f-b656-48b773285c1e</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Show Dialog</associationType>
+          <associationTypeId>2a309fb2-c487-4c00-9462-16dac9824731</associationTypeId>
+        </association>
+        <association id="c6c44e91-30e0-46cd-82d5-32943b03a7d1">
+          <sourceEnd id="ac2ab155-4ffc-487d-9dde-e2b5e7545fc2" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: deleteProduct</display>
+            <typeReference id="d6ede111-e84a-4990-a5d9-6883ffab4b06">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="c6c44e91-30e0-46cd-82d5-32943b03a7d1" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>DeleteProductCommand</name>
+            <display>[call] Products.DeleteProductCommand: void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="fc8c9285-81e7-4b56-8050-33814f307c2a">
+              <typeId>0eaf8dc2-e721-4e77-8d72-803434b88831</typeId>
+              <typeName>DeleteProductCommand</typeName>
+              <typePackageName>ProductStore.Api.Services</typePackageName>
+              <typePackageId>8c40ff74-bc25-4d1f-ac46-7e2dc3a7ac06</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <association id="4953b432-9b39-4214-846b-4d10d7393222">
+      <sourceEnd id="f5968f9d-0878-45b2-8e20-2e85fbee2161" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: ProductListPage</display>
+        <order>2</order>
+        <typeReference id="3353b6b5-5e39-4920-ac06-8c992eec0c52" />
+      </sourceEnd>
+      <targetEnd id="4953b432-9b39-4214-846b-4d10d7393222" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToProductAddPage</name>
+        <display>[navigate] ProductAddPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="9c32fd4a-9292-48f7-9a35-f11d9d0c057e">
+          <typeId>89d71332-e5ca-47e8-9dce-877d7b95adc2</typeId>
+          <typeName>ProductAddPage</typeName>
+          <typePackageName>ProductStore.Default.Web.UI</typePackageName>
+          <typePackageId>61f5fb35-a1d5-438f-b656-48b773285c1e</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="b021a8cb-4da6-4a80-bbe3-c613f0c6c22b">
+      <sourceEnd id="8aa59d13-16e5-4e18-b7c6-d6a75f7b1b0d" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: ProductListPage</display>
+        <order>4</order>
+        <typeReference id="0f5972f9-695f-4da6-8a1f-125f368ab71d" />
+      </sourceEnd>
+      <targetEnd id="b021a8cb-4da6-4a80-bbe3-c613f0c6c22b" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToProductDetailsPage</name>
+        <display>[navigate] ProductDetailsPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="02e68642-5939-415d-bc53-8fe6eb09777d">
+          <typeId>afc21b27-ce39-4e44-84a7-3d019b13e320</typeId>
+          <typeName>ProductDetailsPage</typeName>
+          <typePackageName>ProductStore.Default.Web.UI</typePackageName>
+          <typePackageId>61f5fb35-a1d5-438f-b656-48b773285c1e</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="1eaa38f7-54e9-4bb1-94c4-b06ea700db26">
+      <sourceEnd id="057ece10-981b-45a8-a5d7-8dd3bd5b0689" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: ProductListPage</display>
+        <order>4</order>
+        <typeReference id="0adb8ae5-9921-4b69-9de3-c86c1301efb5" />
+      </sourceEnd>
+      <targetEnd id="1eaa38f7-54e9-4bb1-94c4-b06ea700db26" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToProductEditPage</name>
+        <display>[navigate] ProductEditPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="db58285f-76e8-4c41-8b1f-4008078b640e">
+          <typeId>aee7de07-d8bf-47b2-913e-8a2ff4a6e8bf</typeId>
+          <typeName>ProductEditPage</typeName>
+          <typePackageName>ProductStore.Default.Web.UI</typePackageName>
+          <typePackageId>61f5fb35-a1d5-438f-b656-48b773285c1e</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="5fbcfca4-b8b4-43f0-875e-faee74e69aaa">
+      <sourceEnd id="c2dea74e-8ef1-472d-a41d-acdae87dae97" type="Composition Source End" typeId="e5e22007-149b-499c-b2e9-5c17064b606a">
+        <display>: ProductListPage</display>
+        <typeReference id="7cab27ee-07cb-4f85-a3b8-30bf7764e48e">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="5fbcfca4-b8b4-43f0-875e-faee74e69aaa" type="Composition Target End" typeId="15131ce2-31a6-461a-9889-42ec0f8f980b">
+        <name>ComposedOfConfirmDeleteProductDialog</name>
+        <display>[composed of] ConfirmDeleteProductDialog</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="b1e36439-75e8-4406-80d9-313e043598f7">
+          <typeId>c93a07a1-78a2-4a8b-937c-a229f2e299e0</typeId>
+          <typeName>ConfirmDeleteProductDialog</typeName>
+          <typePackageName>ProductStore.Default.Web.UI</typePackageName>
+          <typePackageId>61f5fb35-a1d5-438f-b656-48b773285c1e</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Composition</associationType>
+      <associationTypeId>503b9ea9-4e8b-41d7-bbc6-92c97666c476</associationTypeId>
+    </association>
+  </children>
+</class>

@@ -2,7 +2,7 @@
 <association id="2236274a-f4fa-46c7-8005-6c4bba1e15da">
   <sourceEnd id="1dd9bfce-2c18-473c-9d83-05c9980a1a8b" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
     <display>: ProductList</display>
-    <order>5</order>
+    <order>4</order>
     <typeReference id="866d210d-7566-4ab4-ac64-2bfeeda6ca97">
       <typeId>2ade55d1-e679-4a33-90b5-a8d36adccde8</typeId>
       <isNavigable>true</isNavigable>
@@ -21,7 +21,7 @@
   <targetEnd id="2236274a-f4fa-46c7-8005-6c4bba1e15da" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
     <name>NavigateToProductAddPage</name>
     <display>[navigate] ProductAddPage</display>
-    <order>4</order>
+    <order>3</order>
     <traits>
       <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
     </traits>

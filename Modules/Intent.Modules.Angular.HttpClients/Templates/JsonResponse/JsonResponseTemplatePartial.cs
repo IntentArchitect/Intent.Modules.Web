@@ -60,9 +60,7 @@ namespace Intent.Modules.Angular.HttpClients.Templates.JsonResponse
 
         public override bool CanRunTemplate()
         {
-            var x = ExecutionContext.MetadataManager.GetServiceProxyModels(
-               OutputTarget.Application.Id,
-               ExecutionContext.MetadataManager.UserInterface);
+            var x = ExecutionContext.MetadataManager.GetAllServiceProxyModels(OutputTarget.Application.Id, ExecutionContext);
 
             return x.SelectMany(s => s.Endpoints)
                 .Any(x => x.MediaType == HttpMediaType.ApplicationJson);

@@ -1,0 +1,120 @@
+# Stop component styles re-emitting the global Material theme
+
+## Context
+
+A new Angular + Material app fails `ng build` (production) on its own sample pages:
+
+```text
+X [ERROR] src/app/pages/home/home.component.scss exceeded maximum budget. Budget 8.00 kB was not met by 92.36 kB
+X [ERROR] bundle initial exceeded maximum budget. Budget 1.00 MB was not met by 215.00 kB
+```
+
+**Worked example.** A developer creates an app from the Angular Web Application template (Material on), adds a few CRUD pages, and runs `npm run build`. Today the build fails before they've written any styles: each sample page's SCSS imports `styles.scss`, which contains `mat.core()` and `mat.all-component-themes()`, so each page re-emits about 92 kB of Material theme CSS. After this fix, `home.component.scss` compiles to a few kB. The build passes, and a CRUD app of ProductStore.Web's size fits within the new initial budget.
+
+This existed before the Modelers.UI 2.0 port. It came in with the default-styles commits (`4c662a2`, `23e4f34`), and the committed AngularAppCQRS fails the same way. The hand fix in `Tests/ProductStore.Web` proved the approach: split tokens and mixins out of `styles.scss` and have components import only those.
+
+## Approach
+
+**The rule: component SCSS never `@use`s `styles.scss`.** `theme.scss` becomes the one shared, CSS-free token file in both modes. It holds the palette, the design tokens, and the `page-container` / `info-display` mixins. `styles.scss` holds the global CSS (plus Material's core and theme includes) and `@use`s the theme. Components `@use` the theme, and use `@include` instead of `@extend`.
+
+This is already the non-Material design: Intent.Angular's default `theme.scss` holds every token, and only the sample strings break the rule. Material is the outlier, because it moves the tokens into `styles.scss` next to `mat.core()`. So the fix makes Material follow Intent.Angular's convention and adds the two mixins. No new template and no Module Builder model change.
+
+```mermaid
+flowchart LR
+  subgraph before["Before (Material)"]
+    S1["styles.scss: mat theme + tokens + classes"]
+    C1["home.component.scss"]
+    T1["theme.scss: palette"]
+    C1 -->|"@use"| S1
+    S1 -->|"@use"| T1
+  end
+  subgraph after["After (both modes)"]
+    T2["theme.scss: palette + tokens + mixins"]
+    S2["styles.scss: mat theme + classes"]
+    C2["home.component.scss"]
+    S2 -->|"@use"| T2
+    C2 -->|"@use"| T2
+  end
+  classDef bad fill:#fde2e1,color:#7a1f1a,stroke:#c0392b
+  classDef good fill:#e3f2e6,color:#1e5631,stroke:#2e7d32
+  class C1,S1 bad
+  class C2,T2 good
+```
+
+The `angular.json` initial budget goes from 500kB / 1MB to **1MB / 1.5MB**. ProductStore.Web is still about 1.0 MB with the duplication gone, because `mat.all-component-themes` and the Material modules a CRUD screen needs make it so. `anyComponentStyle` stays at 4kB / 8kB, so that budget keeps catching a component that imports global CSS again.
+
+<Callout id="once-off-files" tone="warning" title="Existing apps are not rewritten">
+
+`styles.scss` and the sample page and layout styles are once-off files. Material's `theme.scss` keeps an existing app's content (only the palette lines are re-synced). So the fix reaches **new apps only**. Existing apps get a release-note recipe instead of a migration, because these are user-owned files a migration could clobber. AngularAppCQRS, the committed test app, is fixed by hand. The `angular.json` budget is regenerated, so every app picks that up.
+
+</Callout>
+
+## Code changes
+
+No model changes. All changes are in hand-written module code, plus once-off files in one test app.
+
+**Intent.Modules.Angular** (the non-Material defaults)
+- `Templates/Core/ThemeDotScssFile/ThemeDotScssFileTemplate.cs`: append the `page-container` and `info-display` mixins to the default content. The tokens are already there. Escape braces for the interpolated string.
+- `Templates/Core/StylesDotScssFile/StylesDotScssFileTemplate.cs`:
+  - Drop `@forward 'theme.scss'`. It existed so components could import `styles.scss`.
+  - `.page-container` and `.info-display` become `@include` of the mixins.
+- `FactoryExtensions/SampleFilesConfiguration.cs`: the three style strings for home, example-page and the main layout switch from `@use '../../../styles.scss' as *` to `@use '../../../theme' as *`, and `@extend` becomes `@include`.
+- `Templates/Core/AngularDotJsonFile/AngularDotJsonFileTemplatePartial.cs`: the initial budget becomes `1MB` / `1.5MB`.
+- **AI guidance:**
+  - `Templates/AI/GeneralAngularComponentInstructions` (it says "Prefer existing global styles from `styles.scss`") and the styling bullets of the page, dialog and layout skill templates gain one rule: component `.scss` must never `@use` `styles.scss`, only `theme.scss`.
+  - New shared tokens and mixins go in `theme.scss`. New global classes go in `styles.scss` and are used from templates by class name.
+
+**Intent.Modules.Angular.Components.Material**
+- `FactoryExtensions/MaterialConfiguration.cs`, `ThemeDefaultStyle`:
+  - After the palette and extracted colours, append the design tokens that today sit in `CoreStyleDefaultContent` (`$success-color` through `$spacing-2xl`, with `#{theme.$primary-color}` becoming `#{$primary-color}`), plus the two mixins.
+  - Replace `string.Format(ThemeDefaultStyle, …)` with the default passed through the existing `UpdatePaletteReferences`.
+- `FactoryExtensions/SampleFileConfiguration.cs`:
+  - `CoreStyleDefaultContent` uses `@use './theme' as *`, loses the token block, uses `$my-theme` and unprefixed colours, and `@include`s the mixins.
+  - `HomeDefaultStyle` and `ExamplePageDefaultStyle` use only `@use '../../../theme' as *`, with `theme.$x` becoming `$x` and `@extend` becoming `@include`.
+  - `MainLayoutDefaulStyle` and `RegionShellStyle` already import only the theme and stay as they are.
+
+<Callout id="string-format" tone="warning" title="Braces break the current theme default">
+
+`ThemeDefaultStyle` is passed through `string.Format`, but it has no placeholders, so the primary and accent colour settings are silently ignored on a new app's first run (the palette is hard-coded blue / deep-orange). The new mixins contain braces, which would make `string.Format` throw. Running the default through `UpdatePaletteReferences` instead fixes both: the braces stay literal, and a new app gets its chosen palette on the first run.
+
+</Callout>
+
+**Release notes**: Intent.Angular 6.0.0 and Material 2.0.0 each get a "Fixed" line. The upgrade section gets a short recipe for existing apps: move the tokens from `styles.scss` into `theme.scss`, add the two mixins, change component imports to the theme, and replace `@extend` with `@include`. Versions stay as they are: both are unreleased pre-releases on this branch.
+
+**Tests/AngularAppCQRS** (committed, once-off files, edited by hand): apply the same recipe to its `theme.scss`, `styles.scss`, `pages/home` and `pages/example-page` SCSS.
+
+## Steps
+
+1. **Intent.Angular defaults:** theme mixins, `styles.scss` default, the three sample strings, the `angular.json` budget.
+2. **Material defaults:** `ThemeDefaultStyle` with tokens and mixins, without `string.Format`. Then `CoreStyleDefaultContent` and the two sample page strings.
+3. **AI guidance:** add the "never `@use` `styles.scss` from a component" rule to the general instructions and the styling sections of the skills.
+4. **Build and publish:** build `Modules/Intent.Modules.Web.sln` and copy the Intent.Angular and Material `.imod` files to the local feed. Force-reinstall both in the Tests solution, whose module cache otherwise keeps the old build.
+5. **AngularAppCQRS:** apply the recipe by hand and run its Software Factory, which picks up the new budget.
+6. **Release notes** for both modules.
+
+## Critical files
+
+- <FileRef path="Modules/Intent.Modules.Angular.Components.Material/FactoryExtensions/SampleFileConfiguration.cs" />: `CoreStyleDefaultContent` and the sample page styles
+- <FileRef path="Modules/Intent.Modules.Angular.Components.Material/FactoryExtensions/MaterialConfiguration.cs" />: `ThemeDefaultStyle` and `SetThemeContent`
+- <FileRef path="Modules/Intent.Modules.Angular/FactoryExtensions/SampleFilesConfiguration.cs" />: the non-Material sample styles
+- <FileRef path="Modules/Intent.Modules.Angular/Templates/Core/ThemeDotScssFile/ThemeDotScssFileTemplate.cs" /> and <FileRef path="Modules/Intent.Modules.Angular/Templates/Core/StylesDotScssFile/StylesDotScssFileTemplate.cs" />
+- <FileRef path="Modules/Intent.Modules.Angular/Templates/Core/AngularDotJsonFile/AngularDotJsonFileTemplatePartial.cs" />: budgets
+- <FileRef path="Modules/Intent.Modules.Angular/Templates/AI/GeneralAngularComponentInstructions/GeneralAngularComponentInstructionsTemplatePartial.cs" />
+
+## Verification
+
+- **Modules build:** `Modules/Intent.Modules.Web.sln` builds with no errors.
+- **New Material app:**
+  - Use `Tests/AngularTemplateTest`, which is throwaway and still on the seed. Delete its `styles.scss`, `theme.scss` and the home / example-page `.scss`, then re-run the Software Factory so they regenerate as for a new app.
+  - `npx ng build` in the production configuration passes.
+  - Neither page's SCSS exceeds the 4kB warning.
+  - `theme.scss` has the chosen palette on the first run.
+- **New app without Material:** create a throwaway app in the Tests solution with the Material component deselected. `ng build` passes in production, and its component styles stay small. Then delete the app.
+- **AngularAppCQRS:** after the hand fix and a Software Factory run, `npm run build` passes in production. A second Software Factory run makes no changes.
+- **Guard rail:** grep both modules: no generated string contains `styles.scss' as` or `@extend .page-container` / `.info-display`.
+
+## Open questions resolved
+
+- **Q:** Where should the shared tokens and mixins live? **A:** In `theme.scss`, which is already the non-Material convention. No new `_variables.scss` template.
+- **Q:** What should the `angular.json` initial budget be? **A:** Raise it to 1MB warning / 1.5MB error. `anyComponentStyle` stays unchanged.
+- **Q:** What about existing apps? **A:** A release-note recipe, plus a hand fix of the committed AngularAppCQRS. No migration. ProductStore.Web keeps your `_variables.scss` hand fix; it is throwaway.

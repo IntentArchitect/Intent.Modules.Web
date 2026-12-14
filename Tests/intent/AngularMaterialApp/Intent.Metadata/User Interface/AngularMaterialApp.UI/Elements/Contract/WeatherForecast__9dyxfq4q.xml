@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f6114688-696c-4c62-93d8-06fc78805ece" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>WeatherForecast</name>
+  <display>WeatherForecast</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>c301735a-9954-4b36-9558-bb1e53bca0ee</parentFolderId>
+  <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+  <packageName>AngularMaterialApp.UI</packageName>
+  <children>
+    <element id="4f27d1b1-0ae2-47f2-a12c-c2f756ba4153" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Date</name>
+      <display>Date: datetime</display>
+      <typeReference id="87a5a322-295c-4d9b-9003-ff9d3a31e321">
+        <typeId>a4107c29-7851-4121-9416-cf1236908f1e</typeId>
+        <typeName>datetime</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>f6114688-696c-4c62-93d8-06fc78805ece</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+    </element>
+    <element id="78e47050-1ab4-4347-b080-58cdee347910" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>TemperatureC</name>
+      <display>TemperatureC: int</display>
+      <typeReference id="1792e213-7312-4b90-a82d-38147e92d069">
+        <typeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</typeId>
+        <typeName>int</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>f6114688-696c-4c62-93d8-06fc78805ece</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+    </element>
+    <element id="d761cf4c-dcd0-42a7-b983-bd34c6676538" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Summary</name>
+      <display>Summary: string?</display>
+      <typeReference id="00213db6-4742-4869-ae6c-667ea8a602b5">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>f6114688-696c-4c62-93d8-06fc78805ece</parentFolderId>
+      <packageId>c2c6894d-0770-4499-bc20-e426379aabe1</packageId>
+      <packageName>AngularMaterialApp.UI</packageName>
+    </element>
+  </children>
+</class>

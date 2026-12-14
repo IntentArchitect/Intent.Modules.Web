@@ -10,7 +10,7 @@ namespace Intent.Modules.Angular;
 
 public class ComponentCreatedEvent
 {
-    public ComponentCreatedEvent(string componentName, string selector, string route, ComponentModel model)
+    public ComponentCreatedEvent(string componentName, string selector, string route, PageModel model)
     {
         ComponentName = componentName;
         Selector = selector;
@@ -24,5 +24,5 @@ public class ComponentCreatedEvent
 
     public string Route { get; }
 
-    public ComponentModel Model { get; }
+    public PageModel Model { get; }
 }
