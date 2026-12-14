@@ -10,22 +10,5 @@
   <packageName>DotNetBackEndService</packageName>
   <stereotypes />
   <metadata />
-  <childElements>
-    <childElement id="8968b929-1f13-40f2-8751-2da0932da061" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
-      <name>Intent.Modules.Common.CSharp.Templates.StaticContentTemplateRegistrations.AIInstructionsStaticContentTemplateRegistration</name>
-      <display>Intent.Modules.Common.CSharp.Templates.StaticContentTemplateRegistrations.AIInstructionsStaticContentTemplateRegistration</display>
-      <externalReference>Intent.Common.CSharp</externalReference>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>8ab99d46-027e-4339-b3f0-c0dc216c4ed2</parentFolderId>
-      <packageId>d09d982c-4f5d-4005-ba76-b0d7ff40c1b6</packageId>
-      <packageName>DotNetBackEndService</packageName>
-      <stereotypes />
-      <metadata>
-        <entry key="status" value="assigned" />
-      </metadata>
-      <childElements />
-    </childElement>
-  </childElements>
+  <childElements />
 </class>
