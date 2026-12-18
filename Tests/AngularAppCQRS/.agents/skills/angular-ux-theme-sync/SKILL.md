@@ -3,7 +3,10 @@ name: angular-ux-theme-sync
 description: Updates an Angular app's src/theme.scss (SCSS design tokens and, with Angular Material, its palettes and theme) and src/styles.scss (global styles, Material theme includes, dark theme) to match a new or replaced design.md. Use when a design specification has changed and the app needs its colours, typography, spacing, radii, shadows, motion, global classes or Material theme refreshed.
 template-id: Intent.Angular.AI.UxThemeSyncSkillTemplate
 paths:
-contentHash: 0E37F50FCB5D98557ACD49E99E3A0854FACF1087C24FB34F8A16A614D7D3BE81
+  - "**/theme.scss"
+  - "**/styles.scss"
+  - "**/design.md"
+contentHash: 3A78F8C70FCBE9EB549C2832DB3E9B488FBD846102BAA5ECFB350B3FAFBDB5CC
 ---
 # Angular theme sync
 

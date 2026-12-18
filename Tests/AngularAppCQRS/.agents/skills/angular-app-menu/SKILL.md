@@ -3,7 +3,9 @@ name: angular-app-menu
 description: Keeps an Angular Layout's menus (its Header, Sider, Footer and Profile region components under src/app/layout/) in sync with the Pages the Layout navigates to in the UI model, or populates them from a natural-language description of the menu. Resolves each item's region from its Navigation's own Comment, gates items with *appHasRole only when the Authentication module is installed, and keeps the Layout's HTML referencing the region components that exist. Use when asked to add, change or regenerate navigation/menu items, sider links, header links or the profile/user menu, and whenever a Navigation from a Layout to a Page was added, changed or removed, or a Header/Sider/Footer/Profile Region was added to or removed from a Layout.
 template-id: Intent.Angular.AI.AppMenuSkillTemplate
 paths:
-contentHash: 79EF21453B1134EE838E960FE0A8AC7F470DBB5130EFBD9615384BA71BD46B61
+  - "**/layout/**/*.component.html"
+  - "**/layout/**/*.component.ts"
+contentHash: EF9E51846A736C5C0F7A1B8758477F1726E0F04993041FC3F7FF005E6C49C2DA
 ---
 # App menu
 
