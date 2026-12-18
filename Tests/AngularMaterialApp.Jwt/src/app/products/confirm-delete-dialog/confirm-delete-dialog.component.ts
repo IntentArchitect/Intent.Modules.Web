@@ -19,7 +19,7 @@ export class ConfirmDeleteDialogComponent implements OnInit {
 
   @IntentMerge()
   ngOnInit(): void {
-    if(!this.data?.productId) {
+    if (!this.data?.productId) {
       throw new Error("Expected 'productId' not supplied");
     }
     this.productId = this.data.productId

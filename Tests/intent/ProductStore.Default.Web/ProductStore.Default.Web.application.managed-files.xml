@@ -48,36 +48,6 @@
   <file path="src/app/app.config.ts" templateId="Intent.Angular.Core.AppConfig" />
   <file path="src/app/app.routes.ts" templateId="Intent.Angular.Core.AppRoutes" />
   <file path="src/app/intent/intent.decorators.ts" templateId="Intent.Angular.Shared.IntentDecorators" />
-  <file path="src/app/layout/main/main.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" />
-  <file path="src/app/layout/main/main.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" />
-  <file path="src/app/layout/main/main.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" />
-  <file path="src/app/pages/example-page/example-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/pages/example-page/example-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/pages/example-page/example-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/pages/home/home.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/pages/home/home.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/pages/home/home.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/confirm-delete-product-dialog/confirm-delete-product-dialog.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/confirm-delete-product-dialog/confirm-delete-product-dialog.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/confirm-delete-product-dialog/confirm-delete-product-dialog.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/product-add-page/product-add-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/product-add-page/product-add-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/product-add-page/product-add-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/product-details-page/product-details-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/product-details-page/product-details-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/product-details-page/product-details-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/product-edit-page/product-edit-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/product-edit-page/product-edit-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/product-edit-page/product-edit-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/product-list-page/product-list-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/product-list-page/product-list-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/product-list-page/product-list-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/service-proxies/models/api/services/products/create-product-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
-  <file path="src/app/service-proxies/models/api/services/products/get-products-query.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
-  <file path="src/app/service-proxies/models/api/services/products/product-dto.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
-  <file path="src/app/service-proxies/models/api/services/products/update-product-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
-  <file path="src/app/service-proxies/models/paged-result.ts" templateId="Intent.Angular.HttpClients.PagedResult" />
-  <file path="src/app/service-proxies/products/products-service.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" />
   <file path="src/app/layout/main/main.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" elementId="f5cbf985-80d9-4ef8-93cf-89e8c990e125" />
   <file path="src/app/layout/main/main.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" elementId="f5cbf985-80d9-4ef8-93cf-89e8c990e125" />
   <file path="src/app/layout/main/main.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" elementId="f5cbf985-80d9-4ef8-93cf-89e8c990e125" />

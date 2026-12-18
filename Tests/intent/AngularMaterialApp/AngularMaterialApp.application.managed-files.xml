@@ -47,61 +47,11 @@
   <file path="public/favicon.ico" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
   <file path="src/app/app.config.ts" templateId="Intent.Angular.Core.AppConfig" />
   <file path="src/app/app.routes.ts" templateId="Intent.Angular.Core.AppRoutes" />
-  <file path="src/app/contracts/new-product.ts" templateId="Intent.Angular.Contract.Contract" />
-  <file path="src/app/contracts/note-request.ts" templateId="Intent.Angular.Contract.Contract" />
-  <file path="src/app/contracts/note.ts" templateId="Intent.Angular.Contract.Contract" />
-  <file path="src/app/contracts/weather-forecast.ts" templateId="Intent.Angular.Contract.Contract" />
+  <file path="src/app/contracts/new-product.ts" templateId="Intent.Angular.Contract.Contract" elementId="3c71cc99-d5d0-40ae-9545-b34fb9545f9e" />
+  <file path="src/app/contracts/note-request.ts" templateId="Intent.Angular.Contract.Contract" elementId="3aa4104b-c10a-4324-8715-182475bb14fd" />
+  <file path="src/app/contracts/note.ts" templateId="Intent.Angular.Contract.Contract" elementId="ff87c33b-fe07-4ecb-a6d0-c0c3ca7d5179" />
+  <file path="src/app/contracts/weather-forecast.ts" templateId="Intent.Angular.Contract.Contract" elementId="f6114688-696c-4c62-93d8-06fc78805ece" />
   <file path="src/app/intent/intent.decorators.ts" templateId="Intent.Angular.Shared.IntentDecorators" />
-  <file path="src/app/layout/main/main-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" />
-  <file path="src/app/layout/main/main-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" />
-  <file path="src/app/layout/main/main-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" />
-  <file path="src/app/layout/main/main-profile.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" />
-  <file path="src/app/layout/main/main-profile.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" />
-  <file path="src/app/layout/main/main-profile.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" />
-  <file path="src/app/layout/main/main-sider.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" />
-  <file path="src/app/layout/main/main-sider.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" />
-  <file path="src/app/layout/main/main-sider.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" />
-  <file path="src/app/layout/main/main.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" />
-  <file path="src/app/layout/main/main.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" />
-  <file path="src/app/layout/main/main.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" />
-  <file path="src/app/layout/portal/portal-footer.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" />
-  <file path="src/app/layout/portal/portal-footer.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" />
-  <file path="src/app/layout/portal/portal-footer.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" />
-  <file path="src/app/layout/portal/portal-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" />
-  <file path="src/app/layout/portal/portal-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" />
-  <file path="src/app/layout/portal/portal-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" />
-  <file path="src/app/layout/portal/portal.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" />
-  <file path="src/app/layout/portal/portal.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" />
-  <file path="src/app/layout/portal/portal.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" />
-  <file path="src/app/pages/example-page/example-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/pages/example-page/example-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/pages/example-page/example-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/pages/home/home.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/pages/home/home.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/pages/home/home.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/about-page/about-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/about-page/about-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/about-page/about-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/edit-product-dialog/edit-product-dialog.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/edit-product-dialog/edit-product-dialog.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/edit-product-dialog/edit-product-dialog.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/product-card/product-card.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/product-card/product-card.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/product-card/product-card.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/product-details-page/product-details-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/product-details-page/product-details-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/product-details-page/product-details-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/products/products-page/products-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" />
-  <file path="src/app/products/products-page/products-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" />
-  <file path="src/app/products/products-page/products-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" />
-  <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/create-product-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
-  <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/product-dto.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
-  <file path="src/app/service-proxies/models/dot-net-back-end-service/services/products/update-product-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" />
-  <file path="src/app/service-proxies/models/json-response.ts" templateId="Intent.Angular.HttpClients.JsonResponse" />
-  <file path="src/app/service-proxies/models/paged-result.ts" templateId="Intent.Angular.HttpClients.PagedResult" />
-  <file path="src/app/service-proxies/products/products-service.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" />
-  <file path="src/app/service-proxies/proxies/notes-api.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" />
-  <file path="src/app/service-proxies/proxies/products-proxy.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" />
   <file path="src/app/layout/main/main-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="a2a4f308-8a67-4be9-9dfd-7b9338d00476" />
   <file path="src/app/layout/main/main-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="a2a4f308-8a67-4be9-9dfd-7b9338d00476" />
   <file path="src/app/layout/main/main-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="a2a4f308-8a67-4be9-9dfd-7b9338d00476" />

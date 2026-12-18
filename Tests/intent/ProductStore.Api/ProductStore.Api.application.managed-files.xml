@@ -7,7 +7,7 @@
   <file path=".agents/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".agents/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
   <file path=".agents/skills/unit-test-guidelines/SKILL.md" templateId="Intent.UnitTesting.UnitTestInstructionTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
+  <file path=".gitignore" templateId="302b48fc-c2c4-4276-a942-520cf47c4bf0" />
   <file path="ProductStore.Api.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="ProductStore.Api.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="ProductStore.Api.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
@@ -15,17 +15,17 @@
   <file path="ProductStore.Api.Api/Configuration/HealthChecksConfiguration.cs" templateId="Intent.AspNetCore.HealthChecks.HealthChecksConfiguration" />
   <file path="ProductStore.Api.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="ProductStore.Api.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="ProductStore.Api.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="ProductStore.Api.Api/Controllers/ProductsController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="eda4f687-0fcb-4087-ba54-e0c8ee380717" />
   <file path="ProductStore.Api.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="ProductStore.Api.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="ProductStore.Api.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="ProductStore.Api.Api/Logging/BoundedLoggingDestructuringPolicy.cs" templateId="Intent.Modules.AspNetCore.Logging.Serilog.BoundedLoggingDestructuringPolicyTemplate" />
-  <file path="ProductStore.Api.Api/ProductStore.Api.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProductStore.Api.Api/ProductStore.Api.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ccd19883-733c-4907-b81a-2846076531eb" />
   <file path="ProductStore.Api.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="ProductStore.Api.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="ProductStore.Api.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="ProductStore.Api.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="ProductStore.Api.Application.UnitTests/ProductStore.Api.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="ProductStore.Api.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="ProductStore.Api.Application.UnitTests/ProductStore.Api.Application.UnitTests.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="4dc747cf-b675-4d21-866e-c5070bde3353" />
   <file path="ProductStore.Api.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="ProductStore.Api.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="ProductStore.Api.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -46,41 +46,41 @@
   <file path="ProductStore.Api.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="ProductStore.Api.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
   <file path="ProductStore.Api.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="ProductStore.Api.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="ProductStore.Api.Application/ProductStore.Api.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ProductStore.Api.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProductStore.Api.Application/Products/CreateProduct/CreateProductCommandHandler.cs" deviationsHash="C3A86537B8470D782833FF0EB673FFAE6DA17AF31127A562CDC700D6D75331E0" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProductStore.Api.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="ProductStore.Api.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProductStore.Api.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" deviationsHash="8AB690A1909FBF152B45564A97828DC2CFFB405BBD9A2E60EE675AA2C9959383" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProductStore.Api.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="ProductStore.Api.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ProductStore.Api.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" deviationsHash="3B7D7092699F0AC951F45C1F3D8DA92C726322661BAAFD8C6EBFEC1A8AB625FD" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ProductStore.Api.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ProductStore.Api.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="ProductStore.Api.Application/Products/GetProducts/GetProductsQueryHandler.cs" deviationsHash="63AA9C492D6579DE0B2E45D9F8355077CC60CE4FEDB8969DB8E7541CFDBF6FE2" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="ProductStore.Api.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="ProductStore.Api.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="ProductStore.Api.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="ProductStore.Api.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" deviationsHash="16F7AD40203804F626A251F69A5CD04E92C07E5368984F94A5CBBB451984FBF0" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="ProductStore.Api.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
+  <file path="ProductStore.Api.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="03d0c798-e844-43be-8e6a-fc748c5b057e" />
+  <file path="ProductStore.Api.Application/ProductStore.Api.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="079144da-900f-4106-835b-80a8d7398b1b" />
+  <file path="ProductStore.Api.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="92012af2-3af0-4a3a-9ed4-48b991b58306" />
+  <file path="ProductStore.Api.Application/Products/CreateProduct/CreateProductCommandHandler.cs" deviationsHash="C3A86537B8470D782833FF0EB673FFAE6DA17AF31127A562CDC700D6D75331E0" templateId="Intent.Application.MediatR.CommandHandler" elementId="92012af2-3af0-4a3a-9ed4-48b991b58306" />
+  <file path="ProductStore.Api.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="92012af2-3af0-4a3a-9ed4-48b991b58306" />
+  <file path="ProductStore.Api.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0eaf8dc2-e721-4e77-8d72-803434b88831" />
+  <file path="ProductStore.Api.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" deviationsHash="8AB690A1909FBF152B45564A97828DC2CFFB405BBD9A2E60EE675AA2C9959383" templateId="Intent.Application.MediatR.CommandHandler" elementId="0eaf8dc2-e721-4e77-8d72-803434b88831" />
+  <file path="ProductStore.Api.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0eaf8dc2-e721-4e77-8d72-803434b88831" />
+  <file path="ProductStore.Api.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="380db8c1-112a-46e8-b821-cd8a8901b27e" />
+  <file path="ProductStore.Api.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" deviationsHash="3B7D7092699F0AC951F45C1F3D8DA92C726322661BAAFD8C6EBFEC1A8AB625FD" templateId="Intent.Application.MediatR.QueryHandler" elementId="380db8c1-112a-46e8-b821-cd8a8901b27e" />
+  <file path="ProductStore.Api.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="380db8c1-112a-46e8-b821-cd8a8901b27e" />
+  <file path="ProductStore.Api.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="add14df8-6a35-4498-a114-d6747a1e9175" />
+  <file path="ProductStore.Api.Application/Products/GetProducts/GetProductsQueryHandler.cs" deviationsHash="63AA9C492D6579DE0B2E45D9F8355077CC60CE4FEDB8969DB8E7541CFDBF6FE2" templateId="Intent.Application.MediatR.QueryHandler" elementId="add14df8-6a35-4498-a114-d6747a1e9175" />
+  <file path="ProductStore.Api.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="add14df8-6a35-4498-a114-d6747a1e9175" />
+  <file path="ProductStore.Api.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="03d0c798-e844-43be-8e6a-fc748c5b057e" />
+  <file path="ProductStore.Api.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="66302a6f-7f0c-4134-8f21-ae317d2ecb2c" />
+  <file path="ProductStore.Api.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" deviationsHash="16F7AD40203804F626A251F69A5CD04E92C07E5368984F94A5CBBB451984FBF0" templateId="Intent.Application.MediatR.CommandHandler" elementId="66302a6f-7f0c-4134-8f21-ae317d2ecb2c" />
+  <file path="ProductStore.Api.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="66302a6f-7f0c-4134-8f21-ae317d2ecb2c" />
   <file path="ProductStore.Api.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="ProductStore.Api.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="ProductStore.Api.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="ProductStore.Api.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
   <file path="ProductStore.Api.Domain/Common/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="ProductStore.Api.Domain/ProductStore.Api.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ProductStore.Api.Domain/Products/Product.cs" templateId="Intent.Entities.DomainEntity" />
+  <file path="ProductStore.Api.Domain/ProductStore.Api.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="5f595b53-0ac8-4650-b32f-875efff60f50" />
+  <file path="ProductStore.Api.Domain/Products/Product.cs" templateId="Intent.Entities.DomainEntity" elementId="9224399b-1597-4b8b-a622-f5f5451acbc5" />
   <file path="ProductStore.Api.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="ProductStore.Api.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="ProductStore.Api.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
-  <file path="ProductStore.Api.Domain/Repositories/Products/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="ProductStore.Api.Domain/Repositories/Products/IProductRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="9224399b-1597-4b8b-a622-f5f5451acbc5" />
   <file path="ProductStore.Api.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="ProductStore.Api.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="ProductStore.Api.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="ProductStore.Api.Infrastructure/Persistence/Configurations/Products/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="ProductStore.Api.Infrastructure/ProductStore.Api.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ProductStore.Api.Infrastructure/Repositories/Products/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="ProductStore.Api.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="ProductStore.Api.Infrastructure/Persistence/Configurations/Products/ProductConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="9224399b-1597-4b8b-a622-f5f5451acbc5" />
+  <file path="ProductStore.Api.Infrastructure/ProductStore.Api.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="83a81fef-ebdd-42c2-9e4d-c8bd673af18b" />
+  <file path="ProductStore.Api.Infrastructure/Repositories/Products/ProductRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="9224399b-1597-4b8b-a622-f5f5451acbc5" />
   <file path="ProductStore.Api.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="ProductStore.Api.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>
