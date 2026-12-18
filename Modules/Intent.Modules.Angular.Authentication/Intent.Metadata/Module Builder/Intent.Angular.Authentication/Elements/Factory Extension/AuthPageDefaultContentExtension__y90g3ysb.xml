@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="91dfab0d-d037-4685-822a-9f72a53f6266" type="Factory Extension" typeId="7d008e84-bb28-4b10-ba28-7439202fca76">
+  <comment>Seeds each account Page's HTML and code once, and the Profile region's user menu.</comment>
+  <name>AuthPageDefaultContentExtension</name>
+  <display>AuthPageDefaultContentExtension</display>
+  <parentFolderId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</parentFolderId>
+  <packageId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</packageId>
+  <packageName>Intent.Angular.Authentication</packageName>
+</class>

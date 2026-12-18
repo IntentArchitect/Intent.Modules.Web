@@ -135,6 +135,16 @@ When binding in HTML to a property that is not directly declared on the componen
 
 No `*ngFor` over ?.items unless the type definition explicitly contains items
 
+## 8. Server Validation Errors
+
+Service proxies reject with `ApiRequestError` (`src/app/service-proxies/models/api-request-error.ts`). Where the error handling is yours (not a service-call body Intent generates under `@IntentMerge()`, which the Software Factory writes again on every run), keep `err.fieldErrors` when `err instanceof ApiRequestError` (e.g. `fieldErrors: Record<string, string[]> = {}`, cleared before each save) and show each field's messages next to its control, matching the key to the field name case-insensitively; show `err.message` for the rest.
+
+## 9. Authorization (when `src/app/auth/auth.service.ts` exists)
+
+- When the request or the model gives an action roles, show it only to them with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"`, importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. It only hides the control; the API enforces access.
+- Never add or change route guards (`canActivate` and `data.roles` come from the page's Secured stereotype in the model), and never read, store or attach tokens: the auth interceptor adds the bearer token to API calls.
+- Without `auth.service.ts`, add no auth logic.
+
 ## Definition of Done
 
 Template compilation:

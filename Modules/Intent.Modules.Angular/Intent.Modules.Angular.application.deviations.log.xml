@@ -2,6 +2,15 @@
 <deviationsLog>
   <files>
     <file>
+      <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#0e79dd22-fb0d-40bf-8cf3-b7c9a9412728</correlationId>
+      <path>Intent.Modules.Angular/Templates/AI/DefaultDesignMd/DefaultDesignMdTemplatePartial.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-10T11:07:00.3661027Z</updatedAt>
+      <deviationsHash>39F63769FA083B41BB26BB2EA792C04A587AF016B8E58BC98F7BBF75EBBA3CFC</deviationsHash>
+    </file>
+    <file>
       <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#66c56723-ba93-4a7c-92be-956f54fdb4f8</correlationId>
       <path>Intent.Modules.Angular/Templates/Component/ComponentTypeScript/ComponentTypeScriptTemplatePartial.cs</path>
       <count>2</count>
@@ -25,7 +34,7 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-04T10:11:28.3415692Z</updatedAt>
+      <updatedAt>2026-12-10T10:55:51.1834439Z</updatedAt>
       <deviationsHash>B6B5FCE6CA33B84B4ECA4E365E78BB90EB1CE9512C38063888BB40B84E7DFE5E</deviationsHash>
     </file>
     <file>

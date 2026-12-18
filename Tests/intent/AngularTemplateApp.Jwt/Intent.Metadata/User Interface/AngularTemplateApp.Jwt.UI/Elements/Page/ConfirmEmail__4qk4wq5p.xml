@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="48416744-8508-4034-a798-5c108a5ff299" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>ConfirmEmail</name>
+  <display>ConfirmEmail</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>79a576ea-ae18-4002-a3e1-f5cee3d34dd8</parentFolderId>
+  <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+  <packageName>AngularTemplateApp.Jwt.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/account/confirm-email" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Confirm email" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <metadata>
+    <entry key="angular-auth-page-id" value="jwt-confirm-email" />
+  </metadata>
+  <children>
+    <element id="19e087d7-8fae-482c-8640-307007333bb8" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="e43b83b7-5891-4a33-b850-61dde984e776" />
+      <parentFolderId>48416744-8508-4034-a798-5c108a5ff299</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <association id="c73a7243-de11-4679-8b02-0210f7102dfa">
+      <sourceEnd id="3297d3b9-0ed5-40e5-a8cc-1d56ecb0cea8" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: ConfirmEmail</display>
+        <typeReference id="a74515a5-16ce-4d45-83db-bd4987bca62a">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="c73a7243-de11-4679-8b02-0210f7102dfa" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToLogin</name>
+        <display>[navigate] Login</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="b4346c5d-da33-46b3-b90a-4e99154d1a32">
+          <typeId>4e321ac4-ce9e-428b-bdbb-c07359617a6d</typeId>
+          <typeName>Login</typeName>
+          <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+          <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
+</class>

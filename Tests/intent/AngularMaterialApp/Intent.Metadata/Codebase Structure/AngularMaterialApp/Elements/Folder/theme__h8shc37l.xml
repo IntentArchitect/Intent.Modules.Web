@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4ad423dd-5b90-40e9-a59f-c13188f617fc" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>theme</name>
+  <display>theme</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>8a3f93b3-9e4f-4cc2-9718-0983eecfc186</parentFolderId>
+  <packageId>93374768-a691-47dd-8bbb-5f3cd22e0c9f</packageId>
+  <packageName>AngularMaterialApp</packageName>
+  <children>
+    <element id="f0d910de-f6ab-4159-a907-be40a4dd62c9" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.ThemeService</name>
+      <display>Intent.Angular.Core.ThemeService</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>4ad423dd-5b90-40e9-a59f-c13188f617fc</parentFolderId>
+      <packageId>93374768-a691-47dd-8bbb-5f3cd22e0c9f</packageId>
+      <packageName>AngularMaterialApp</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="967ae6f6-cc06-4b67-a391-44ed1aac1959" name="Template Output Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

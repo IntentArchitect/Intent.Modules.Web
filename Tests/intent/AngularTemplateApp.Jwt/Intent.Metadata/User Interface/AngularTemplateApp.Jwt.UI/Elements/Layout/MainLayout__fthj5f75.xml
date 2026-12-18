@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="ef5100c8-bdda-4f59-a66a-9a4c27cfc3f2" type="Layout" typeId="776a9393-6b23-4a8c-8937-fd7e833fa0ef">
+  <comment>The application shell. The Header shows the app name, theme toggle and the Profile region's user menu; the Sider lists the main menu entries (one per Navigation from this Layout); pages render in the router outlet.</comment>
+  <name>MainLayout</name>
+  <display>MainLayout</display>
+  <externalReference>c1c2682d-7a09-446d-8a19-d24d63cc99e4</externalReference>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>9c4f5b12-15b6-4779-af4c-25b4eb5b528c</parentFolderId>
+  <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+  <packageName>AngularTemplateApp.Jwt.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <association id="5389fdae-448b-48fe-86f0-561dcb878d94">
+      <sourceEnd id="b599c27b-ef6f-4cf2-b2dd-bcd8ca46edf8" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="edfe747c-996a-464f-b5dc-ca204bcd7441">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="5389fdae-448b-48fe-86f0-561dcb878d94" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToExamplePage</name>
+        <display>[navigate] ExamplePage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="434b04bd-7720-4a27-a0e5-31cc36abfca2">
+          <typeId>cc79c71a-ae9a-440e-a074-2b578669e2e9</typeId>
+          <typeName>ExamplePage</typeName>
+          <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+          <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+        </typeReference>
+        <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+    </association>
+    <association id="34046749-7324-467a-841a-55850438a005">
+      <sourceEnd id="36047051-d629-49aa-9e98-d27776406a5a" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="e4e51983-8716-4205-8a08-09f2924e4e45">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="34046749-7324-467a-841a-55850438a005" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToHome</name>
+        <display>[navigate] Home</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="0082e98f-b42d-4982-9f45-a4e0e1bddb23">
+          <typeId>6d3a9d4c-ac50-4583-9d7b-c9bad73b8ea6</typeId>
+          <typeName>Home</typeName>
+          <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+          <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+        </typeReference>
+        <externalReference>46777793-99fe-4560-b9b7-6dd8527b0c12</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>46777793-99fe-4560-b9b7-6dd8527b0c12</externalReference>
+    </association>
+  </children>
+</class>

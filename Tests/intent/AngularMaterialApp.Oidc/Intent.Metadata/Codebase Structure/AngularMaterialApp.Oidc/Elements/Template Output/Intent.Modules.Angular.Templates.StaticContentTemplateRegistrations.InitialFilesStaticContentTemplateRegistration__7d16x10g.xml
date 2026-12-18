@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="2144e76a-52d8-4951-9c09-f35d9768b68b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+  <name>Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration</name>
+  <display>Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration</display>
+  <externalReference>Intent.Angular</externalReference>
+  <parentFolderId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</parentFolderId>
+  <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+  <packageName>AngularMaterialApp.Oidc</packageName>
+  <metadata>
+    <entry key="status" value="assigned" />
+  </metadata>
+</class>

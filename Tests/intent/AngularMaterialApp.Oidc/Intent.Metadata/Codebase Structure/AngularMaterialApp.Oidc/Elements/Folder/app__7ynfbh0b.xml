@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="d7942073-900b-4493-a404-1a9a44bb60ec" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>app</name>
+  <display>app</display>
+  <parentFolderId>5a0b6f59-0bec-469b-994f-3e2709dffa4a</parentFolderId>
+  <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+  <packageName>AngularMaterialApp.Oidc</packageName>
+  <children>
+    <element id="81d2c9a3-4039-4a4c-bea7-c0b2bdb56e9b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.ComponentHtmlTemplate</name>
+      <display>Intent.Angular.Component.ComponentHtmlTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="db5c91d8-6301-4017-98b8-43f537e29caf" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.ComponentStyleTemplate</name>
+      <display>Intent.Angular.Component.ComponentStyleTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="f3784cd7-6069-4624-8f62-37b37b87e840" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.ComponentTypeScript</name>
+      <display>Intent.Angular.Component.ComponentTypeScript</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="7a495ae9-4e9e-444e-962a-8d168cd8ec08" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.LayoutComponentHtmlTemplate</name>
+      <display>Intent.Angular.Component.LayoutComponentHtmlTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="ede9fbd6-0a0b-4ca8-bcec-ce2cbe53ee56" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.LayoutComponentStyleTemplate</name>
+      <display>Intent.Angular.Component.LayoutComponentStyleTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="329be9e1-9aa8-427d-86de-df091857bab1" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.LayoutComponentTypescript</name>
+      <display>Intent.Angular.Component.LayoutComponentTypescript</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="10f18c04-fc78-4d63-86da-0c21c9cf47eb" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.LayoutRegionHtmlTemplate</name>
+      <display>Intent.Angular.Component.LayoutRegionHtmlTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="f04e8c69-8b8d-483a-9de4-c5afe7c3d38f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.LayoutRegionStyleTemplate</name>
+      <display>Intent.Angular.Component.LayoutRegionStyleTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="ef547ea9-5c98-4521-ae2a-225fd07d3b50" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Component.LayoutRegionTypeScript</name>
+      <display>Intent.Angular.Component.LayoutRegionTypeScript</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="28fd846c-d70c-4d3e-b05b-b3f375028f7a" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Contract.Contract</name>
+      <display>Intent.Angular.Contract.Contract</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="7b2c2c07-c223-449a-93ff-abda421f74d9" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AppComponent</name>
+      <display>Intent.Angular.Core.AppComponent</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="fba61878-6bac-4157-b72b-2b0024df64ac" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AppComponentHtmlFile</name>
+      <display>Intent.Angular.Core.AppComponentHtmlFile</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="f76a7eac-693e-4473-9778-2abcb6f241e5" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AppComponentScssFileTemplate</name>
+      <display>Intent.Angular.Core.AppComponentScssFileTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="f43a5df8-737a-470f-a8db-9f56aba30a12" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AppConfig</name>
+      <display>Intent.Angular.Core.AppConfig</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="1159039d-001a-47e6-892b-e534da4df5a5" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AppRoutes</name>
+      <display>Intent.Angular.Core.AppRoutes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

@@ -10,7 +10,7 @@ Companion modules add to it:
 
 - **Intent.Angular.Components.Material** adds Angular Material, its theme and a toolbar and side menu layout.
 - **Intent.Angular.HttpClients** generates the services that call your backend and any external APIs modelled as Proxies.
-
+- **Intent.Angular.Authentication** signs users in with a JWT or OpenID Connect, guards secured Pages and adds the account Pages.
 > ⚠️ **Upgrading from 5.x?** Version 6.0 is a breaking release built on Intent.Modelers.UI 2.0. Read [Upgrading to 6.0](#upgrading-to-60) before you update.
 
 ## Component Operation Bodies
@@ -27,6 +27,24 @@ The services such an operation uses are still injected, along with `Router` when
 
 An operation whose actions all have mappings is generated in full, as before.
 
+Some operations that navigate, show a dialog or return a value are still generated in full, because what they do is clear from the model:
+
+- **Navigation.** An operation that only navigates to a Page gets a `router.navigate` body. Each route and query parameter of the Page is filled from the operation parameter or component field with the same name. A query parameter whose value is null is left off the URL.
+- **Passthrough.** An operation that only returns the result of one mapped backend call returns that call's `Observable`, for the caller to subscribe to.
+- **Show Dialog.** With Intent.Angular.Components.Material, an operation that only shows a Dialog gets a `MatDialog.open` body. Each of the dialog's inputs is passed from the operation parameter or component field with the same name.
+
+## Settings
+
+Both settings are in the **Angular Settings** group of the application's settings.
+
+### Enable Theme Toggle
+
+On by default. Generates `theme.service.ts` and a light/dark toggle in the Layout's **Header** region. The `ThemeService` sets `data-theme` on `<html>`, and with Intent.Angular.Components.Material, `styles.scss` applies a Material dark theme when it is `dark`. Turn it off for an application with one theme.
+
+### Use Custom Stylesheets
+
+Off by default. When on, `styles.scss` and `theme.scss` are not generated, so you can bring your own stylesheets. The rules in [Styles](#styles) then don't apply, and the AI skills ask you which files hold your theme.
+
 ## Styles
 
 `theme.scss` holds the palette, the design tokens and the `page-container` and `info-display` mixins. It emits no CSS. `styles.scss` holds the global styles and, with Angular Material, the Material theme.
@@ -42,6 +60,10 @@ A component's `.scss` file imports only `theme.scss`:
 ```
 
 Never `@use` `styles.scss` from a component. Doing so copies all the global styles, and with Angular Material the whole Material theme, into that component, and production builds then fail their budgets. Put new shared tokens and mixins in `theme.scss`. Put new global classes in `styles.scss`, and use them from templates by class name.
+
+## Extension Points
+
+Other modules can add to what this module generates without editing its templates. To add a provider to `app.config.ts`, such as `provideAuth(authConfig)`, publish a `ProviderRequestEvent`. To pass a feature to the application's one `provideHttpClient(...)` call, publish an `HttpClientFeatureRequestEvent`; interceptors requested with `HttpClientFeatureRequestEvent.ForInterceptor` are merged into a single `withInterceptors([...])` in their `Order`. Both take the `AngularImport`s the expression needs, from an npm package or from another template's file. To add route guards or route data to a Page's route in `app.routes.ts`, such as `canActivate` and `data`, call `AddRouteDecorator` on the `AppRoutesTemplate`. Intent.Angular.Authentication uses all three.
 
 ## Upgrading to 6.0
 

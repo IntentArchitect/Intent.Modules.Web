@@ -3,6 +3,7 @@
   <name>models</name>
   <display>models</display>
   <isAbstract>false</isAbstract>
+  <sort-children>by-type-then-by-name</sort-children>
   <genericTypes />
   <isMapped>false</isMapped>
   <parentFolderId>aa8442f1-577e-478a-9358-955d00ec92a0</parentFolderId>
@@ -11,6 +12,22 @@
   <stereotypes />
   <metadata />
   <childElements>
+    <childElement id="3900020d-2de3-4347-9e6e-fa6e6fabf96f" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
+      <name>Intent.Angular.HttpClients.ApiRequestError</name>
+      <display>Intent.Angular.HttpClients.ApiRequestError</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cb8380de-096c-42f4-baae-9a5b0461dc48</parentFolderId>
+      <packageId>4d3049c6-3207-44d1-a8d0-1cafbeafde82</packageId>
+      <packageName>AngularAppCQRS</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
     <childElement id="72bd9d47-875e-4db7-a2b3-e21a81188d03" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
       <name>Intent.Angular.HttpClients.DtoContract</name>
       <display>Intent.Angular.HttpClients.DtoContract</display>
@@ -30,6 +47,22 @@
     <childElement id="1d1fe154-833d-4e39-848e-b17ebd30f97c" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
       <name>Intent.Angular.HttpClients.EnumContract</name>
       <display>Intent.Angular.HttpClients.EnumContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>cb8380de-096c-42f4-baae-9a5b0461dc48</parentFolderId>
+      <packageId>4d3049c6-3207-44d1-a8d0-1cafbeafde82</packageId>
+      <packageName>AngularAppCQRS</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
+    <childElement id="5bd9d878-a55d-41e0-8819-912d1470b2e4" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
+      <name>Intent.Angular.HttpClients.FileDownload</name>
+      <display>Intent.Angular.HttpClients.FileDownload</display>
       <externalReference>Intent.Angular.HttpClients</externalReference>
       <isAbstract>false</isAbstract>
       <genericTypes />

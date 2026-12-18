@@ -131,6 +131,12 @@ Child collections (e.g., `addresses`, `phones`):
 - **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: View-entity sample needs component SCSS for layout. Copy/adapt unless exact styles exist globally.
 
+## 7. Authorization (when `src/app/auth/auth.service.ts` exists)
+
+- When the request or the model gives a navigation action roles (e.g. an Edit button for `Admin`), show it only to them with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"`, importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. It only hides the control; the API enforces access.
+- Never add or change route guards (`canActivate` and `data.roles` come from the page's Secured stereotype in the model), and never read, store or attach tokens: the auth interceptor adds the bearer token to API calls.
+- Without `auth.service.ts`, add no auth logic.
+
 ## Definition of Done
 
 Template compilation:

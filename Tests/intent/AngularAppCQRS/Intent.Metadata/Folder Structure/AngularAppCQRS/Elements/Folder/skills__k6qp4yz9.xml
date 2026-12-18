@@ -3,6 +3,7 @@
   <name>skills</name>
   <display>skills</display>
   <isAbstract>false</isAbstract>
+  <sort-children>by-type-then-by-name</sort-children>
   <genericTypes />
   <isMapped>false</isMapped>
   <parentFolderId>c4f6dad5-594e-4868-b370-90db3e4c594b</parentFolderId>
@@ -11,6 +12,22 @@
   <stereotypes />
   <metadata />
   <childElements>
+    <childElement id="cbbd3a19-be1f-47f4-b352-53ff9a6c2927" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
+      <name>Intent.Angular.AI.AppMenuSkillTemplate</name>
+      <display>Intent.Angular.AI.AppMenuSkillTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>da111ef9-0bd9-483b-b6ee-62748179ffd4</parentFolderId>
+      <packageId>4d3049c6-3207-44d1-a8d0-1cafbeafde82</packageId>
+      <packageName>AngularAppCQRS</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
     <childElement id="9d5f3be6-38af-4ffc-aaee-d6fa0d037ec3" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
       <name>Intent.Angular.AI.DialogAddEntitySkillTemplate</name>
       <display>Intent.Angular.AI.DialogAddEntitySkillTemplate</display>
@@ -123,6 +140,38 @@
       </metadata>
       <childElements />
     </childElement>
+    <childElement id="bf82fe28-168c-4465-a535-5033d46a511d" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
+      <name>Intent.Angular.AI.UpdatingStylingSkillTemplate</name>
+      <display>Intent.Angular.AI.UpdatingStylingSkillTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>da111ef9-0bd9-483b-b6ee-62748179ffd4</parentFolderId>
+      <packageId>4d3049c6-3207-44d1-a8d0-1cafbeafde82</packageId>
+      <packageName>AngularAppCQRS</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
+    <childElement id="813739fe-c04c-446a-bb17-816600558017" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
+      <name>Intent.Angular.AI.UxThemeSyncSkillTemplate</name>
+      <display>Intent.Angular.AI.UxThemeSyncSkillTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>da111ef9-0bd9-483b-b6ee-62748179ffd4</parentFolderId>
+      <packageId>4d3049c6-3207-44d1-a8d0-1cafbeafde82</packageId>
+      <packageName>AngularAppCQRS</packageName>
+      <stereotypes />
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+      <childElements />
+    </childElement>
     <childElement id="36b4857d-77c7-4269-871a-279a4a14c875" type="Template Output" typeId="09de2192-2507-41a2-8044-286c7ecadec2">
       <name>Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration</name>
       <display>Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration</display>
@@ -137,6 +186,19 @@
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
+      <childElements />
+    </childElement>
+    <childElement id="0fa1a392-589d-4e52-8ed2-9bdbf53e48cb" type="Role" typeId="8663c9f9-2852-45e7-aaa1-0883a2e6f1da">
+      <name>AI.Context.Skills</name>
+      <display>AI.Context.Skills</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>da111ef9-0bd9-483b-b6ee-62748179ffd4</parentFolderId>
+      <packageId>4d3049c6-3207-44d1-a8d0-1cafbeafde82</packageId>
+      <packageName>AngularAppCQRS</packageName>
+      <stereotypes />
+      <metadata />
       <childElements />
     </childElement>
   </childElements>

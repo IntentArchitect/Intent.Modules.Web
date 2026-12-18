@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f779f972-9bc5-41ea-bc5a-360b450d6f90" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>intent</name>
+  <display>intent</display>
+  <parentFolderId>55fe2552-d45f-4e4a-a280-89134a963a08</parentFolderId>
+  <packageId>58339cdd-32cd-4fb3-a912-1df272fc5cd0</packageId>
+  <packageName>AngularTemplateApp.Jwt</packageName>
+  <children>
+    <element id="eb1c9180-4d55-4307-8dbc-be5aba913e50" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Shared.IntentDecorators</name>
+      <display>Intent.Angular.Shared.IntentDecorators</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>f779f972-9bc5-41ea-bc5a-360b450d6f90</parentFolderId>
+      <packageId>58339cdd-32cd-4fb3-a912-1df272fc5cd0</packageId>
+      <packageName>AngularTemplateApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

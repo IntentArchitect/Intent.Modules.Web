@@ -1,3 +1,9 @@
+### Version 2.1.0
+
+- New Feature: A failed generated service call is shown in a `MatSnackBar`.
+- New Feature: An operation that only shows a Dialog gets a generated `MatDialog.open` body, which passes the dialog's inputs by name.
+- New Feature: With the Angular `Enable Theme Toggle` setting on, `styles.scss` includes a Material dark theme that applies when `<html data-theme="dark">`.
+
 ### Version 2.0.0
 
 > ⚠️ **NOTE**

@@ -1,3 +1,4 @@
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.0.11121.172
@@ -15,6 +16,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.Angular.Components.Material", "Intent.Modules.Angular.Components.Material\Intent.Modules.Angular.Components.Material.csproj", "{02D141F5-A102-4BF1-8C53-D3529EFEAC78}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.AI.Angular", "Intent.Modules.AI.Angular\Intent.Modules.AI.Angular.csproj", "{284C5DF2-04D2-4FBE-BC42-FBB1A26D573F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Intent.Modules.Angular.Authentication", "Intent.Modules.Angular.Authentication\Intent.Modules.Angular.Authentication.csproj", "{01C76BE4-A23A-4349-A8B2-A96F223478DB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -42,6 +45,10 @@ Global
 		{284C5DF2-04D2-4FBE-BC42-FBB1A26D573F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{284C5DF2-04D2-4FBE-BC42-FBB1A26D573F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{284C5DF2-04D2-4FBE-BC42-FBB1A26D573F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01C76BE4-A23A-4349-A8B2-A96F223478DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01C76BE4-A23A-4349-A8B2-A96F223478DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01C76BE4-A23A-4349-A8B2-A96F223478DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01C76BE4-A23A-4349-A8B2-A96F223478DB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

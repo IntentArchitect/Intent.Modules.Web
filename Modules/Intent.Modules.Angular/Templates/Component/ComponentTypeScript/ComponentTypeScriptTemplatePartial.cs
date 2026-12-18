@@ -63,6 +63,15 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                     };
                     obj.AddField("selector", $"'app-{ComponentName.ToKebabCase().ToLower()}'");
                     obj.AddField("standalone", "true");
+                    if (_componentImports.Count > 0)
+                    {
+                        foreach (var (name, moduleSpecifier) in _componentImports)
+                        {
+                            TypescriptFile.AddImport(name, moduleSpecifier);
+                        }
+
+                        obj.AddField("imports", $"[{string.Join(", ", _componentImports.Select(x => x.Name))}]");
+                    }
                     obj.AddField("templateUrl", $"'{ComponentName.ToKebabCase()}.component.html'");
                     obj.AddField("styleUrls", $"['{ComponentName.ToKebabCase()}.component.scss']");
 
@@ -81,7 +90,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
 
                 foreach (var operation in model.GetOperations())
                 {
-                    @class.AddMethod(operation.Name.ToCamelCase(true), operation.ReturnType is null ? "void" : GetTypeName(operation.ReturnType), method =>
+                    @class.AddMethod(operation.Name.ToCamelCase(true), GetOperationReturnType(operation), method =>
                     {
                         method.AddDecorator("@IntentMerge");
 
@@ -103,7 +112,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
 
                         TypescriptFile.AfterBuild(file =>
                         {
-                            if (TryHandOverBody(@class, method, operation))
+                            if (TryGenerateOperationBody(@class, method, operation) || TryHandOverBody(@class, method, operation))
                             {
                                 return;
                             }
@@ -159,7 +168,7 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                                             .Select(x => x.Template)
                                             .OfType<ITypescriptTemplate>()
                                             .FirstOrDefault(x => x.RootCodeContext.TryGetReferenceForModel(targetElement.Id, out _))
-                                            ?.RootCodeContext.GetReferenceForModel(targetElement.Id).Name) ?? throw new FriendlyException("Unable to resolve the service type for the service call to `" + targetElement.DisplayText + "`. Try installing a module to realize this service (e.g. `Intent.Blazor.HttpClients`)");
+                                            ?.RootCodeContext.GetReferenceForModel(targetElement.Id).Name) ?? throw new FriendlyException("Unable to resolve the service type for the service call to `" + targetElement.DisplayText + "`. Try installing a module to realize this service (e.g. `Intent.Angular.HttpClients`)");
 
                                         var arguments = new List<TypescriptStatement>();
                                         if (targetElement.ChildElements.Any(x => x.SpecializationTypeId is dtoFieldTypeId))
@@ -174,7 +183,8 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                                         invocation = mappingManager.GenerateUpdateStatements(invocationMapping).First();
                                     }
 
-                                    method.AddStatements(TypescriptFileExtensions.GetCallServiceOperation(serviceCall, mappingManager, serviceName, invocation, method.Name));
+                                    method.AddStatements(TypescriptFileExtensions.GetCallServiceOperation(serviceCall, mappingManager, serviceName, invocation, method.Name, _serviceErrorStatements));
+                                    ApplyServiceErrorClassConfigurations(@class);
 
                                     continue;
                                 }
@@ -245,6 +255,54 @@ namespace Intent.Modules.Angular.Templates.Component.ComponentTypeScript
                 file.AddImport("IntentIgnoreBody", this.GetRelativePath(intentDecoratorTemplate));
                 file.AddImport("IntentMerge", this.GetRelativePath(intentDecoratorTemplate));
             }, 1000); // this build needs to happen AFTER the "Intent.Angular.HttpClients.DtoContract" template, otherwise PagedResults cannot be resolved
+        }
+
+        private readonly List<(string Name, string ModuleSpecifier)> _componentImports = [];
+        private readonly List<string> _serviceErrorStatements = [];
+        private readonly List<Action<TypescriptClass>> _serviceErrorClassConfigurations = [];
+        private bool _serviceErrorClassConfigured;
+
+        /// <summary>
+        /// Adds a statement to the <c>error</c> handler of every service call this template generates, after the
+        /// <c>serviceErrors</c> entry is set. The statement can use <c>message</c> (the error's message) and <c>err</c>.
+        /// <paramref name="configureClass"/> runs once, on the first generated call, to add what the statement needs
+        /// (for example Intent.Angular.Components.Material injects <c>MatSnackBar</c>).
+        /// </summary>
+        public void AddServiceErrorHandler(string statement, Action<TypescriptClass> configureClass = null)
+        {
+            _serviceErrorStatements.Add(statement);
+            if (configureClass is not null)
+            {
+                _serviceErrorClassConfigurations.Add(configureClass);
+            }
+        }
+
+        private void ApplyServiceErrorClassConfigurations(TypescriptClass @class)
+        {
+            if (_serviceErrorClassConfigured)
+            {
+                return;
+            }
+
+            _serviceErrorClassConfigured = true;
+            foreach (var configure in _serviceErrorClassConfigurations)
+            {
+                configure(@class);
+            }
+        }
+
+        /// <summary>
+        /// Adds a standalone import (a component, directive or NgModule such as <c>ReactiveFormsModule</c>) to the
+        /// <c>@Component</c> decorator's <c>imports</c>, for a module that writes the component's markup, such as
+        /// Intent.Angular.Authentication's account pages. Call it before the file is built (for example from a
+        /// factory extension's <c>OnAfterTemplateRegistrations</c>). Without any, no <c>imports</c> is written.
+        /// </summary>
+        public void AddComponentImport(string name, string moduleSpecifier)
+        {
+            if (!_componentImports.Any(x => x.Name == name))
+            {
+                _componentImports.Add((name, moduleSpecifier));
+            }
         }
 
         public TypescriptClassMappingManager CreateMappingManager()

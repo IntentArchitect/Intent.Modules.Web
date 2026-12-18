@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="386197bb-c612-4ec3-90ab-8b14e003f2ce" type="Layout" typeId="776a9393-6b23-4a8c-8937-fd7e833fa0ef">
+  <name>MainLayout</name>
+  <display>MainLayout</display>
+  <externalReference>c1c2682d-7a09-446d-8a19-d24d63cc99e4</externalReference>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>c10f45ad-5408-47ad-a3ae-921e4e2b1426</parentFolderId>
+  <packageId>0127da59-172a-467d-8354-9bb6d4a6b46d</packageId>
+  <packageName>AngularMaterialApp.Oidc.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <association id="b1d66d7c-fafb-43bd-9f57-e6e6105efa2d">
+      <comment>In the side menu.</comment>
+      <sourceEnd id="9021f20a-8d45-4cb5-9f4f-b0655c504b1d" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="6bf1b002-87f6-41b4-bc25-dbae4505d057">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="b1d66d7c-fafb-43bd-9f57-e6e6105efa2d" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>In the side menu.</comment>
+        <name>NavigateToProductsAdminPage</name>
+        <display>[navigate] ProductsAdminPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="d58d1f12-7474-4824-a4a3-7558b621c8aa">
+          <typeId>d1244ca9-972a-40b4-a5bc-83c9dca18e0e</typeId>
+          <typeName>ProductsAdminPage</typeName>
+          <typePackageName>AngularMaterialApp.Oidc.UI</typePackageName>
+          <typePackageId>0127da59-172a-467d-8354-9bb6d4a6b46d</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="a6fde683-44f0-4e7e-ab45-f09a81926070">
+      <sourceEnd id="c778fc1f-24c1-40fe-99c4-7fa2bb6e2209" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="b9c688f4-b895-4df9-9922-b7914c112987">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="a6fde683-44f0-4e7e-ab45-f09a81926070" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToExamplePage</name>
+        <display>[navigate] ExamplePage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="d0fe2fd7-5dfa-4d14-a550-49b1cf42596d">
+          <typeId>608c249d-383c-47c0-8ec5-b1c0c57eb083</typeId>
+          <typeName>ExamplePage</typeName>
+          <typePackageName>AngularMaterialApp.Oidc.UI</typePackageName>
+          <typePackageId>0127da59-172a-467d-8354-9bb6d4a6b46d</typePackageId>
+        </typeReference>
+        <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+    </association>
+  </children>
+</class>

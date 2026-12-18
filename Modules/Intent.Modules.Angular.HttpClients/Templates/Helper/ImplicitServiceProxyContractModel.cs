@@ -68,8 +68,7 @@ public class ImplicitServiceProxyContractModel : IServiceContractModel
                         0 => [],
                         1 => [new ParameterModel(
                                 id: fields[0].Id,
-                                // TODO
-                                name: fields[0].Name.ToPascalCase(),
+                                name: fields[0].Name.ToCamelCase(true),
                                 typeReference: fields[0].TypeReference)],
                         _ => [new ParameterModel(
                                 id: element.Id,
@@ -84,8 +83,7 @@ public class ImplicitServiceProxyContractModel : IServiceContractModel
                         0 => [],
                         1 => [new ParameterModel(
                             id: fields[0].Id,
-                            // TODO
-                            name: fields[0].Name.ToPascalCase(),
+                            name: fields[0].Name.ToCamelCase(true),
                             typeReference: fields[0].TypeReference)],
                         _ => [new ParameterModel(
                             id: element.Id,

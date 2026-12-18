@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="7e1c22a8-5992-4fd1-9990-d708611a3cc1" type="Factory Extension" typeId="7d008e84-bb28-4b10-ba28-7439202fca76">
+  <comment>Adds canActivate: [authGuard] and data: { roles } to the route of each Secured Page.</comment>
+  <name>RouteSecurityExtension</name>
+  <display>RouteSecurityExtension</display>
+  <parentFolderId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</parentFolderId>
+  <packageId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</packageId>
+  <packageName>Intent.Angular.Authentication</packageName>
+</class>

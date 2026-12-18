@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5a67d648-ca03-4eba-ab56-dd42fa44ce4c" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Profile</name>
+  <display>Profile</display>
+  <order>2</order>
+  <parentFolderId>386197bb-c612-4ec3-90ab-8b14e003f2ce</parentFolderId>
+  <packageId>0127da59-172a-467d-8354-9bb6d4a6b46d</packageId>
+  <packageName>AngularMaterialApp.Oidc.UI</packageName>
+</class>

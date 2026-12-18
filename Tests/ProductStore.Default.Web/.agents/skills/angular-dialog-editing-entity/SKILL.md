@@ -5,7 +5,7 @@ template-id: Intent.Angular.AI.DialogEditEntitySkillTemplate
 paths: 
   - "**/*.component.ts"
   - "**/*.component.html"
-contentHash: 71DDD10E0D9FAA170023BB4A43A6C3F51C262813AA72AB0519AE0937745224EA
+contentHash: 255A3543A0ECBB4F4AD36DEC70FA67286257B5161CECDE04F0AC7D622BE5A096
 ---
 ## MANDATORY: Read Samples Before Implementation
 
@@ -130,6 +130,16 @@ Buttons: Add only if `addX()` exists in TS (e.g., `addAddress()`). Remove only i
 - **NEVER modify** `styles.scss`/`theme.scss` (add only if reusable across pages)
 - **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: Edit-entity-dialog sample needs component SCSS for layout. Copy/adapt unless exact styles exist globally.
+
+## 7. Server Validation Errors
+
+Service proxies reject with `ApiRequestError` (`src/app/service-proxies/models/api-request-error.ts`). Where the error handling is yours (not a service-call body Intent generates under `@IntentMerge()`, which the Software Factory writes again on every run), keep `err.fieldErrors` when `err instanceof ApiRequestError` (e.g. `fieldErrors: Record<string, string[]> = {}`, cleared before each save) and show each field's messages next to its control, matching the key to the field name case-insensitively; show `err.message` for the rest. The dialog stays open.
+
+## 8. Authorization (when `src/app/auth/auth.service.ts` exists)
+
+- When the request or the model gives an action roles, show it only to them with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"`, importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. It only hides the control; the API enforces access.
+- Never add route guards or read, store or attach tokens: the auth interceptor adds the bearer token to API calls.
+- Without `auth.service.ts`, add no auth logic.
 
 ## Definition of Done
 

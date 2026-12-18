@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Engine;
 using Intent.Metadata.Models;
+using Intent.Modules.Angular.Settings;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
 using Intent.RoslynWeaver.Attributes;
@@ -35,6 +36,9 @@ namespace Intent.Modules.Angular.Templates.Core.StylesDotScssFile
                 overwriteBehaviour: OverwriteBehaviour.OverwriteDisabled
             );
         }
+
+        /// <summary>Not generated when the application uses its own stylesheets (Angular Settings: Use Custom Stylesheets).</summary>
+        public override bool CanRunTemplate() => base.CanRunTemplate() && !ExecutionContext.Settings.GetAngularSettings().UseCustomStylesheets();
 
         public void SetContent(string content)
         {

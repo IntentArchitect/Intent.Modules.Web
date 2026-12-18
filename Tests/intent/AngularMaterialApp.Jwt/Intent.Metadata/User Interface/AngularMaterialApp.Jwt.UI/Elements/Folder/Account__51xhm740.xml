@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="d0db3d49-308d-49c8-bb8b-b51c70fa66af" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Account</name>
+  <display>Account</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>ec4de101-6e56-4e68-a811-46a1d123cb21</parentFolderId>
+  <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+  <packageName>AngularMaterialApp.Jwt.UI</packageName>
+</class>

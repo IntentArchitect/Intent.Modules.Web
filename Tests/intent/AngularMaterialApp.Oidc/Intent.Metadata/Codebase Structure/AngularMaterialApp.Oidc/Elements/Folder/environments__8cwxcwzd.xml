@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="0cc44e79-aeed-46f6-a0ec-0306ba7c8677" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>environments</name>
+  <display>environments</display>
+  <parentFolderId>5a0b6f59-0bec-469b-994f-3e2709dffa4a</parentFolderId>
+  <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+  <packageName>AngularMaterialApp.Oidc</packageName>
+  <children>
+    <element id="616426ee-aacb-4f0f-8336-a8b1d80a90a4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.Environment</name>
+      <display>Intent.Angular.Environment.Environment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>0cc44e79-aeed-46f6-a0ec-0306ba7c8677</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="70a93149-1431-4b4d-9314-ff247552c1fb" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentDotDevelopment</name>
+      <display>Intent.Angular.Environment.EnvironmentDotDevelopment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>0cc44e79-aeed-46f6-a0ec-0306ba7c8677</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="18c35aef-0a59-4b86-8d50-56b454946833" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentTypes</name>
+      <display>Intent.Angular.Environment.EnvironmentTypes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>0cc44e79-aeed-46f6-a0ec-0306ba7c8677</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

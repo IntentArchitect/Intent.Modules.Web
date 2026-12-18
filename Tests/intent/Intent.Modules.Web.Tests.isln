@@ -6,7 +6,7 @@
   <iconType>UrlImagePath</iconType>
   <metadataRelativePath>Intent.Metadata</metadataRelativePath>
   <modulesCacheRelativePath>.intent/modules</modulesCacheRelativePath>
-  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.WebClient.Angular" version="5.1.21-pre.1" />
+  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.WebClient.Angular" version="5.1.22-pre.0" />
   <applications>
     <application id="a234e200-cbe6-47a0-adaa-af0656448614" name="DotNetBackEndService" relativePath="DotNetBackEndService/DotNetBackEndService.application.config" />
     <application id="ad925f84-ceed-46ee-8059-6b3e79738beb" name="AngularAppCQRS" relativePath="AngularAppCQRS/AngularAppCQRS.application.config" />
@@ -15,5 +15,8 @@
     <application id="b7df3ce9-b293-4504-86f1-24b273dc6968" name="ProductStore.Api" relativePath="ProductStore.Api/ProductStore.Api.application.config" />
     <application id="3ab21378-c27e-4a17-b977-720c82237cc7" name="ProductStore.Default.Web" relativePath="ProductStore.Default.Web/ProductStore.Default.Web.application.config" />
     <application id="4a869601-37c4-4a39-9a7c-7f488981c030" name="AngularMaterialApp" relativePath="AngularMaterialApp/AngularMaterialApp.application.config" />
+    <application id="27f77162-e5bb-4d91-9f6b-ace713c6dc55" name="AngularMaterialApp.Jwt" relativePath="AngularMaterialApp.Jwt/AngularMaterialApp.Jwt.application.config" />
+    <application id="8c5296b4-ec1e-4bac-81e5-067f21d09081" name="AngularMaterialApp.Oidc" relativePath="AngularMaterialApp.Oidc/AngularMaterialApp.Oidc.application.config" />
+    <application id="c78b57aa-571a-4fc7-bf7b-157aaba76c11" name="AngularTemplateApp.Jwt" relativePath="AngularTemplateApp.Jwt/AngularTemplateApp.Jwt.application.config" />
   </applications>
 </solution>

@@ -3,9 +3,10 @@ import { NoteRequest } from "./../../contracts/note-request";
 import { WeatherForecast } from "./../../contracts/weather-forecast";
 import { Injectable } from "@angular/core";
 import { environment } from "./../../../environments/environment";
-import { timeout, retry, map } from "rxjs/operators";
+import { timeout, retry, map, catchError } from "rxjs/operators";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { Observable } from "rxjs";
+import { toApiRequestError } from "./../models/api-request-error";
 
 
 @Injectable({
@@ -27,15 +28,18 @@ export class NotesApi {
         retry(this.retries),
         map((response: Note) => {
           return response;
-      }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public deleteNote(id: string): Observable<void> {
     const url = `${this.baseUrl}notes/${encodeURIComponent(id)}`;
     return this.httpClient.delete<void>(url)
       .pipe(
-        timeout(this.timeoutMs), 
-        retry(this.retries)
+        timeout(this.timeoutMs),
+        retry(this.retries),
+        catchError(toApiRequestError)
       );
   }
 
@@ -49,7 +53,9 @@ export class NotesApi {
         retry(this.retries),
         map((response: WeatherForecast[]) => {
           return response;
-      }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public patchNote(id: string, request: NoteRequest): Observable<Note> {
@@ -60,15 +66,18 @@ export class NotesApi {
         retry(this.retries),
         map((response: Note) => {
           return response;
-      }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public replaceNote(id: string, request: NoteRequest): Observable<void> {
     const url = `${this.baseUrl}notes/${encodeURIComponent(id)}`;
     return this.httpClient.put<void>(url, request)
       .pipe(
-        timeout(this.timeoutMs), 
-        retry(this.retries)
+        timeout(this.timeoutMs),
+        retry(this.retries),
+        catchError(toApiRequestError)
       );
   }
 }

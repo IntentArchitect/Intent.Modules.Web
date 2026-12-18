@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="3a748fe0-1c65-4f86-9b9a-b6de91a9462f" type="Dialog" typeId="bc977ede-0660-4fa1-ae56-bac572b2808a">
+  <comment>Asks the administrator to confirm deleting the product it was opened with.</comment>
+  <name>ConfirmDeleteDialog</name>
+  <display>ConfirmDeleteDialog</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>7b6c0443-8200-42ea-8fdc-179ba739f081</parentFolderId>
+  <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+  <packageName>AngularMaterialApp.Jwt.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <element id="263ffe74-6e2c-425d-9f85-26ee6d9fc54c" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>productId</name>
+      <display>productId: string</display>
+      <typeReference id="5ae0beb9-826e-4b7d-9198-5bdfbcef4c10">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>3a748fe0-1c65-4f86-9b9a-b6de91a9462f</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="12ba7bea-ceb9-44d4-8819-835fe36af7b3" name="[Bindable]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="1ba6c744-5aa7-48af-b8c9-202dbde263e3" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="a5572af2-d252-48fd-9064-f2bd7616fd4a" />
+      <parentFolderId>3a748fe0-1c65-4f86-9b9a-b6de91a9462f</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+  </children>
+</class>

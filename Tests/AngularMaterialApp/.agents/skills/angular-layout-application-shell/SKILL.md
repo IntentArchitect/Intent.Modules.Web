@@ -6,7 +6,7 @@ paths:
   - "**/*.component.ts"
   - "**/*.component.html"
   - "**/*.component.scss"
-contentHash: 92809AAC5F84A6DFFFC041A41774C225FFABF08693C3FD828C4B2F2F82C631B9
+contentHash: 640675C06BB1BC3C663F984EABCF01505F97B5C62AAA67A53A5B8C4B89C09924
 ---
 ## Reference Examples
 
@@ -22,15 +22,16 @@ You MUST read all of the following skill asset files using the skill asset/file 
 - **Do NOT use for**: Page components, dialogs, or feature-specific layouts
 - **Source of truth**: The existing component TypeScript file defines all methods, properties, and navigation behavior
 - **Layout is purely structural**: Focus on shell structure, not application features
+- **Region components**: When the Layout has Header, Sider, Footer or Profile Regions in the model, each is its own component beside the layout (e.g. `main-header.component.*`, `main-sider.component.*`), and the menu items live in them, not in the layout's HTML. Adding, removing or gating menu items there is the `angular-app-menu` skill's job.
 
 ### You MUST NOT:
 
-- Add authentication logic, user menus, or profile dropdowns (unless they exist in TS file)
+- Add authentication logic, a user menu or a profile dropdown when `src/app/auth/auth.service.ts` doesn't exist; when it does, follow section 2a
 - Create navigation items for routes that don't exist or aren't specified
 - Modify or add service calls (layout is purely structural)
 - Add footer, breadcrumbs, or other UI elements (unless specified in TS file or context)
 - Change fundamental structure (toolbar + sidenav + content)
-- Add properties or methods to component class (unless required by existing functionality)
+- Add properties or methods to component class (unless required by existing functionality, or by the user menu in section 2a)
 - Modify existing navigation methods in the TypeScript file
 
 ## 1. Purpose & Structure Requirements
@@ -69,7 +70,23 @@ Use `<mat-toolbar color="primary">` fixed at the top.
   - If navigation method exists in TS (e.g., `navigateToHome()`): use `(click)="navigateToHome()"`
   - Otherwise: use `routerLink="/"`
 
-Do NOT add elements not in component TS file (e.g., user menus, profile dropdowns, auth UI).
+Do NOT add other elements not in the component TS file; the user menu is covered by section 2a.
+
+## 2a. Authentication and the User Menu
+
+Check whether `src/app/auth/auth.service.ts` exists (the Intent.Angular.Authentication module is installed).
+
+**When it exists:**
+
+- The user menu belongs in the Layout's Profile region component (e.g. `main-profile.component.html`), which the Header places last; never in the layout's own HTML. When the Layout has no Profile region, put it at the end of the Header (or the toolbar), and say in your reply that adding a Profile Region to the Layout in the UI designer would give it its own component.
+- The component injects the service and the router: `auth: AuthService = inject(AuthService);` and `private readonly router: Router = inject(Router);`.
+- Signed in (`auth.user()` is set): show `auth.user()?.name` and a Sign out action calling `auth.logout()`. In Material projects this is a `mat-button` with `[matMenuTriggerFor]` opening a `<mat-menu>` whose `mat-menu-item` signs out (import `MatButtonModule`, `MatMenuModule`, `MatIconModule`).
+- Signed out: a Sign in button calling `login()`, which calls `this.auth.login(this.router.url)` so the user returns to the current page.
+- Hide menu items a user's roles don't allow with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"` (`*appHasRole="''"` means signed in), importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. Use it only for roles the matching route's `data.roles` in `app.routes.ts` (from the model's Secured stereotype) or the request names. It only hides the link: the route guard protects the page.
+- Never add or change route guards, read or store tokens, call an identity endpoint, or add `Authorization` headers: guards come from the model and the auth interceptor attaches the token itself.
+- Keep a user menu the Authentication module already scaffolded; don't rebuild it.
+
+**When it doesn't exist:** add no authentication logic, user menu, Sign in/Sign out, or `*appHasRole`.
 
 ## 3. Navigation Menu Implementation
 
@@ -183,7 +200,7 @@ Do NOT:
 - [ ] Toolbar uses `color="primary"` and is fixed at top
 - [ ] Menu toggle button exists with `(click)="drawer.toggle()"` and `<mat-icon>menu</mat-icon>`
 - [ ] Home link/branding uses either existing navigation method or `routerLink="/"`
-- [ ] No invented elements (user menus, auth UI) not in TS file
+- [ ] No invented elements not in TS file; a user menu only when `src/app/auth/auth.service.ts` exists
 
 ### Navigation menu:
 
@@ -224,9 +241,15 @@ Do NOT:
 - [ ] Content area scrollable while header/drawer remain fixed
 - [ ] `:host` styles control root element behavior
 
+### Authentication:
+
+- [ ] With `auth.service.ts`: user menu in the Profile region (or end of the Header), showing `auth.user()?.name` with Sign out via `auth.logout()`, or Sign in via `auth.login(router.url)`
+- [ ] `*appHasRole` used only for roles from `app.routes.ts` or the request, with `HasRoleDirective` imported
+- [ ] No route guards, token handling or `Authorization` headers added
+- [ ] Without `auth.service.ts`: no auth logic, user menu or `*appHasRole`
+
 ### Forbidden actions avoided:
 
-- [ ] No auth logic, user menus, or profile dropdowns (unless in TS)
 - [ ] No navigation items for non-existent routes
 - [ ] No service calls added or modified
 - [ ] No footer, breadcrumbs, or extra UI (unless specified)

@@ -3,9 +3,10 @@ import { UpdateProductCommand } from './../models/dot-net-back-end-service/servi
 import { JsonResponse } from './../models/json-response';
 import { Injectable } from '@angular/core';
 import { environment } from './../../../environments/environment';
-import { timeout, retry, map } from 'rxjs/operators';
+import { timeout, retry, map, catchError } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { toApiRequestError } from "./../models/api-request-error";
 
 
 @Injectable({
@@ -27,7 +28,9 @@ export class ProductsService {
         retry(this.retries),
         map((response: JsonResponse<string>) => {
           return response.value;
-        }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public getProductById(id: string): Observable<ProductDto> {
@@ -38,7 +41,9 @@ export class ProductsService {
         retry(this.retries),
         map((response: ProductDto) => {
           return response;
-        }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public getProducts(): Observable<ProductDto[]> {
@@ -49,7 +54,9 @@ export class ProductsService {
         retry(this.retries),
         map((response: ProductDto[]) => {
           return response;
-        }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public updateProduct(command: UpdateProductCommand): Observable<void> {
@@ -57,7 +64,8 @@ export class ProductsService {
     return this.httpClient.put<void>(url, command)
       .pipe(
         timeout(this.timeoutMs),
-        retry(this.retries)
+        retry(this.retries),
+        catchError(toApiRequestError)
       );
   }
 }

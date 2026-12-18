@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="18bb7225-f45a-4817-b189-d0c40bc347a8" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>models</name>
+  <display>models</display>
+  <parentFolderId>481f1ff2-d710-4f27-b105-9b1703611bb7</parentFolderId>
+  <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+  <packageName>AngularMaterialApp.Oidc</packageName>
+  <children>
+    <element id="88e9a986-d581-4370-920a-72f93c124c85" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.DtoContract</name>
+      <display>Intent.Angular.HttpClients.DtoContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>18bb7225-f45a-4817-b189-d0c40bc347a8</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="ee30a453-f3f3-4e66-885f-429f3aaf9596" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.EnumContract</name>
+      <display>Intent.Angular.HttpClients.EnumContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>18bb7225-f45a-4817-b189-d0c40bc347a8</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="d73c1fe6-5232-423b-8df8-7aba17aaca24" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.JsonResponse</name>
+      <display>Intent.Angular.HttpClients.JsonResponse</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>18bb7225-f45a-4817-b189-d0c40bc347a8</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="7b0ec6aa-6d66-44c3-9607-dd546847c439" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.PagedResult</name>
+      <display>Intent.Angular.HttpClients.PagedResult</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>18bb7225-f45a-4817-b189-d0c40bc347a8</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="bab580f6-b4df-403a-a5b8-25b2ef5aee24" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.ApiRequestError</name>
+      <display>Intent.Angular.HttpClients.ApiRequestError</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>18bb7225-f45a-4817-b189-d0c40bc347a8</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="3bc76bbc-d412-4c99-ae0f-52c79720eb7f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.FileDownload</name>
+      <display>Intent.Angular.HttpClients.FileDownload</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>18bb7225-f45a-4817-b189-d0c40bc347a8</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

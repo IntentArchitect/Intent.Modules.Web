@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="adaaf086-56a1-42aa-a1c6-59a286539316" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>auth</name>
+  <display>auth</display>
+  <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+  <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+  <packageName>AngularMaterialApp.Oidc</packageName>
+  <children>
+    <element id="cfad874b-b7de-4513-80cb-b0f5bb440e42" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthConfig</name>
+      <display>Intent.Angular.Authentication.AuthConfig</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>adaaf086-56a1-42aa-a1c6-59a286539316</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="dda30fba-aaae-4a19-99e5-0250f8e71497" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthGuard</name>
+      <display>Intent.Angular.Authentication.AuthGuard</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>adaaf086-56a1-42aa-a1c6-59a286539316</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="74d37d4f-d92f-4dd1-85e3-4806959eb363" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthInterceptor</name>
+      <display>Intent.Angular.Authentication.AuthInterceptor</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>adaaf086-56a1-42aa-a1c6-59a286539316</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="b0a47ba6-76d9-409b-8e28-2813fa7ac92b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthService</name>
+      <display>Intent.Angular.Authentication.AuthService</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>adaaf086-56a1-42aa-a1c6-59a286539316</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="1261b5cb-97fd-4cdb-a6e9-d18d5d61329e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.HasRoleDirective</name>
+      <display>Intent.Angular.Authentication.HasRoleDirective</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>adaaf086-56a1-42aa-a1c6-59a286539316</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="af5b2a1c-fa8e-4e22-b89f-dd5f75c398d8" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.JwtTokenStore</name>
+      <display>Intent.Angular.Authentication.JwtTokenStore</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>adaaf086-56a1-42aa-a1c6-59a286539316</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

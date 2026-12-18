@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="8f9e9af0-4af2-4bbd-9153-03d7cc38ed45" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Header</name>
+  <display>Header</display>
+  <order>0</order>
+  <parentFolderId>001256a4-8877-4bdd-9a2f-356f663f39b2</parentFolderId>
+  <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+  <packageName>AngularMaterialApp.Jwt.UI</packageName>
+</class>

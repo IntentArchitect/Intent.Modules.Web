@@ -1,9 +1,10 @@
 import { ProductDto } from "./../models/dot-net-back-end-service/services/products/product-dto";
 import { Injectable } from "@angular/core";
 import { environment } from "./../../../environments/environment";
-import { timeout, retry, map } from "rxjs/operators";
+import { timeout, retry, map, catchError } from "rxjs/operators";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
+import { toApiRequestError } from "./../models/api-request-error";
 
 
 @Injectable({
@@ -25,7 +26,9 @@ export class ProductsApi {
         retry(this.retries),
         map((response: ProductDto) => {
           return response;
-      }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public getProducts(): Observable<ProductDto[]> {
@@ -36,6 +39,8 @@ export class ProductsApi {
         retry(this.retries),
         map((response: ProductDto[]) => {
           return response;
-      }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 }

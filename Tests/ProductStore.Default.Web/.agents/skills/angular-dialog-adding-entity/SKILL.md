@@ -7,7 +7,7 @@ applyTo:
   - "**/*.component.ts"
   - "**/*.component.html"
 - "**/*.component.scss"
-contentHash: 282C57C82B6A5619934EB1A9E5227C8A6B0813CCADDA2538DEE71ECD8704CB63
+contentHash: B999BB266479BB7C4F5D5601A9EF46947DDC84D3B85EE685158FAB33838BDD70
 ---
 ## MANDATORY: Read Samples Before Implementation
 
@@ -130,6 +130,16 @@ Buttons: Add only if `addX()` exists in TS. Remove only if `removeX()` exists in
 - **NEVER modify** `styles.scss`/`theme.scss` (add only if reusable across pages)
 - **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: Add-entity-dialog sample needs component SCSS for layout. Copy/adapt unless exact styles exist globally.
+
+## 7. Server Validation Errors
+
+Service proxies reject with `ApiRequestError` (`src/app/service-proxies/models/api-request-error.ts`). Where the error handling is yours (not a service-call body Intent generates under `@IntentMerge()`, which the Software Factory writes again on every run), keep `err.fieldErrors` when `err instanceof ApiRequestError` (e.g. `fieldErrors: Record<string, string[]> = {}`, cleared before each save) and show each field's messages next to its control, matching the key to the field name case-insensitively; show `err.message` for the rest. The dialog stays open.
+
+## 8. Authorization (when `src/app/auth/auth.service.ts` exists)
+
+- When the request or the model gives an action roles, show it only to them with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"`, importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. It only hides the control; the API enforces access.
+- Never add route guards or read, store or attach tokens: the auth interceptor adds the bearer token to API calls.
+- Without `auth.service.ts`, add no auth logic.
 
 ## Definition of Done
 

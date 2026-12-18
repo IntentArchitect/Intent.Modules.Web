@@ -3,6 +3,7 @@
   <name>environments</name>
   <display>environments</display>
   <isAbstract>false</isAbstract>
+  <sort-children>by-type-then-by-name</sort-children>
   <genericTypes />
   <isMapped>false</isMapped>
   <parentFolderId>11c3e807-9f91-431f-b833-47341e359257</parentFolderId>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="bbe16812-cca3-46c2-a832-37c18a28ca79" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <comment>The main menu: one entry per Navigation from this Layout to a Page.</comment>
+  <name>Sider</name>
+  <display>Sider</display>
+  <isAbstract>false</isAbstract>
+  <order>1</order>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>c1c2682d-7a09-446d-8a19-d24d63cc99e4</parentFolderId>
+  <packageId>c8aa2ec1-73b4-4356-94e3-bc52a2245cb1</packageId>
+  <packageName>${application.name}.UI</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Intent.Engine;
+using Intent.Modelers.UI.Api;
 using Intent.Modules.Angular.Templates.Component.ComponentTypeScript;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
@@ -71,7 +72,37 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
                     obj.WithFieldsSeparated(TypescriptCodeSeparatorType.None);
                     obj.AddField("path", $"'{ConvertToAngularRouteFormat(@event.Route)}'");
                     obj.AddField("component", @event.ComponentName);
+
+                    _routesByPageId[@event.Model.Id] = (@event.Model, obj);
+                    foreach (var decorator in _routeDecorators)
+                    {
+                        decorator(@event.Model, obj);
+                    }
                 });
+            }
+        }
+
+        private readonly Dictionary<string, (PageModel Page, TypescriptVariableObject Route)> _routesByPageId = new();
+        private readonly List<Action<PageModel, TypescriptVariableObject>> _routeDecorators = [];
+
+        /// <summary>
+        /// The route object generated for <paramref name="page"/> in <c>app.routes.ts</c>, or null when it has none
+        /// (yet). Routes are flat: one object per Page, with <c>path</c> and <c>component</c>.
+        /// </summary>
+        public TypescriptVariableObject? GetRouteFor(PageModel page) =>
+            _routesByPageId.TryGetValue(page.Id, out var route) ? route.Route : null;
+
+        /// <summary>
+        /// Runs <paramref name="decorator"/> on every Page's route object, those already built and those built later,
+        /// so a factory extension can add fields such as <c>canActivate</c> and <c>data</c> whatever the order
+        /// templates are built in. Imports the added fields need go on this template's <see cref="TypescriptFile"/>.
+        /// </summary>
+        public void AddRouteDecorator(Action<PageModel, TypescriptVariableObject> decorator)
+        {
+            _routeDecorators.Add(decorator);
+            foreach (var (page, route) in _routesByPageId.Values)
+            {
+                decorator(page, route);
             }
         }
 

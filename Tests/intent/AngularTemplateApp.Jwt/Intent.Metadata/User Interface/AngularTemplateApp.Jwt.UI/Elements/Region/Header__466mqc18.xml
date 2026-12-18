@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="e1e7c63c-8c1d-4ee6-86a1-8d789ff51b2a" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <comment>The application bar: app name, theme toggle and the Profile region's user menu.</comment>
+  <name>Header</name>
+  <display>Header</display>
+  <externalReference>37626b29-6ed2-4409-8de0-5424d758725b</externalReference>
+  <order>0</order>
+  <parentFolderId>ef5100c8-bdda-4f59-a66a-9a4c27cfc3f2</parentFolderId>
+  <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+  <packageName>AngularTemplateApp.Jwt.UI</packageName>
+</class>

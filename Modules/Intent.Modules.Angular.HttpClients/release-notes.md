@@ -1,3 +1,12 @@
+### Version 2.1.0
+
+- New Feature: A failed call rejects with an `ApiRequestError`, generated in `api-request-error.ts`, which carries the status, the ProblemDetails body and the validation errors by field.
+- New Feature: An endpoint with the File Transfer stereotype that returns a file is downloaded as a `FileDownload` with its `blob`, `fileName` and `contentType`.
+- Improvement: Each proxy records whether it calls secured endpoints, so that Intent.Angular.Authentication's interceptor sends the bearer token only to them.
+- Fixed: A file upload endpoint generated a `postWithFormData` call that didn't compile.
+- Fixed: An optional date query parameter generated unbalanced braces.
+- Fixed: A Command or Query with one field passed that field with the wrong casing.
+
 ### Version 2.0.0
 
 > ⚠️ **NOTE**

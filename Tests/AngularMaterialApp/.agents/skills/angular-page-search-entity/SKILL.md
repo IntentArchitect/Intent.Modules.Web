@@ -5,7 +5,7 @@ template-id: Intent.Angular.AI.PageSearchEntitySkillTemplate
 paths: 
   - "**/*.component.ts"
   - "**/*.component.html"
-contentHash: 8206D1F0BA482272F74661B99EE0858EE7A7EE4A77976D075751057A4B72203F
+contentHash: C36F271A83F6F15284D405F2FE424B52F16E20D9E4F8B49BC09FB8963C38EDE5
 ---
 ## MANDATORY: Read Samples Before Implementation
 
@@ -153,6 +153,12 @@ When the list-page component contains a public action method (e.g., viewProduct(
 - If no matching dialog is found OR the contract cannot be confidently verified:
     - Leave the method as-is (or no-op if required for linting), and do not add a UI button for it.
     - Do not create placeholder dialogs or guess data payloads.
+
+## 9. Authorization (when `src/app/auth/auth.service.ts` exists)
+
+- When the request or the model gives an action roles (e.g. Add, Edit or Delete for `Admin`), show its button only to them with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"`, importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. It only hides the control; the API enforces access.
+- Never add or change route guards (`canActivate` and `data.roles` come from the page's Secured stereotype in the model), and never read, store or attach tokens: the auth interceptor adds the bearer token to API calls.
+- Without `auth.service.ts`, add no auth logic.
 
 ## Definition of Done
 

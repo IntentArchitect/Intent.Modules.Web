@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using Intent.Engine;
 using Intent.Modelers.UI.Api;
 using Intent.Modules.Angular.Api;
+using Intent.Modules.Angular.Settings;
 using Intent.Modules.Angular.Templates.Component.ComponentStyle;
 using Intent.Modules.Angular.Templates.Component.LayoutComponentHtml;
 using Intent.Modules.Angular.Templates.Component.LayoutComponentStyle;
@@ -207,7 +208,31 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
         private static void UpdateCoreStyles(IApplication application)
         {
             var stylesTemplate = application.FindTemplateInstance<StylesDotScssFileTemplate>(StylesDotScssFileTemplate.TemplateId);
-            stylesTemplate.SetContent(CoreStyleDefaultContent);
+            if (stylesTemplate is null)
+            {
+                // Use Custom Stylesheets: the application provides its own styles.scss.
+                return;
+            }
+
+            var content = CoreStyleDefaultContent;
+            if (application.Settings.GetAngularSettings().EnableThemeToggle())
+            {
+                // The ThemeService sets data-theme="dark" on <html> (and color-scheme), switching Material's colours.
+                content = content.TrimEnd() + Environment.NewLine + Environment.NewLine + """
+                    // Dark theme, applied when the ThemeService sets data-theme="dark" on <html>.
+                    $my-dark-theme: mat.m2-define-dark-theme((
+                      color: (primary: $my-primary, accent: $my-accent)
+                    ));
+
+                    html[data-theme='dark'] {
+                      color-scheme: dark;
+                      @include mat.all-component-colors($my-dark-theme);
+                    }
+
+                    """;
+            }
+
+            stylesTemplate.SetContent(content);
         }
 
         private static void UpdateSampleDefaults(IApplication application)

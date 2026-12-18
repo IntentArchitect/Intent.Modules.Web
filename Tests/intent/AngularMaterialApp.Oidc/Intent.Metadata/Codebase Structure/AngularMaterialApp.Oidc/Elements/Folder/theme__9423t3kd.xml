@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="7e0a1f84-7c53-49c8-b7e0-6df87d183838" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>theme</name>
+  <display>theme</display>
+  <parentFolderId>d7942073-900b-4493-a404-1a9a44bb60ec</parentFolderId>
+  <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+  <packageName>AngularMaterialApp.Oidc</packageName>
+  <children>
+    <element id="43899aaa-94b4-478e-9e76-82662145f75d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.ThemeService</name>
+      <display>Intent.Angular.Core.ThemeService</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>7e0a1f84-7c53-49c8-b7e0-6df87d183838</parentFolderId>
+      <packageId>5e9d7f8d-13f4-4ccd-b283-a95200cb3588</packageId>
+      <packageName>AngularMaterialApp.Oidc</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

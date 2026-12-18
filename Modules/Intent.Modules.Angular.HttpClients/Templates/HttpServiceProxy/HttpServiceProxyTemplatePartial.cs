@@ -9,7 +9,9 @@ using Intent.Metadata.Models;
 using Intent.Modelers.Services.Api;
 using Intent.Modelers.Services.CQRS.Api;
 using Intent.Modelers.Types.ServiceProxies.Api;
+using Intent.Modules.Angular.HttpClients.Templates.ApiRequestError;
 using Intent.Modules.Angular.HttpClients.Templates.DtoContract;
+using Intent.Modules.Angular.HttpClients.Templates.FileDownload;
 using Intent.Modules.Angular.HttpClients.Templates.Helper;
 using Intent.Modules.Angular.HttpClients.Templates.PagedResult;
 using Intent.Modules.Angular.ServiceProxies.Templates.Proxies.PagedResult;
@@ -160,7 +162,7 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
             @class.AddField("baseUrl", @base =>
             {
                 @base.PrivateReadOnly();
-                @base.WithValue($"environment.{serviceConfigName}.services?.{Model.Name.ToCamelCase(true)}?.baseUrl ?? environment.{serviceConfigName}.baseUrl");
+                @base.WithValue(BaseUrlExpression);
             });
 
             @class.AddField("timeoutMs", @timeout =>
@@ -178,6 +180,27 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
                 @timeout.PrivateReadOnly();
                 @timeout.WithValue($"environment.{serviceConfigName}.services?.{Model.Name.ToCamelCase(true)}?.retries ?? environment.{serviceConfigName}.retries ?? 0");
             });
+        }
+
+        /// <summary>
+        /// Template file metadata: <c>"true"</c> when any endpoint the proxy calls requires authorization, either
+        /// explicitly or because its service is secured by default and the endpoint doesn't allow anonymous access.
+        /// </summary>
+        public const string RequiresAuthorizationMetadataKey = "requires-authorization";
+
+        /// <summary>
+        /// Template file metadata: the TypeScript expression for the proxy's base URL, read from the app's
+        /// <c>environment</c> (for example <c>environment.shopServiceConfig.services?.ordersService?.baseUrl ??
+        /// environment.shopServiceConfig.baseUrl</c>).
+        /// </summary>
+        public const string BaseUrlExpressionMetadataKey = "base-url-expression";
+
+        private string BaseUrlExpression =>
+            $"environment.{ServiceConfigName}.services?.{Model.Name.ToCamelCase(true)}?.baseUrl ?? environment.{ServiceConfigName}.baseUrl";
+
+        private bool RequiresAuthorization()
+        {
+            return Model.Endpoints.Any(endpoint => endpoint.RequiresAuthorization || (endpoint.SecuredByDefault && !endpoint.AllowAnonymous));
         }
 
         private static string ToTypeScriptTemplateRoute(string route)
@@ -280,13 +303,20 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
         [IntentManaged(Mode.Ignore)]
         public override ITemplateFileConfig GetTemplateFileConfig()
         {
-            return new TypeScriptFileConfig(
+            var config = new TypeScriptFileConfig(
                 overwriteBehaviour: OverwriteBehaviour.Always,
                 fileName: $"{Model.Name.ToKebabCase()}",
                 relativeLocation: $"{string.Join("/", Model.GetParentFolderNames().Select(f => f.ToKebabCase()))}",
                 //relativeLocation: RelativeLocationHelper.GetPackageBasedRelativeLocation<IServiceProxyModel>(this, []),
                 className: $"{Model.Name}"
             );
+
+            // Read by Intent.Angular.Authentication (which takes no dependency on this module) to limit its bearer
+            // token interceptor to the base URLs of proxies that call secured endpoints, as Intent.Blazor.HttpClients'
+            // metadata does for Blazor's AuthorizationMessageHandler. See this module's CONTEXT.md.
+            config.CustomMetadata[RequiresAuthorizationMetadataKey] = RequiresAuthorization().ToString().ToLowerInvariant();
+            config.CustomMetadata[BaseUrlExpressionMetadataKey] = BaseUrlExpression;
+            return config;
 
             return TypescriptFile.GetConfig($"{Model.Name}");
         }
@@ -305,6 +335,11 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
 
         private string GetReturnType(IHttpEndpointModel operation)
         {
+            if (IsFileDownload(operation))
+            {
+                return ImportFrom("FileDownload", FileDownloadTemplate.TemplateId);
+            }
+
             if (operation.ReturnType == null)
             {
                 return "boolean";
@@ -313,14 +348,45 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
             return GetTypeName(operation.ReturnType);
         }
 
+        /// <summary>Imports <paramref name="name"/> from another template's file, without the class-name import a tracked dependency adds.</summary>
+        private string ImportFrom(string name, string templateId)
+        {
+            var template = GetTemplate<ITemplate>(templateId, new TemplateDiscoveryOptions { TrackDependency = false, ThrowIfNotFound = false });
+            if (template is not null)
+            {
+                AddImport(name, this.GetRelativePath(template));
+            }
+
+            return name;
+        }
+
+        /// <summary>
+        /// Every call maps a failed response to an ApiRequestError carrying the ProblemDetails body, as
+        /// Intent.Blazor.HttpClients' HttpClientRequestException does.
+        /// </summary>
+        private string CatchApiErrors() =>
+            $"{UseType("catchError", "rxjs/operators")}({ImportFrom("toApiRequestError", ApiRequestErrorTemplate.TemplateId)})";
+
         private string BuildReturnStatement(IHttpEndpointModel endpoint)
         {
+            if (IsFileDownload(endpoint))
+            {
+                return $@"return this.httpClient.{GetDataServiceCall(endpoint)}
+      .pipe(
+        timeout(this.timeoutMs),
+        retry(this.retries),
+        {UseType("map", "rxjs/operators")}(response => {ImportFrom("toFileDownload", FileDownloadTemplate.TemplateId)}(response)),
+        {CatchApiErrors()}
+      );";
+            }
+
             if (endpoint.ReturnType?.Element is null)
             {
                 return @$"return this.httpClient.{GetDataServiceCall(endpoint)}
       .pipe(
-        timeout(this.timeoutMs), 
-        retry(this.retries)
+        timeout(this.timeoutMs),
+        retry(this.retries),
+        {CatchApiErrors()}
       );";
             }
 
@@ -330,7 +396,27 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
         retry(this.retries),
         {UseType("map", "rxjs/operators")}((response: {GetApiResponseType(endpoint)}) => {{
           {GetApiResponseExpression(endpoint)}
-      }}));";
+        }}),
+        {CatchApiErrors()}
+      );";
+        }
+
+        private const string FileTransferStereotypeId = "d30e48e8-389e-4b70-84fd-e3bac44cfe19";
+        private const string StreamTypeId = "fd4ead8e-92e9-47c2-97a6-81d898525ea0";
+
+        /// <summary>
+        /// A download: the endpoint has the File Transfer stereotype and returns a Stream, or a DTO with a Stream field
+        /// (Intent.Integration.HttpClients' FileTransferHelper.IsFileDownloadOperation).
+        /// </summary>
+        private static bool IsFileDownload(IHttpEndpointModel endpoint)
+        {
+            if (!endpoint.InternalElement.HasStereotype(FileTransferStereotypeId) || endpoint.ReturnType?.Element is null)
+            {
+                return false;
+            }
+
+            return endpoint.ReturnType.Element.Id == StreamTypeId ||
+                   ((IElement)endpoint.ReturnType.Element).ChildElements.Any(c => c.TypeReference?.Element?.Id == StreamTypeId);
         }
 
         public static string GetApplicationName(IServiceProxyModel model) => string.Concat(model.Endpoints[0].InternalElement.Package.Name
@@ -418,12 +504,10 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
                     statements.Add("");
                     statements.Add($"if({parameterName}{queryParam.Name.ToCamelCase(true)} != null) {{");
 
-                    if (queryParam.TypeReference.Element.Name == "date" || queryParam.TypeReference.Element.Name == "datetime")
-                    {
-                        statements.Add($@"{localIndentation}httpParams = httpParams.set(""{queryParam.Name.ToCamelCase(true)}"", {parameterName}{queryParam.Name.ToCamelCase(true)}.toISOString());");
-                        continue;
-                    }
-                    statements.Add($@"{localIndentation}httpParams = httpParams.set(""{queryParam.Name.ToCamelCase(true)}"", {parameterName}{queryParam.Name.ToCamelCase(true)});");
+                    var value = queryParam.TypeReference.Element.Name == "date" || queryParam.TypeReference.Element.Name == "datetime"
+                        ? $"{parameterName}{queryParam.Name.ToCamelCase(true)}.toISOString()"
+                        : $"{parameterName}{queryParam.Name.ToCamelCase(true)}";
+                    statements.Add($@"{localIndentation}httpParams = httpParams.set(""{queryParam.Name.ToCamelCase(true)}"", {value});");
 
                     statements.Add("}");
                 }
@@ -432,10 +516,18 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
             var formDataFields = operation.Inputs.Where(x => x.Source == HttpInputSource.FromForm).ToList();
             if (formDataFields.Count != 0)
             {
-                statements.Add($"let formData: FormData = new FormData();");
+                var prefix = string.IsNullOrWhiteSpace(parameterName) ? string.Empty : $"{parameterName.TrimEnd('.')}.";
+                statements.Add("const formData = new FormData();");
                 foreach (var field in formDataFields)
                 {
-                    statements.Add($@"formData.append(""{field.Name.ToCamelCase(true)}"", {field.Name.ToCamelCase(true)}{(!field.TypeReference.HasStringType() ? ".toString()" : "")});");
+                    var name = field.Name.ToCamelCase(true);
+                    var value = $"{prefix}{name}";
+                    // A file (Blob) or string goes in as is; anything else as its string form.
+                    var asIs = field.TypeReference.HasStringType() || IsBinary(field.TypeReference);
+                    var append = $@"formData.append(""{name}"", {value}{(asIs ? "" : ".toString()")});";
+                    statements.Add(field.TypeReference.IsNullable
+                        ? $"if ({value} != null) {{ {append} }}"
+                        : append);
                 }
             }
 
@@ -468,10 +560,10 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
                     exprBuilder.Append("get");
                     break;
                 case HttpVerb.Post:
-                    exprBuilder.Append(operation.Inputs.Any(x => x.Source == HttpInputSource.FromForm) ? "postWithFormData" : "post");
+                    exprBuilder.Append("post");
                     break;
                 case HttpVerb.Put:
-                    exprBuilder.Append(operation.Inputs.Any(x => x.Source == HttpInputSource.FromForm) ? "putWithFormData" : "put");
+                    exprBuilder.Append("put");
                     break;
                 case HttpVerb.Patch:
                     exprBuilder.Append("patch");
@@ -486,7 +578,7 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
             // HttpClient's `responseType: 'text'` overloads take no type argument (they return Observable<string>);
             // the generic overloads only accept a JSON response type, so passing one with 'text' doesn't compile.
             var readsRawText = operation.ReturnType is not null && operation.ReturnType?.Element is not null && ShouldReadAsRawText(operation);
-            if (!readsRawText)
+            if (!readsRawText && !IsFileDownload(operation))
             {
                 var responseType = GetApiResponseType(operation);
                 exprBuilder.Append($"<{responseType}>");
@@ -523,7 +615,12 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
                 options.Add("headers");
             }
 
-            if (operation.ReturnType is not null && operation.ReturnType?.Element is not null && ShouldReadAsRawText(operation))
+            if (IsFileDownload(operation))
+            {
+                options.Add("responseType: 'blob'");
+                options.Add("observe: 'response'");
+            }
+            else if (operation.ReturnType is not null && operation.ReturnType?.Element is not null && ShouldReadAsRawText(operation))
             {
                 options.Add("responseType: 'text'");
             }
@@ -537,6 +634,23 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
             exprBuilder.Append(')');
 
             return exprBuilder.ToString();
+        }
+
+        private bool IsBinary(ITypeReference typeReference)
+        {
+            if (typeReference?.Element is null)
+            {
+                return false;
+            }
+
+            var elementName = typeReference.Element.Name.ToLowerInvariant();
+            if (elementName is "binary" or "stream" or "file" or "iformfile" or "blob")
+            {
+                return true;
+            }
+
+            var typeName = GetTypeName(typeReference);
+            return typeName is "Blob" or "File" or "any";
         }
 
         private bool ShouldReadAsRawText(IHttpEndpointModel operation)

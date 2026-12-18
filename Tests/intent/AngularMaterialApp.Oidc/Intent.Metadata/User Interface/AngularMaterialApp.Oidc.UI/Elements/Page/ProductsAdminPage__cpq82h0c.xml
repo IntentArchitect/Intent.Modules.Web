@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="d1244ca9-972a-40b4-a5bc-83c9dca18e0e" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Lists the products (GetProductsQuery) for administrators and lets them delete one (DeleteProductCommand, which the API restricts to the Admin role). Only users in the Admin role can open it; signed-out users are sent to the identity provider to sign in first.</comment>
+  <name>ProductsAdminPage</name>
+  <display>ProductsAdminPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>0dec9095-224e-4293-a0a9-ba568a002596</parentFolderId>
+  <packageId>0127da59-172a-467d-8354-9bb6d4a6b46d</packageId>
+  <packageName>AngularMaterialApp.Oidc.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/products-admin" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Products admin" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="012f5173-6419-4006-a9a8-ab5c20b8a42e" name="Secured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" value="Admin" />
+        <property name="f7079953-a05f-4ca6-b51a-40f160460003" display="Policy" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <association id="b8e7697b-a1cc-43c0-bce9-b6a378cca086">
+      <sourceEnd id="9081a634-cff4-41dd-8cc8-0d720d1933fd" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: ProductsAdminPage</display>
+        <typeReference id="60459ad4-dc7a-4e8d-8302-6ee74c98d471">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="b8e7697b-a1cc-43c0-bce9-b6a378cca086" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>GetProductsQuery</name>
+        <display>[call] Products.GetProductsQuery: ProductDto[*]</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="44d697d7-e759-4e34-9a3c-e5706409f862">
+          <typeId>f94c172b-7042-4cf5-a12f-cc24348e5bef</typeId>
+          <typeName>GetProductsQuery</typeName>
+          <typePackageName>DotNetBackEndService.Services</typePackageName>
+          <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
+    <association id="b988502d-a561-4cae-841a-5f2d92973935">
+      <sourceEnd id="8aa5c878-032a-4419-8e9e-4da0c581e9b7" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: ProductsAdminPage</display>
+        <typeReference id="80a06c78-3884-4aef-978c-da09d94db827">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="b988502d-a561-4cae-841a-5f2d92973935" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>DeleteProductCommand</name>
+        <display>[call] Products.DeleteProductCommand: void</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="a6dea5a9-bc18-4fb4-b58a-89cc34b619b6">
+          <typeId>b245d86c-62e7-410b-a066-ecfd3646b041</typeId>
+          <typeName>DeleteProductCommand</typeName>
+          <typePackageName>DotNetBackEndService.Services</typePackageName>
+          <typePackageId>0086f3b4-ca20-405f-aca7-641b8b8fe067</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
+    <element id="f82b9d40-994b-4905-849c-d851e30ceee3" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="c7c4d360-c407-46af-b406-436155084d2b" />
+      <parentFolderId>d1244ca9-972a-40b4-a5bc-83c9dca18e0e</parentFolderId>
+      <packageId>0127da59-172a-467d-8354-9bb6d4a6b46d</packageId>
+      <packageName>AngularMaterialApp.Oidc.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+  </children>
+</class>

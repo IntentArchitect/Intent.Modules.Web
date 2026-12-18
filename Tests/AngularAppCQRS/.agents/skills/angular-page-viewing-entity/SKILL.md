@@ -5,7 +5,7 @@ template-id: Intent.Angular.AI.PageViewEntitySkillTemplate
 paths: 
   - "**/*.component.ts"
   - "**/*.component.html"
-contentHash: DDC6E640061B4FF80B0B41F648F39154748C7F87AD41CA27A3804F9A8479FE2C
+contentHash: 468794052350B5C59A3633D6AD465D5ACA5F1853F1503E47CDB82915EA2025A6
 ---
 ## MANDATORY: Read Samples Before Implementation
 
@@ -108,6 +108,12 @@ Child collections (e.g., `addresses`, `phones`):
 - **NEVER modify** `styles.scss`/`theme.scss` (add only if reusable across pages)
 - **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: View-entity sample needs component SCSS for layout. Copy/adapt unless exact styles exist globally.
+
+## 7. Authorization (when `src/app/auth/auth.service.ts` exists)
+
+- When the request or the model gives a navigation action roles (e.g. an Edit button for `Admin`), show it only to them with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"`, importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. It only hides the control; the API enforces access.
+- Never add or change route guards (`canActivate` and `data.roles` come from the page's Secured stereotype in the model), and never read, store or attach tokens: the auth interceptor adds the bearer token to API calls.
+- Without `auth.service.ts`, add no auth logic.
 
 ## Definition of Done
 

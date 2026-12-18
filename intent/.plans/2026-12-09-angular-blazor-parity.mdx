@@ -1,0 +1,230 @@
+# Angular modules: reach Blazor's high-level functionality
+
+## Context
+
+Work item ME-49, Angular Alignment. The Angular modules in this repository were moved to Intent.Modelers.UI 2.0 on this branch. The Blazor modules (Intent.Modules.NET) were moved too, so both now share the same model: Pages, Dialogs, Components, Layouts with Regions, Contracts, Proxies, `Secured`/`Unsecured`. Markup is hand- or AI-written in both, and code-behind is generated in both. The two stacks differ in what they do with that model. Blazor ships authentication, page security, ProblemDetails errors, Contract validation, more generated operation bodies, a theme toggle and a larger AI skill set. Angular has none of the auth or security pieces and only part of the rest.
+
+**What you'll see when it's done (JWT example):** a developer applies the **Security** stereotype to the UI package and picks *Bearer Token (JWT)*. Login, Register, Forgot/Reset Password and Confirm Email Pages appear in the designer. The developer marks an Orders Page `Secured` with role `Admin` and runs the Software Factory. Then:
+
+- Visiting `/orders` while signed out redirects to `/account/login?returnUrl=/orders`.
+- After signing in, every call to a secured backend proxy carries the bearer token, and a 401 triggers one refresh before sending the user back to login.
+- Signing in as a non-Admin lands on Access Denied.
+- The Profile region shows the user name and a Logout button.
+
+**Constraints the user set:**
+- Plan the whole parity gap, phased.
+- Support two auth modes, OIDC (Authorization Code + PKCE) and JWT (ASP.NET Core Identity API).
+- Auth goes in a **new** module.
+- Change the **Web repo only**: no new functionality in any .NET module.
+
+## Gap map
+
+| Area | Blazor | Angular today | Plan |
+| --- | --- | --- | --- |
+| Authentication (login, tokens, account pages) | `Intent.Blazor.Authentication`: Identity / JWT / OIDC-password | None | **Phase 2**: new `Intent.Angular.Authentication` (JWT + OIDC PKCE) |
+| Page security from `Secured`/`Unsecured` | `[Authorize(Roles,Policy)]`, `AuthorizeRouteView`, `RedirectToLogin` | Ignored | **Phase 2**: route guards with roles from the model |
+| Token on secured proxy calls | `AuthorizationMessageHandler` for proxies whose endpoints require authorization | None (`SecuredByDefault` is read and dropped) | **Phase 2**: functional interceptor, limited to secured API base URLs |
+| Provider / route extension points | n/a (DI is C#) | `app.config.ts` takes only bare `x()` providers; routes carry only `path` + `component` | **Phase 1** |
+| ProblemDetails / typed API errors | `HttpClientRequestException` + `ProblemDetailsWithErrors` | None | **Phase 3** |
+| Error notification on screens | MudBlazor Snackbar around awaited operations | `serviceErrors` fields only | **Phase 3**: MatSnackBar in the Material module |
+| File upload / download | Both work | Upload emits non-existent `postWithFormData` (won't compile); no download | **Phase 0** fix, **Phase 3** download |
+| Operation bodies | Navigation (with route/query mapping), Show Dialog, return service response | Mapped service calls only | **Phase 4** |
+| Contract validation | `Validations` stereotype gives FluentValidation validators | None | **Phase 5**: typed `FormGroup` factories with `Validators` |
+| Theme toggle and stylesheets | `Enable Theme Toggle`, `ThemeService`, `Use Custom Stylesheets` | Static theme tokens only | **Phase 6** |
+| AI skills | + AppMenu, UpdatingStyling, UxThemeSync, DefaultDesignMd, UIModellingInstructions | Page/Dialog entity skills and LayoutShell, which forbids auth | **Phase 7** |
+| Hosting (render modes, prerender, ASP.NET interop) | Server/WASM/Auto | n/a for a SPA | Not pursued. `Intent.AspNetCore.Interop.Angular` modernisation is a .NET follow-up |
+
+_Table 1 — Blazor-to-Angular parity gaps and where each is addressed._
+
+## Approach
+
+The work is module work in the Module Builder designers of this solution's applications, plus template code. Each template and factory extension is modelled first, the Software Factory generates its scaffolding, and then the template body is written. It follows the existing Angular patterns:
+- Templates use the `TypescriptFile` builder.
+- Cross-module wiring goes through events.
+- Seeded content is written once.
+- `@IntentMerge`/`@IntentIgnoreBody` protect generated TypeScript.
+
+Phases are ordered so each one leaves the test apps building.
+
+```mermaid
+flowchart LR
+  classDef added fill:#1f7a4d,stroke:#34d399,color:#ffffff
+  classDef changed fill:#8a6d1f,stroke:#fbbf24,color:#ffffff
+  classDef existing fill:#3f4b5b,stroke:#94a3b8,color:#ffffff
+  UI[Modelers.UI model]:::existing --> Core[Intent.Angular]:::changed
+  UI --> Http[Angular.HttpClients]:::changed
+  UI --> Auth[Angular.Authentication]:::added
+  Auth -->|depends on| Core
+  Mat[Angular.Components.Material]:::changed -->|depends on| Core
+  Auth -.->|reads proxy metadata| Http
+  Core --> Out[app.config, app.routes]:::existing
+  Auth --> Out
+```
+
+_Green = new module, amber = changed module, grey = unchanged._
+
+<Callout id="no-http-dependency" tone="decision" title="Authentication does not depend on HttpClients">
+
+This copies Blazor's rule: an app can have auth and no proxies. `Angular.HttpClients` writes metadata on each `HttpServiceProxy` template instance: `requires-authorization` and the environment key of its base URL. The auth module finds those instances by template id and builds the interceptor's list of authorized URLs. If the metadata is missing, it falls back to an empty list.
+
+</Callout>
+
+## Phase 0: fixes found during the analysis (HttpClients, Angular, AI.Angular)
+
+1. **File upload compiles.** In `HttpServiceProxyTemplatePartial.cs`, replace `postWithFormData`/`putWithFormData` with `http.post`/`http.put` and a `FormData` body.
+2. **Nullable date query parameter.** The date branch of the nullable loop `continue`s before closing its `if`. Balance the braces.
+3. **Wrong module name in an error.** `ComponentTypeScriptTemplatePartial.cs` says to install `Intent.Blazor.HttpClients`. Change it to `Intent.Angular.HttpClients`.
+4. **Single-field Command/Query parameter casing** (TODO in `ImplicitServiceProxyContractModel.cs`): camelCase it.
+5. **Remove the dead `Intent.Modules.Angular.Common` project.** It duplicates `AngularEvents.cs` and nothing references it.
+6. **AI.Angular.** Update its dependencies to Intent.Angular 6 / Modelers.UI 2.0 and drop the skills Intent.Angular now ships. This keeps parity with Blazor's separate AI.Blazor module.
+
+## Phase 1: core extension points (Intent.Angular)
+
+New Angular-local events in `AngularEvents.cs`, handled by the existing templates:
+
+- **`ProviderRequestEvent(expression, imports)`**: `AppConfigTemplate` adds an arbitrary provider expression, for example `provideAuth(authConfig)`. Today it only emits `binding()` from `ServiceConfigurationRequestEvent`. That event lives in Common.TypeScript, in another repo, so it is left unchanged.
+- **`HttpClientFeatureRequestEvent(feature, imports)`**: `AppConfigTemplate` merges the features into one `provideHttpClient(...)` call, giving `provideHttpClient(withInterceptors([authInterceptor]))`. The bare `provideHttpClient` that HttpClients requests is folded into this call.
+- **Route decoration.** `AppRoutesTemplate` keeps a lookup from Page model to its route object and exposes `GetRouteFor(page)`. A factory extension can then add fields such as `canActivate` and `data` after routes are built. Route objects stay flat; nested routes are out of scope.
+
+## Phase 2: new module Intent.Angular.Authentication (1.0.0-pre.0)
+
+Create the Module Builder application with the **local-module-application-setup** skill, in `Intent.Modules.Web.isln` beside the other Angular modules. Dependencies: Intent.Angular 6, Intent.Modelers.UI 2.0, Intent.Common.TypeScript, Intent.Code.Weaving.TypeScript.
+
+### Designer extension
+
+- **`Security` stereotype on the User Interface Package**, with property `Authentication`: `None` / `Bearer Token (JWT)` / `Single Sign-On (OpenID Connect)`. These are the same name and values as Blazor's, so the model reads the same in either stack.
+- **Its applied/changed script** is modelled on the Blazor one, but simpler. It creates and removes account **Pages** tagged with `angular-auth-page-id` metadata, sets their `Page` Route, and logs the outcome. Like Blazor 3.0, it never shows a confirmation dialog.
+  - **JWT** creates Login, Register, ForgotPassword, ResetPassword, ConfirmEmail, ResendEmailConfirmation and AccessDenied.
+  - **OIDC** creates only AccessDenied. The sign-in callback goes to the app root.
+
+<Callout id="own-stereotype-id" tone="warning" title="A separate stereotype definition from Blazor's">
+
+The stereotype gets its own id, because Blazor's lives in a .NET module we are not changing. An application has either Angular or Blazor auth installed, never both, so having two definitions with the same name doesn't conflict. The cost is that switching an application's front end means re-applying the stereotype.
+
+</Callout>
+
+### Templates (role `Angular`, under `src/app/auth`)
+
+| Template | Generates | Modes |
+| --- | --- | --- |
+| `AuthService` | `auth.service.ts`: signals `isAuthenticated`, `user`, `roles`; `login`, `logout`, `refresh`, `hasRole` | both; body branches on mode |
+| `AuthInterceptor` | `auth.interceptor.ts`, an `HttpInterceptorFn` that adds the bearer header only for authorized URLs. On a 401: refresh once (JWT) or go to login | both |
+| `AuthGuard` | `auth.guard.ts`: a `CanActivateFn` that reads `route.data.roles`, redirects to the model's login route with `returnUrl`, or goes to AccessDenied | both |
+| `HasRoleDirective` | `has-role.directive.ts`: `*appHasRole`, the equivalent of `AuthorizeView` | both |
+| `JwtTokenStore` | `token-store.ts`: access token in memory, refresh token in `sessionStorage` | JWT |
+| `AuthConfig` | `auth.config.ts`: the `angular-auth-oidc-client` config built from `environment.auth` | OIDC |
+
+### Factory extensions
+
+- **`AuthAppConfigExtension`.** Publishes `HttpClientFeatureRequestEvent(withInterceptors([authInterceptor]))`. For OIDC it also publishes `provideAuth(...)` through `ProviderRequestEvent` and adds the npm package `angular-auth-oidc-client` for each Angular version (19/20/21).
+- **`AuthEnvironmentExtension`.**
+  - JWT: `auth.apiBaseUrl` (the Identity API).
+  - OIDC: `auth.authority`, `clientId`, `scope`, `redirectUrl`.
+  - Registered through the existing `EnvironmentRegistrationRequestEvent`.
+- **`RouteSecurityExtension`.** For each Page, reads `GetSecurity()`:
+  - Secured: adds `canActivate: [authGuard]`, plus `data: { roles }` when the requirements name roles.
+  - Unsecured or unspecified: adds nothing.
+  - Login routes come from the tagged Pages, never from constants (Blazor's `GetLoginRoute` lesson).
+- **`AuthorizedUrlsExtension`.** Collects the environment keys of secured proxies from the HttpClients metadata and feeds them to `AuthInterceptor`.
+- **`AuthPageDefaultContentExtension`.**
+  - Seeds each tagged account Page's `.html`/`.ts` once.
+  - Seeds the Profile region's user menu: user name, Login/Logout.
+  - Uses plain HTML, or Material (`mat-form-field`, `mat-menu`) when Angular.Components.Material is installed.
+
+<Callout id="token-storage" tone="warning" title="Tokens live in the browser">
+
+Blazor keeps tokens in a server cookie; a SPA without a BFF can't. Under JWT, the access token stays in memory and the refresh token in `sessionStorage`. That survives a reload and is cleared when the tab closes, but any XSS can read it. This is accepted because the user ruled out BFF for now. OIDC delegates storage to `angular-auth-oidc-client`, which uses `sessionStorage` by default.
+
+</Callout>
+
+<Callout id="backend-assumptions" tone="info" title="Backends each mode expects">
+
+- **JWT:** an ASP.NET Core Identity API (`/login`, `/refresh`, `/register`, `/forgotPassword`, `/resetPassword`, `/confirmEmail`, `/resendConfirmationEmail`), the same contract Blazor's JWT mode uses.
+- **OIDC:** any provider with a public client using PKCE, and CORS allowed for the SPA origin.
+
+Both are served by existing .NET modules, so no .NET work is needed.
+
+</Callout>
+
+### HttpClients change
+
+`HttpServiceProxyTemplate` writes `requires-authorization` (from `IHttpEndpointModel.RequiresAuthorization` / `SecuredByDefault`, already available through Intent.Metadata.Security) and the environment key as template metadata. Nothing else changes in HttpClients for auth.
+
+## Phase 3: errors and files (HttpClients, Material)
+
+- **HttpClients:**
+  - New `ProblemDetails` contract (with `errors`) and an `ApiRequestError` class.
+  - Every proxy call pipes `catchError` into a shared `toApiRequestError`, which parses ProblemDetails. This mirrors `HttpClientRequestException`.
+  - **File download:** `responseType: 'blob'` with `observe: 'response'`, returning `{ blob, fileName, contentType }` read from the headers.
+- **Intent.Angular:** generated service-call bodies keep `serviceErrors`, typed as `ApiRequestError` when HttpClients is installed.
+- **Material:** inject `MatSnackBar` into components with generated service calls, and open it in the generated `error:` handler. This is the equivalent of MudBlazor's Snackbar installer.
+
+## Phase 4: operation bodies (Intent.Angular, Material)
+
+- **Navigation.** An operation whose only action is a Navigation is generated as `router.navigate([...], { queryParams })`. Route and query parameters come from the mapping or from same-name matching, and nulls are dropped. The existing `navigateToX()` helpers stay.
+- **Show Dialog (Material).** Generated as `dialog.open(XDialog, { data })` with the dialog inputs mapped, plus `afterClosed()` when the result is used.
+- **Return the service response.** An operation that returns what its mapped call returns is generated as an `Observable` passthrough.
+- **Ignore otherwise.** Anything else keeps `@IntentIgnoreBody()`, as Blazor does.
+
+## Phase 5: Contract validation (new Intent.Angular.Forms, 1.0.0-pre.0)
+
+- **Stereotype.** A `Validations` stereotype on Contract properties with the same property set as Blazor.FluentValidation's: NotEmpty, Min/MaxLength, Min/Max, RegularExpression, EmailAddress, Custom. It also reads domain constraints from mapped attributes where they exist.
+- **Template `ContractFormFactory`.** For each Contract, `create{Contract}Form(fb: FormBuilder)` returns a typed `FormGroup` whose controls carry `Validators.required`, `maxLength`, `pattern` and so on. Custom and Predicate rules become placeholder validator functions marked `@IntentIgnoreBody`.
+- **AI skills.** The add/edit skills are updated to use these factories.
+
+<Callout id="forms-module" tone="decision" title="A separate module, like Blazor.FluentValidation">
+
+Not every Angular app wants reactive-form factories, and Blazor also ships validation as its own module, so this stays opt-in. It is the smallest piece that gives model-driven validation without generating markup.
+
+</Callout>
+
+## Phase 6: theme toggle and stylesheets (Intent.Angular, Material)
+
+- **New settings in the Angular group:**
+  - `Enable Theme Toggle` (default true).
+  - `Use Custom Stylesheets` (default false). When true, the ux token stylesheets are skipped.
+- **`ThemeService` template** (`theme.service.ts`). Holds the dark/light signal, saves it to `localStorage`, and sets the `data-theme` attribute on the document.
+- **Seeded toggle.** The Header/Profile region content gets a toggle button. Material applies the theme with `color-scheme`.
+
+## Phase 7: AI skills (Intent.Angular)
+
+- **New skills:**
+  - **AppMenu:** keep the Sider navigation in sync with the modelled Pages.
+  - **UpdatingStyling** and **UxThemeSync.**
+  - **DefaultDesignMd** and **UIModellingInstructions:** the same content as the Blazor ones, adapted to Angular.
+- **Update `LayoutShellSkill` and the page skills.** Replace "don't add auth logic" with guidance on using `AuthService`, `*appHasRole` and the user menu when the auth module is installed.
+
+## Test applications (Tests/)
+
+- **Existing apps.** `AngularMaterialApp`, `ProductStore.Default.Web` and `AngularAppCQRS` regenerate cleanly after each phase.
+- **New `AngularMaterialApp.Jwt`.** Security = JWT, one `Secured` page with a role, against `DotNetBackEndService` (already JWT-bearer secured).
+- **New `AngularMaterialApp.Oidc`.** Security = OIDC, no Material-specific changes beyond the menu.
+- **A Contract with `Validations`** is added to `AngularMaterialApp` for Phase 5.
+
+## Versioning and docs
+
+- **Versions** are set with the module-version-increment skill. Intent.Angular, Angular.HttpClients and Angular.Components.Material stay on their current pre-release line and move to the next pre number. The two new modules start at `1.0.0-pre.0`.
+- **Docs.** Each changed module gets release-notes entries and README sections (module-docs-chore skill). The new modules get a `CONTEXT.md` recording the decisions above (module-context-capture skill).
+
+## Verification
+
+<Checklist
+  id="verify"
+  items={[
+    { id: "build", label: "Every module project builds (`dotnet build Intent.Modules.Web.sln`)" },
+    { id: "sf", label: "The Software Factory runs clean on every test application, with no unexpected changes to existing apps" },
+    { id: "ng", label: "`npm ci` and `ng build` pass for AngularMaterialApp, AngularMaterialApp.Jwt, AngularMaterialApp.Oidc, ProductStore.Default.Web and AngularAppCQRS" },
+    { id: "jwt-run", label: "JWT app against DotNetBackEndService: redirect to login when signed out, bearer header on secured calls only, 401 refreshes once, role failure shows AccessDenied" },
+    { id: "switch", label: "Switching Security between JWT, OIDC and None adds and removes the account Pages, and regeneration removes the auth files" },
+    { id: "upload", label: "File upload and download proxies compile and run" },
+    { id: "errors", label: "A 400 with validation errors surfaces as ApiRequestError with field errors, and as a snackbar in the Material app" },
+    { id: "rerun", label: "A second Software Factory run leaves seeded pages and edited bodies untouched" },
+  ]}
+/>
+
+## Open questions resolved
+
+- **Q:** How wide? **A:** The whole parity gap, phased.
+- **Q:** Which auth modes? **A:** OIDC (Code + PKCE) and JWT (Identity API). No BFF, and no new functionality in .NET modules.
+- **Q:** Where does auth live? **A:** A new module, `Intent.Angular.Authentication`.
+- **Q:** Which repos? **A:** Web repo only. .NET interop is a follow-up.

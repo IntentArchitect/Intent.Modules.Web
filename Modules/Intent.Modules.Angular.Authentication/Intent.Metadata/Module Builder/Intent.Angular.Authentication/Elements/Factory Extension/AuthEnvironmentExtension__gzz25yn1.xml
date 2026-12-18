@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="41ef05d9-7c99-49b2-aef8-7ba1fe162256" type="Factory Extension" typeId="7d008e84-bb28-4b10-ba28-7439202fca76">
+  <comment>Registers environment.auth: the Identity API base URL (JWT) or the authority, client id, scope and redirect URL (OpenID Connect).</comment>
+  <name>AuthEnvironmentExtension</name>
+  <display>AuthEnvironmentExtension</display>
+  <parentFolderId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</parentFolderId>
+  <packageId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</packageId>
+  <packageName>Intent.Angular.Authentication</packageName>
+</class>

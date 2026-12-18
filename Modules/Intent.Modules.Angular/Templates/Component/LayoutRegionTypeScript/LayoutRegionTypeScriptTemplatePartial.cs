@@ -4,6 +4,8 @@ using System.Linq;
 using Intent.Engine;
 using Intent.Modelers.UI.Api;
 using Intent.Modules.Angular.Api;
+using Intent.Modules.Angular.Settings;
+using Intent.Modules.Angular.Templates.Core.ThemeService;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.TypeScript.Builder;
@@ -54,6 +56,24 @@ namespace Intent.Modules.Angular.Templates.Component.LayoutRegionTypeScript
                         imports.Add(profileTemplate.ClassName);
                     }
 
+                    if (regionName == LayoutRegions.Header &&
+                        ExecutionContext.Settings.GetAngularSettings().EnableThemeToggle() &&
+                        GetTemplate<ITemplate>(ThemeServiceTemplate.TemplateId, new TemplateDiscoveryOptions { TrackDependency = false, ThrowIfNotFound = false }) is { } themeService)
+                    {
+                        file.AddImport("inject", "@angular/core");
+                        file.AddImport("ThemeService", this.GetRelativePath(themeService));
+                        file.Classes.First(c => c.Name == ClassName).AddField("theme", "ThemeService", field => field.WithValue("inject(ThemeService)"));
+                    }
+
+                    foreach (var (name, moduleSpecifier) in _componentImports)
+                    {
+                        file.AddImport(name, moduleSpecifier);
+                        if (!imports.Contains(name))
+                        {
+                            imports.Add(name);
+                        }
+                    }
+
                     var @class = file.Classes.First(c => c.Name == ClassName);
                     @class.AddDecorator("Component", component =>
                     {
@@ -69,6 +89,21 @@ namespace Intent.Modules.Angular.Templates.Component.LayoutRegionTypeScript
                         component.AddArgument(obj.GetText(""));
                     });
                 });
+        }
+
+        private readonly List<(string Name, string ModuleSpecifier)> _componentImports = [];
+
+        /// <summary>
+        /// Adds a standalone import to the region component's <c>imports</c>, for a module that seeds the region's
+        /// markup (such as Intent.Angular.Authentication's user menu in the Profile region). The file is once-off, so
+        /// this only has an effect when it is first created.
+        /// </summary>
+        public void AddComponentImport(string name, string moduleSpecifier)
+        {
+            if (!_componentImports.Any(x => x.Name == name))
+            {
+                _componentImports.Add((name, moduleSpecifier));
+            }
         }
 
         public string ClassName => LayoutRegions.ComponentClassName(Model);

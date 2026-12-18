@@ -1,10 +1,14 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
 using Intent.Engine;
 using Intent.Eventing;
+using Intent.Modelers.UI.Api;
+using Intent.Modules.Angular.Api;
 using Intent.Modules.Angular.Components.Material.Settings;
 using Intent.Modules.Angular.Settings;
+using Intent.Modules.Angular.Templates.Component.ComponentTypeScript;
 using Intent.Modules.Angular.Templates.Core.ThemeDotScssFile;
 using Intent.Modules.Common;
 using Intent.Modules.Common.FileBuilders.DataFileBuilder;
@@ -46,6 +50,8 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
 
             application.EventDispatcher.Publish(new ServiceConfigurationRequestEvent("provideAnimations", "@angular/platform-browser/animations"));
 
+            AddServiceErrorSnackBars(application);
+
             // only set all the content themes if both colors are not custom
             if (application.Settings.GetAngularSettings().PrimaryColor().AsEnum() != AngularSettingsExtensions.PrimaryColorOptionsEnum.Custom &&
                 application.Settings.GetAngularSettings().AccentColor().AsEnum() != AngularSettingsExtensions.AccentColorOptionsEnum.Custom)
@@ -53,6 +59,100 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
                 var themeTemplate = application.FindTemplateInstance<ThemeDotScssFileTemplate>(TemplateDependency.OnTemplate(ThemeDotScssFileTemplate.TemplateId));
                 SetThemeContent(themeTemplate, application);
             }
+        }
+
+        /// <summary>
+        /// Shows a failed service call in a snack bar, as Intent.Blazor.Components.MudBlazor's Snackbar does around awaited
+        /// calls. Only components whose service-call bodies are generated get it: a hand-written body handles its own
+        /// errors.
+        /// </summary>
+        private static void AddServiceErrorSnackBars(IApplication application)
+        {
+            foreach (var template in application.FindTemplateInstances<ComponentTypeScriptTemplate>(ComponentTypeScriptTemplate.TemplateId))
+            {
+                template.ShowDialogBodyBuilder = BuildShowDialogBody;
+                template.AddServiceErrorHandler(
+                    "this.snackBar.open(message, 'Dismiss', { duration: 5000 });",
+                    @class =>
+                    {
+                        template.TypescriptFile.AddImport("MatSnackBar", "@angular/material/snack-bar");
+                        template.TypescriptFile.AddImport("inject", "@angular/core");
+                        if (!@class.Fields.Any(f => f.Name == "snackBar"))
+                        {
+                            @class.AddField("snackBar", "MatSnackBar", field =>
+                            {
+                                field.PrivateReadOnly();
+                                field.WithValue("inject(MatSnackBar)");
+                            });
+                        }
+                    });
+            }
+        }
+
+        /// <summary>
+        /// The body of an operation whose only action is a Show Dialog: <c>matDialog.open(XComponent, { data })</c>, the
+        /// dialog's inputs (its Bindable and Route Parameter Properties, which DialogBindingExtension reads from
+        /// MAT_DIALOG_DATA) filled by name. A required input that can't be resolved hands the body over instead.
+        /// </summary>
+        private static bool BuildShowDialogBody(ShowDialogBodyRequest request)
+        {
+            var dialogTemplate = request.Template.ExecutionContext
+                .FindTemplateInstances<ComponentTypeScriptTemplate>(ComponentTypeScriptTemplate.TemplateId)
+                .FirstOrDefault(t => t.Model.Id == request.Dialog.Id);
+            if (dialogTemplate is null)
+            {
+                return false;
+            }
+
+            var data = new List<string>();
+            foreach (var property in dialogTemplate.Model.GetProperties().Where(p => p.HasBindable() || p.HasRouteParameter()))
+            {
+                var value = request.ResolveValue(property.Name);
+                if (value is null)
+                {
+                    if (!property.TypeReference.IsNullable)
+                    {
+                        return false;
+                    }
+
+                    value = "null";
+                }
+
+                data.Add($"{property.Name.ToCamelCase(true)}: {value}");
+            }
+
+            var dialogClass = $"{dialogTemplate.ComponentName}Component";
+            var file = request.Template.TypescriptFile;
+            file.AddImport("MatDialog", "@angular/material/dialog");
+            file.AddImport(dialogClass, request.Template.GetRelativePath(dialogTemplate));
+
+            // A MatDialog the component already injects is used; otherwise one is added.
+            // The constructor is merge-managed, so a MatDialog parameter the developer added is only in the file on
+            // disk. Only constructor parameters count: a matDialog field is this builder's own and is added again below.
+            string existingMember = null;
+            if (request.Template.TryGetExistingFileContent(out var existing))
+            {
+                var match = System.Text.RegularExpressions.Regex.Match(existing, @"constructor\s*\([^)]*?(?:private|public|protected)\s+(?:readonly\s+)?(\w+)\s*:\s*MatDialog\b(?!Ref)");
+                existingMember = match.Success ? match.Groups[1].Value : null;
+            }
+
+            var dialogMember = request.Class.Constructors.FirstOrDefault()?.Parameters.FirstOrDefault(p => p.Type == "MatDialog")?.Name
+                               ?? request.Class.Fields.FirstOrDefault(f => f.Type == "MatDialog")?.Name
+                               ?? existingMember;
+            if (dialogMember is null)
+            {
+                dialogMember = "matDialog";
+                file.AddImport("inject", "@angular/core");
+                request.Class.AddField(dialogMember, "MatDialog", field =>
+                {
+                    field.PrivateReadOnly();
+                    field.WithValue("inject(MatDialog)");
+                });
+            }
+
+            var options = data.Count > 0 ? $", {{ data: {{ {string.Join(", ", data)} }} }}" : string.Empty;
+            request.Method.AddStatement($"this.{dialogMember}.open({dialogClass}{options});");
+            return true;
         }
 
         private static void PublishMaterialPackageDependencies(IApplication application)

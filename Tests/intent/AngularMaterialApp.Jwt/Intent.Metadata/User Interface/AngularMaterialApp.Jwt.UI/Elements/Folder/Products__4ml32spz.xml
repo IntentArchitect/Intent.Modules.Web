@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="7b6c0443-8200-42ea-8fdc-179ba739f081" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Products</name>
+  <display>Products</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>ec4de101-6e56-4e68-a811-46a1d123cb21</parentFolderId>
+  <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+  <packageName>AngularMaterialApp.Jwt.UI</packageName>
+</class>

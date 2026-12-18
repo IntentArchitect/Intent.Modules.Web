@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="032d5994-fdda-4d14-8d2a-5fdd4c5dbeda" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <comment>The main menu: one entry per Navigation from this Layout to a Page.</comment>
+  <name>Sider</name>
+  <display>Sider</display>
+  <externalReference>bbe16812-cca3-46c2-a832-37c18a28ca79</externalReference>
+  <order>1</order>
+  <parentFolderId>ef5100c8-bdda-4f59-a66a-9a4c27cfc3f2</parentFolderId>
+  <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+  <packageName>AngularTemplateApp.Jwt.UI</packageName>
+</class>

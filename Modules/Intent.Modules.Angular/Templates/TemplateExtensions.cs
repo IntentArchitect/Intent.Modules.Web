@@ -8,6 +8,7 @@ using Intent.Modules.Angular.Templates.Core.AppComponent;
 using Intent.Modules.Angular.Templates.Core.AppConfig;
 using Intent.Modules.Angular.Templates.Core.AppRoutes;
 using Intent.Modules.Angular.Templates.Core.Main;
+using Intent.Modules.Angular.Templates.Core.ThemeService;
 using Intent.Modules.Angular.Templates.Environment.Environment;
 using Intent.Modules.Angular.Templates.Environment.EnvironmentDotDevelopment;
 using Intent.Modules.Angular.Templates.Environment.EnvironmentTypes;
@@ -82,6 +83,11 @@ namespace Intent.Modules.Angular.Templates
         public static string GetMainTemplateName(this IIntentTemplate template)
         {
             return template.GetTypeName(MainTemplate.TemplateId);
+        }
+
+        public static string GetThemeServiceTemplateName(this IIntentTemplate template)
+        {
+            return template.GetTypeName(ThemeServiceTemplate.TemplateId);
         }
         public static string GetEnvironmentTemplateName(this IIntentTemplate template)
         {

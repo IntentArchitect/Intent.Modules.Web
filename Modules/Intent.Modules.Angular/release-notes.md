@@ -1,3 +1,16 @@
+### Version 6.1.0
+
+- New Feature: `app.config.ts` accepts providers and `provideHttpClient` features from other modules, with their interceptors merged into one `withInterceptors([...])`.
+- New Feature: Other modules can add route guards and route data to a Page's route.
+- New Feature: An operation that only navigates to a Page gets a generated `router.navigate` body, which fills the route and query parameters by name from the operation's parameters or the component's fields and leaves off null query parameters.
+- New Feature: An operation that only returns the result of one mapped backend call is generated as an `Observable` passthrough.
+- New Feature: The `Enable Theme Toggle` setting (on by default) generates `theme.service.ts` and a light/dark toggle in the Header region.
+- New Feature: The `Use Custom Stylesheets` setting (off by default) stops `styles.scss` and `theme.scss` from being generated, for applications that bring their own.
+- New Feature: Added the `angular-app-menu`, `angular-updating-styling` and `angular-ux-theme-sync` AI skills, a default `design.md`, and UI modelling instructions.
+- Improvement: The layout and page AI skills now cover the authentication user menu, `*appHasRole`, and showing server validation errors next to their fields.
+- Improvement: A new application's `MainLayout` has Header, Sider and Profile Regions and a menu entry for Home, so its shell, side menu and user menu are generated from the start.
+- Fixed: The error for an unresolved service call named Intent.Blazor.HttpClients instead of Intent.Angular.HttpClients.
+
 ### Version 6.0.0
 
 > ⚠️ **NOTE**

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5ac900c7-1a64-42cb-8d2f-6048330be18a" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>auth</name>
+  <display>auth</display>
+  <parentFolderId>56fdbd96-1482-493b-83c3-572c058d8e4f</parentFolderId>
+  <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+  <packageName>AngularMaterialApp.Jwt</packageName>
+  <children>
+    <element id="685b7a1f-6323-4165-ad85-e4cc14760a00" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthConfig</name>
+      <display>Intent.Angular.Authentication.AuthConfig</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>5ac900c7-1a64-42cb-8d2f-6048330be18a</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="f861e379-7854-4306-8b19-2ac56ffe21a4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthGuard</name>
+      <display>Intent.Angular.Authentication.AuthGuard</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>5ac900c7-1a64-42cb-8d2f-6048330be18a</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="c7ec1051-7b60-4011-b64c-49b0d62609bc" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthInterceptor</name>
+      <display>Intent.Angular.Authentication.AuthInterceptor</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>5ac900c7-1a64-42cb-8d2f-6048330be18a</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="2c2a4fb7-8f8e-4938-95ad-96781bbdd7ca" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthService</name>
+      <display>Intent.Angular.Authentication.AuthService</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>5ac900c7-1a64-42cb-8d2f-6048330be18a</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="dd044d14-3d5f-4842-bf4b-71a2a56e802b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.HasRoleDirective</name>
+      <display>Intent.Angular.Authentication.HasRoleDirective</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>5ac900c7-1a64-42cb-8d2f-6048330be18a</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="85fe8df1-bb75-4bfc-af3a-4c6bf781ff7e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.JwtTokenStore</name>
+      <display>Intent.Angular.Authentication.JwtTokenStore</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>5ac900c7-1a64-42cb-8d2f-6048330be18a</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

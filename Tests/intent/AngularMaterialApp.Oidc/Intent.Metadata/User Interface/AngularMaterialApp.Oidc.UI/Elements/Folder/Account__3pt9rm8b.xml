@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="468dba01-a933-4d7c-bf09-e6c1f3594cae" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Account</name>
+  <display>Account</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>0127da59-172a-467d-8354-9bb6d4a6b46d</parentFolderId>
+  <packageId>0127da59-172a-467d-8354-9bb6d4a6b46d</packageId>
+  <packageName>AngularMaterialApp.Oidc.UI</packageName>
+</class>

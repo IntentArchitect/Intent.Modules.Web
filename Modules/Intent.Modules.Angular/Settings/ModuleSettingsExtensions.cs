@@ -82,5 +82,9 @@ namespace Intent.Modules.Angular.Settings
             _20,
             _19,
         }
+
+        public bool EnableThemeToggle() => bool.TryParse(_groupSettings.GetSetting("5b03b6d5-9a0a-4aac-8ddc-aa92218bb6dc")?.Value.ToPascalCase(), out var result) && result;
+
+        public bool UseCustomStylesheets() => bool.TryParse(_groupSettings.GetSetting("0650f762-1a58-4019-9f2e-67b37b923b39")?.Value.ToPascalCase(), out var result) && result;
     }
 }

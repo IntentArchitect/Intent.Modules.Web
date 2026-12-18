@@ -5,6 +5,7 @@ using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modelers.UI.Api;
 using Intent.Modules.Angular.Api;
+using Intent.Modules.Angular.Settings;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
 using Intent.RoslynWeaver.Attributes;
@@ -31,8 +32,25 @@ namespace Intent.Modules.Angular.Templates.Component.LayoutRegionHtml
         /// name (and the Profile Region when the Layout has one), the Sider lists the Layout's Navigation targets, and
         /// the Footer and Profile are placeholders.
         /// </summary>
+        private string _content;
+
+        /// <summary>
+        /// Replaces the default content, for a module that seeds the region's markup (such as
+        /// Intent.Angular.Authentication's user menu in the Profile region). The file is once-off, so this only has
+        /// an effect when it is first created.
+        /// </summary>
+        public void SetContent(string content)
+        {
+            _content = content;
+        }
+
         private string GetContent()
         {
+            if (_content is not null)
+            {
+                return _content;
+            }
+
             var layout = LayoutRegions.LayoutOf(Model);
             return LayoutRegions.CanonicalName(Model) switch
             {
@@ -58,9 +76,13 @@ namespace Intent.Modules.Angular.Templates.Component.LayoutRegionHtml
             var profileLine = profile is not null
                 ? $"{System.Environment.NewLine}  <{LayoutRegions.Selector(profile)}></{LayoutRegions.Selector(profile)}>"
                 : string.Empty;
+            // The ThemeService (Angular Settings: Enable Theme Toggle) switches between light and dark.
+            var themeToggle = ExecutionContext.Settings.GetAngularSettings().EnableThemeToggle()
+                ? System.Environment.NewLine + """  <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">{{ theme.isDark() ? '☀' : '☾' }}</button>"""
+                : string.Empty;
             return $"""
                 <header class="layout-header">
-                  <span class="app-name">{ExecutionContext.GetApplicationConfig().Name}</span>{profileLine}
+                  <span class="app-name">{ExecutionContext.GetApplicationConfig().Name}</span>{themeToggle}{profileLine}
                 </header>
                 """;
         }

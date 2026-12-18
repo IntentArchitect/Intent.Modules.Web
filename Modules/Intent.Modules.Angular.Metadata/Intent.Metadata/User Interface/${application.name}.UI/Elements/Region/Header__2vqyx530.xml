@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="37626b29-6ed2-4409-8de0-5424d758725b" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <comment>The application bar: app name, theme toggle and the Profile region's user menu.</comment>
+  <name>Header</name>
+  <display>Header</display>
+  <isAbstract>false</isAbstract>
+  <order>0</order>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>c1c2682d-7a09-446d-8a19-d24d63cc99e4</parentFolderId>
+  <packageId>c8aa2ec1-73b4-4356-94e3-bc52a2245cb1</packageId>
+  <packageName>${application.name}.UI</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
+</class>

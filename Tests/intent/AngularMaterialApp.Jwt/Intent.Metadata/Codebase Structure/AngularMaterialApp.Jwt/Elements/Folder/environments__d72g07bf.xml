@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="d712efb0-5109-4bea-bbb9-af81b3e1e3f0" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>environments</name>
+  <display>environments</display>
+  <parentFolderId>4bb51a37-2206-4a47-af15-56e9d8a227bd</parentFolderId>
+  <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+  <packageName>AngularMaterialApp.Jwt</packageName>
+  <children>
+    <element id="6717f749-fb52-42ea-84b5-4b93f5ff389e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.Environment</name>
+      <display>Intent.Angular.Environment.Environment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d712efb0-5109-4bea-bbb9-af81b3e1e3f0</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="06260c20-2a02-420a-8b48-5d287ac3ffe1" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentDotDevelopment</name>
+      <display>Intent.Angular.Environment.EnvironmentDotDevelopment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d712efb0-5109-4bea-bbb9-af81b3e1e3f0</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="7a036a45-652c-4ecb-8b5e-d9b1f7a5edcd" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentTypes</name>
+      <display>Intent.Angular.Environment.EnvironmentTypes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>d712efb0-5109-4bea-bbb9-af81b3e1e3f0</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

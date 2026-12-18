@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="6efeff7c-3bd0-4fcb-b3de-be3d2889cd59" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>Login</name>
+  <display>Login</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>d0db3d49-308d-49c8-bb8b-b51c70fa66af</parentFolderId>
+  <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+  <packageName>AngularMaterialApp.Jwt.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/account/login" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Sign in" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <metadata>
+    <entry key="angular-auth-page-id" value="jwt-login" />
+  </metadata>
+  <children>
+    <element id="5c48b9e6-c578-41f7-86e5-afd5099c223f" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="3331be06-9640-4dde-8f66-bcc84f806376" />
+      <parentFolderId>6efeff7c-3bd0-4fcb-b3de-be3d2889cd59</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <association id="d10b1e35-8e0a-47d0-b695-eb253c2be91c">
+      <sourceEnd id="d50f4e1d-e3d2-4acb-b698-4ec74031dbbc" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: Login</display>
+        <typeReference id="cdef3129-fc15-476d-909b-34963d81b98c">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="d10b1e35-8e0a-47d0-b695-eb253c2be91c" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToRegister</name>
+        <display>[navigate] Register</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="2ed3ef3d-a3f6-4bab-ab9b-e8ee4ed76f4f">
+          <typeId>9e01ecba-a6be-4ff6-bfe4-342aff7f5944</typeId>
+          <typeName>Register</typeName>
+          <typePackageName>AngularMaterialApp.Jwt.UI</typePackageName>
+          <typePackageId>ec4de101-6e56-4e68-a811-46a1d123cb21</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="b33322a7-05a7-4bff-b5e7-6c445a3a3fcf">
+      <sourceEnd id="e56a7da9-f3e5-425c-81fc-40a45cf361c3" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: Login</display>
+        <typeReference id="f79bdcac-2f74-42a7-a0fb-c953bc380757">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="b33322a7-05a7-4bff-b5e7-6c445a3a3fcf" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToForgotPassword</name>
+        <display>[navigate] ForgotPassword</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="e5258a9f-c6fd-4d55-9e1d-2eab96765efd">
+          <typeId>d828e2e5-9003-47fb-b994-ae4a63d23cb7</typeId>
+          <typeName>ForgotPassword</typeName>
+          <typePackageName>AngularMaterialApp.Jwt.UI</typePackageName>
+          <typePackageId>ec4de101-6e56-4e68-a811-46a1d123cb21</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="5eec9f46-f361-4c6e-88d0-3886e8d4c2b8">
+      <sourceEnd id="690c5754-c339-4a5e-bc59-deac64ca8521" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: Login</display>
+        <typeReference id="13fb92ec-601d-4c93-b5ae-24217d297116">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="5eec9f46-f361-4c6e-88d0-3886e8d4c2b8" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToResendEmailConfirmation</name>
+        <display>[navigate] ResendEmailConfirmation</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="fb3a0ec4-ab9a-418b-8f4b-fb1056d51c5b">
+          <typeId>6f8b40ad-d606-4717-88da-91891ba89a3b</typeId>
+          <typeName>ResendEmailConfirmation</typeName>
+          <typePackageName>AngularMaterialApp.Jwt.UI</typePackageName>
+          <typePackageId>ec4de101-6e56-4e68-a811-46a1d123cb21</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
+</class>

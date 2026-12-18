@@ -1,4 +1,6 @@
 using DotNetBackEndService.Application.Common.Interfaces;
+using DotNetBackEndService.Application.Common.Security;
+using DotNetBackEndService.Application.Security;
 using Intent.RoslynWeaver.Attributes;
 using MediatR;
 
@@ -7,6 +9,7 @@ using MediatR;
 
 namespace DotNetBackEndService.Application.Products.DeleteProduct
 {
+    [Authorize(Roles = Permissions.RoleAdmin)]
     public class DeleteProductCommand : IRequest, ICommand
     {
         public DeleteProductCommand(Guid id)

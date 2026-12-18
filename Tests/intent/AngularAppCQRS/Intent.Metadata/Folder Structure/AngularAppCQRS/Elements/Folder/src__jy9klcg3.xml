@@ -4,7 +4,7 @@
   <display>src</display>
   <externalReference>ed8e1606-6b99-4478-af51-2837380f4153</externalReference>
   <isAbstract>false</isAbstract>
-  <order>1</order>
+  <sort-children>by-type-then-by-name</sort-children>
   <genericTypes />
   <isMapped>false</isMapped>
   <parentFolderId>4d3049c6-3207-44d1-a8d0-1cafbeafde82</parentFolderId>

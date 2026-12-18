@@ -3,6 +3,7 @@
   <name>service-proxies</name>
   <display>service-proxies</display>
   <isAbstract>false</isAbstract>
+  <sort-children>by-type-then-by-name</sort-children>
   <genericTypes />
   <isMapped>false</isMapped>
   <parentFolderId>ec5a4334-90f1-44d1-ba96-833b18c887ed</parentFolderId>

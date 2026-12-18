@@ -16,30 +16,28 @@
     <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
   </traits>
   <children>
-    <association id="f95689d2-61fd-402c-877d-23ac1c5b70b6">
-      <sourceEnd id="4bdad691-9aea-4471-abd0-48fc19f28c2f" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+    <association id="44690d54-de45-4ea0-86ab-4b2497aa4efb">
+      <sourceEnd id="4d91b57b-ee47-4e9b-86ba-6f2fb3cb661b" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
         <display>: MainLayout</display>
-        <typeReference id="312041ac-7703-4b07-b4fa-3ccfe024c449">
+        <typeReference id="69da0efd-4b48-43cb-9376-3b24cad4dc44">
           <isNavigable>false</isNavigable>
         </typeReference>
       </sourceEnd>
-      <targetEnd id="f95689d2-61fd-402c-877d-23ac1c5b70b6" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
-        <name>NavigateToExamplePage</name>
-        <display>[navigate] ExamplePage</display>
+      <targetEnd id="44690d54-de45-4ea0-86ab-4b2497aa4efb" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToAboutPage</name>
+        <display>[navigate] AboutPage</display>
         <traits>
           <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
         </traits>
-        <typeReference id="fe91df73-c9c7-43eb-bf96-320ada75bddf">
-          <typeId>a5972061-18fe-49d8-b04f-dfec64ba02d7</typeId>
-          <typeName>ExamplePage</typeName>
+        <typeReference id="325d9e62-338e-4dac-a3d9-dd4db3780fe0">
+          <typeId>b85b3dad-48aa-4752-83b5-9b1472057972</typeId>
+          <typeName>AboutPage</typeName>
           <typePackageName>AngularMaterialApp.UI</typePackageName>
           <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
         </typeReference>
-        <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
       </targetEnd>
       <associationType>Navigation</associationType>
       <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
-      <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
     </association>
     <association id="c7160532-505c-4826-9afd-55f253b248f7">
       <sourceEnd id="353bb502-7052-4d33-afc6-a163f0a64f8f" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
@@ -64,28 +62,30 @@
       <associationType>Navigation</associationType>
       <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
     </association>
-    <association id="44690d54-de45-4ea0-86ab-4b2497aa4efb">
-      <sourceEnd id="4d91b57b-ee47-4e9b-86ba-6f2fb3cb661b" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+    <association id="f95689d2-61fd-402c-877d-23ac1c5b70b6">
+      <sourceEnd id="4bdad691-9aea-4471-abd0-48fc19f28c2f" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
         <display>: MainLayout</display>
-        <typeReference id="69da0efd-4b48-43cb-9376-3b24cad4dc44">
+        <typeReference id="312041ac-7703-4b07-b4fa-3ccfe024c449">
           <isNavigable>false</isNavigable>
         </typeReference>
       </sourceEnd>
-      <targetEnd id="44690d54-de45-4ea0-86ab-4b2497aa4efb" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
-        <name>NavigateToAboutPage</name>
-        <display>[navigate] AboutPage</display>
+      <targetEnd id="f95689d2-61fd-402c-877d-23ac1c5b70b6" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToExamplePage</name>
+        <display>[navigate] ExamplePage</display>
         <traits>
           <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
         </traits>
-        <typeReference id="325d9e62-338e-4dac-a3d9-dd4db3780fe0">
-          <typeId>b85b3dad-48aa-4752-83b5-9b1472057972</typeId>
-          <typeName>AboutPage</typeName>
+        <typeReference id="fe91df73-c9c7-43eb-bf96-320ada75bddf">
+          <typeId>a5972061-18fe-49d8-b04f-dfec64ba02d7</typeId>
+          <typeName>ExamplePage</typeName>
           <typePackageName>AngularMaterialApp.UI</typePackageName>
           <typePackageId>c2c6894d-0770-4499-bc20-e426379aabe1</typePackageId>
         </typeReference>
+        <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
       </targetEnd>
       <associationType>Navigation</associationType>
       <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
     </association>
   </children>
 </class>

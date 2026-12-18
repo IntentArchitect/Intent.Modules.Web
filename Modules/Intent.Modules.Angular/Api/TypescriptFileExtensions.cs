@@ -160,7 +160,8 @@ public static class TypescriptFileExtensions
         TypescriptClassMappingManager mappingManager,
         string serviceName,
         TypescriptStatement invocation,
-        string currentMethodName)
+        string currentMethodName,
+        IReadOnlyList<string> extraErrorStatements = null)
     {
         var result = new List<TypescriptStatement>();
         if (serviceCall.GetMapResponseMapping() != null)
@@ -186,7 +187,7 @@ public static class TypescriptFileExtensions
       next: (data) => {{
         this.{responseObject} = data;
       }},": string.Empty)}
-      {GetErrorBlock(currentMethodName)}
+      {GetErrorBlock(currentMethodName, extraErrorStatements)}
     }});"));
 
             }
@@ -220,7 +221,7 @@ public static class TypescriptFileExtensions
                 }
 
                 sb.Append(@$"
-      {GetErrorBlock(currentMethodName)}
+      {GetErrorBlock(currentMethodName, extraErrorStatements)}
     }});");
 
                 result.Add(sb.ToString());
@@ -235,7 +236,7 @@ public static class TypescriptFileExtensions
         }}),
     )
     .subscribe({{
-      {GetErrorBlock(currentMethodName)}
+      {GetErrorBlock(currentMethodName, extraErrorStatements)}
     }});"));
 
         }
@@ -249,11 +250,15 @@ public static class TypescriptFileExtensions
         method.AddStatement("");
     }
 
-    private static string GetErrorBlock(string methodName)
+    private static string GetErrorBlock(string methodName, IReadOnlyList<string> extraStatements = null)
     {
+        // Intent.Angular.HttpClients rejects with an ApiRequestError whose message is the ProblemDetails detail or title.
+        var extra = extraStatements is { Count: > 0 }
+            ? string.Concat(extraStatements.Select(statement => System.Environment.NewLine + "        " + statement))
+            : string.Empty;
         return @$"error: (err) => {{
         const message = err?.error?.message || err.message || 'Unknown error';
-        this.serviceErrors.{methodName}Error = `Failed to call service: ${{message}}`;
+        this.serviceErrors.{methodName}Error = `Failed to call service: ${{message}}`;{extra}
 
         console.error('Failed to call service:', err);
       }},";

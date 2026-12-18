@@ -8,7 +8,7 @@ import { Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { finalize } from "rxjs";
 import { MatDialog } from "@angular/material/dialog";
-import { EditProductDialogComponent } from "../edit-product-dialog/edit-product-dialog.component";
+import { EditProductDialogComponent } from "./../edit-product-dialog/edit-product-dialog.component";
 
 interface ProductFilter {
   search: string | null;
@@ -33,10 +33,10 @@ export class ProductsPageComponent implements OnInit {
 
   // @IntentMerge
   constructor(private router: Router,
-      private readonly productsService: ProductsService,
-      private readonly productsProxy: ProductsProxy,
-      private readonly notesApi: NotesApi,
-      private dialog: MatDialog) {
+    private readonly productsService: ProductsService,
+    private readonly productsProxy: ProductsProxy,
+    private readonly notesApi: NotesApi,
+    private dialog: MatDialog) {
   }
 
   @IntentMerge()

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Angular</id>
-  <version>6.0.0</version>
+  <version>6.1.0-pre.0</version>
   <supportedClientVersions>[5.1.0-a, 6.0.0-a)</supportedClientVersions>
   <summary>Angular automation systems</summary>
   <description>Angular automation systems</description>
@@ -11,6 +11,14 @@
   <releaseNotes>release-notes.md</releaseNotes>
   <projectUrl>https://docs.intentarchitect.com/articles/modules-web/intent-angular/intent-angular.html</projectUrl>
   <templates>
+    <template id="Intent.Angular.AI.AppMenuSkillTemplate" externalReference="54a9fde4-61fb-4b7b-b2aa-e18b1b18c11c">
+      <role>AI.Context.Skills</role>
+      <location></location>
+    </template>
+    <template id="Intent.Angular.AI.DefaultDesignMdTemplate" externalReference="0e79dd22-fb0d-40bf-8cf3-b7c9a9412728">
+      <role>AI.Context</role>
+      <location></location>
+    </template>
     <template id="Intent.Angular.AI.DialogAddEntitySkillTemplate" externalReference="cad3225b-dde2-42e0-addf-d90028055ddd">
       <role>AI.Context.Skills</role>
       <location></location>
@@ -40,6 +48,18 @@
       <location></location>
     </template>
     <template id="Intent.Angular.AI.PageViewEntitySkillTemplate" externalReference="62c6c8b3-d428-4690-832b-cb6805a412cd">
+      <role>AI.Context.Skills</role>
+      <location></location>
+    </template>
+    <template id="Intent.Angular.AI.UIModellingInstructionsTemplate" externalReference="5b73cd98-5058-4ecd-a7eb-0f1547d68095">
+      <role>AI.Context.Instructions</role>
+      <location></location>
+    </template>
+    <template id="Intent.Angular.AI.UpdatingStylingSkillTemplate" externalReference="1d3ea271-fa10-47ca-84d7-c9c13d5a84c1">
+      <role>AI.Context.Skills</role>
+      <location></location>
+    </template>
+    <template id="Intent.Angular.AI.UxThemeSyncSkillTemplate" externalReference="bd1355b8-206d-47f6-be55-b76d20494412">
       <role>AI.Context.Skills</role>
       <location></location>
     </template>
@@ -123,6 +143,10 @@
       <role>Angular</role>
       <location>src</location>
     </template>
+    <template id="Intent.Angular.Core.ThemeService" externalReference="163de09c-eadd-48b5-a708-f345b12feff9">
+      <role>Angular</role>
+      <location>src/app/theme</location>
+    </template>
     <template id="Intent.Angular.Core.TypescriptConfigAppJsonFileTemplate" externalReference="631c3fb8-6202-4d36-bb42-93656e59b7a4">
       <role>Angular</role>
       <location></location>
@@ -177,6 +201,14 @@
             <option value="20" description="20" />
             <option value="19" description="19" />
           </options>
+        </setting>
+        <setting id="5b03b6d5-9a0a-4aac-8ddc-aa92218bb6dc" title="Enable Theme Toggle" type="checkbox" orderPriority="2">
+          <hint>Generates a ThemeService (light/dark, saved in localStorage, applied as the data-theme attribute on &lt;html&gt;) and seeds a toggle button in the Header region.</hint>
+          <defaultValue>true</defaultValue>
+        </setting>
+        <setting id="0650f762-1a58-4019-9f2e-67b37b923b39" title="Use Custom Stylesheets" type="checkbox" orderPriority="3">
+          <hint>When set, styles.scss and theme.scss are not generated: the application provides its own stylesheets.</hint>
+          <defaultValue>false</defaultValue>
         </setting>
       </settings>
     </group>

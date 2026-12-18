@@ -171,6 +171,12 @@ When the list-page component contains a public action method (e.g., viewProduct(
     - Leave the method as-is (or no-op if required for linting), and do not add a UI button for it.
     - Do not create placeholder dialogs or guess data payloads.
 
+## 9. Authorization (when `src/app/auth/auth.service.ts` exists)
+
+- When the request or the model gives an action roles (e.g. Add, Edit or Delete for `Admin`), show its button only to them with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"`, importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. It only hides the control; the API enforces access.
+- Never add or change route guards (`canActivate` and `data.roles` come from the page's Secured stereotype in the model), and never read, store or attach tokens: the auth interceptor adds the bearer token to API calls.
+- Without `auth.service.ts`, add no auth logic.
+
 ## Definition of Done
 
 - [ ] Filters: side-by-side desktop, stacked mobile

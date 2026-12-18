@@ -3,7 +3,7 @@
 import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/intent.decorators';
 import { CreateProductCommand } from './../../service-proxies/models/dot-net-back-end-service/services/products/create-product-command';
 import { ProductsService } from './../../service-proxies/products/products-service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 interface CreateProductModel {
   name: string;
@@ -44,6 +45,7 @@ export class ProductAddPageComponent implements OnInit {
     createProductError: null as string | null,
   };
   isLoading = false;
+  private readonly snackBar: MatSnackBar = inject(MatSnackBar);
   model: CreateProductModel = {
     name: '',
     description: '',
@@ -81,15 +83,16 @@ export class ProductAddPageComponent implements OnInit {
       .pipe(
         finalize(() => {
           this.isLoading = false;
-        })
+        }),
       )
       .subscribe({
         error: (err) => {
           const message = err?.error?.message || err.message || 'Unknown error';
           this.serviceErrors.createProductError = `Failed to call service: ${message}`;
+          this.snackBar.open(message, 'Dismiss', { duration: 5000 });
 
           console.error('Failed to call service:', err);
-        }
+        },
       });
   }
 

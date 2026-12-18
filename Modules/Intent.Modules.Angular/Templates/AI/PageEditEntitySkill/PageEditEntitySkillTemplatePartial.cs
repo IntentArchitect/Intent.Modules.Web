@@ -123,6 +123,16 @@ Buttons: Add only if `addX()` exists in TS (e.g., `addAddress()`). Remove only i
 - **Component SCSS imports only `theme.scss`** (`@use '../../../theme' as *;`, path relative to the component) for tokens and mixins such as `@include page-container;`. NEVER `@use` `styles.scss` from a component: it copies all global and Material theme CSS into that component and breaks the `anyComponentStyle` budget. Use global classes by class name in the template instead.
 - **Component SCSS required**: Edit-entity sample needs component SCSS for layout. Copy/adapt unless exact styles exist globally.
 
+## 7. Server Validation Errors
+
+Service proxies reject with `ApiRequestError` (`src/app/service-proxies/models/api-request-error.ts`). Where the error handling is yours (not a service-call body Intent generates under `@IntentMerge()`, which the Software Factory writes again on every run), keep `err.fieldErrors` when `err instanceof ApiRequestError` (e.g. `fieldErrors: Record<string, string[]> = {}`, cleared before each save) and show each field's messages next to its control, matching the key to the field name case-insensitively; show `err.message` for the rest.
+
+## 8. Authorization (when `src/app/auth/auth.service.ts` exists)
+
+- When the request or the model gives an action roles, show it only to them with `*appHasRole="'Admin'"` or `*appHasRole="['Admin', 'Manager']"`, importing `HasRoleDirective` from `src/app/auth/has-role.directive.ts`. It only hides the control; the API enforces access.
+- Never add or change route guards (`canActivate` and `data.roles` come from the page's Secured stereotype in the model), and never read, store or attach tokens: the auth interceptor adds the bearer token to API calls.
+- Without `auth.service.ts`, add no auth logic.
+
 ## Definition of Done
 
 Template compilation:

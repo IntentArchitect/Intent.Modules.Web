@@ -4,7 +4,7 @@ import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/inte
 import { UpdateProductCommand } from './../../service-proxies/models/dot-net-back-end-service/services/products/update-product-command';
 import { ProductDto } from './../../service-proxies/models/dot-net-back-end-service/services/products/product-dto';
 import { ProductsService } from './../../service-proxies/products/products-service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -15,6 +15,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 interface UpdateProductModel {
   id: string | null;
@@ -47,6 +48,7 @@ export class ProductEditPageComponent implements OnInit {
     updateProductError: null as string | null
   };
   isLoading = false;
+  private readonly snackBar: MatSnackBar = inject(MatSnackBar);
   productId: string = '';
   productByIdModels: ProductDto | null = null;
 
@@ -73,7 +75,7 @@ export class ProductEditPageComponent implements OnInit {
       .pipe(
         finalize(() => {
           this.isLoading = false;
-        })
+        }),
       )
       .subscribe({
         next: (data) => {
@@ -82,9 +84,10 @@ export class ProductEditPageComponent implements OnInit {
         error: (err) => {
           const message = err?.error?.message || err.message || 'Unknown error';
           this.serviceErrors.loadProductByIdError = `Failed to call service: ${message}`;
+          this.snackBar.open(message, 'Dismiss', { duration: 5000 });
 
           console.error('Failed to call service:', err);
-        }
+        },
       });
   }
 
@@ -112,15 +115,16 @@ export class ProductEditPageComponent implements OnInit {
       .pipe(
         finalize(() => {
           this.isLoading = false;
-        })
+        }),
       )
       .subscribe({
         error: (err) => {
           const message = err?.error?.message || err.message || 'Unknown error';
           this.serviceErrors.updateProductError = `Failed to call service: ${message}`;
+          this.snackBar.open(message, 'Dismiss', { duration: 5000 });
 
           console.error('Failed to call service:', err);
-        }
+        },
       });
   }
 

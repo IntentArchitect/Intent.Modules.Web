@@ -4,10 +4,11 @@ import { GetProductsQuery } from "./../models/api/services/products/get-products
 import { UpdateProductCommand } from "./../models/api/services/products/update-product-command";
 import { Injectable } from "@angular/core";
 import { environment } from "./../../../environments/environment";
-import { timeout, retry, map } from "rxjs/operators";
+import { timeout, retry, map, catchError } from "rxjs/operators";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { PagedResult } from "./../models/paged-result";
+import { toApiRequestError } from "./../models/api-request-error";
 
 
 @Injectable({
@@ -29,7 +30,9 @@ export class ProductsService {
         retry(this.retries),
         map((response: string) => {
           return response.replace(/^["']|["']$/g, "");
-        }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public deleteProduct(id: string): Observable<void> {
@@ -37,7 +40,8 @@ export class ProductsService {
     return this.httpClient.delete<void>(url)
       .pipe(
         timeout(this.timeoutMs),
-        retry(this.retries)
+        retry(this.retries),
+        catchError(toApiRequestError)
       );
   }
 
@@ -49,7 +53,9 @@ export class ProductsService {
         retry(this.retries),
         map((response: ProductDto) => {
           return response;
-        }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public getProducts(query: GetProductsQuery): Observable<PagedResult<ProductDto>> {
@@ -67,7 +73,9 @@ export class ProductsService {
         retry(this.retries),
         map((response: PagedResult<ProductDto>) => {
           return response;
-        }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public updateProduct(command: UpdateProductCommand): Observable<void> {
@@ -75,7 +83,8 @@ export class ProductsService {
     return this.httpClient.put<void>(url, command)
       .pipe(
         timeout(this.timeoutMs),
-        retry(this.retries)
+        retry(this.retries),
+        catchError(toApiRequestError)
       );
   }
 }

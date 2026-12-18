@@ -2,9 +2,10 @@ import { Forecast } from "./../../weather/forecast";
 import { Observation } from "./../../weather/observation";
 import { Injectable } from "@angular/core";
 import { environment } from "./../../../environments/environment";
-import { timeout, retry, map } from "rxjs/operators";
+import { timeout, retry, map, catchError } from "rxjs/operators";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { Observable } from "rxjs";
+import { toApiRequestError } from "./../models/api-request-error";
 
 
 @Injectable({
@@ -28,15 +29,18 @@ export class WeatherApi {
         retry(this.retries),
         map((response: Forecast) => {
           return response;
-      }));
+        }),
+        catchError(toApiRequestError)
+      );
   }
 
   public submitObservation(observation: Observation): Observable<void> {
     const url = `${this.baseUrl}observations`;
     return this.httpClient.post<void>(url, observation)
       .pipe(
-        timeout(this.timeoutMs), 
-        retry(this.retries)
+        timeout(this.timeoutMs),
+        retry(this.retries),
+        catchError(toApiRequestError)
       );
   }
 }

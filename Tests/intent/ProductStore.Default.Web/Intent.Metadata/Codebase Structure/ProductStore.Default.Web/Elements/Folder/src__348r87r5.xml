@@ -2,6 +2,7 @@
 <class id="e3fa672d-7a5a-43c6-a7ba-b7a49fb57139" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
   <name>src</name>
   <display>src</display>
+  <sort-children>by-type-then-by-name</sort-children>
   <parentFolderId>df58ef42-d316-44ac-87e0-2b930bef3a36</parentFolderId>
   <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
   <packageName>ProductStore.Default.Web</packageName>
@@ -13,6 +14,17 @@
       <parentFolderId>e3fa672d-7a5a-43c6-a7ba-b7a49fb57139</parentFolderId>
       <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
       <packageName>ProductStore.Default.Web</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="967ae6f6-cc06-4b67-a391-44ed1aac1959" name="Template Output Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+          </properties>
+        </stereotype>
+      </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
@@ -24,6 +36,17 @@
       <parentFolderId>e3fa672d-7a5a-43c6-a7ba-b7a49fb57139</parentFolderId>
       <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
       <packageName>ProductStore.Default.Web</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="967ae6f6-cc06-4b67-a391-44ed1aac1959" name="Template Output Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+          </properties>
+        </stereotype>
+      </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
@@ -35,6 +58,17 @@
       <parentFolderId>e3fa672d-7a5a-43c6-a7ba-b7a49fb57139</parentFolderId>
       <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
       <packageName>ProductStore.Default.Web</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="967ae6f6-cc06-4b67-a391-44ed1aac1959" name="Template Output Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+          </properties>
+        </stereotype>
+      </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
@@ -46,6 +80,17 @@
       <parentFolderId>e3fa672d-7a5a-43c6-a7ba-b7a49fb57139</parentFolderId>
       <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
       <packageName>ProductStore.Default.Web</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="967ae6f6-cc06-4b67-a391-44ed1aac1959" name="Template Output Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+          </properties>
+        </stereotype>
+      </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
