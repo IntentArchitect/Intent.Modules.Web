@@ -130,6 +130,16 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
                     route = obj;
                 });
 
+                // Angular matches an area's route even when none of its children matches the URL of the prefix alone,
+                // and shows the Layout empty. Without a Page there, only match URLs that go past the prefix, so that
+                // one falls through to the Page not found like any other unknown URL.
+                if (!area.HasPageAtPrefix)
+                {
+                    TypescriptFile.AddImport("Route", "@angular/router");
+                    TypescriptFile.AddImport("UrlSegment", "@angular/router");
+                    route.AddField("canMatch", $"[(_route: Route, segments: UrlSegment[]) => segments.length > {area.PrefixSegmentCount}]");
+                }
+
                 // Areas with a prefix, the longest first, then pathless ones, the one holding the catch-all last.
                 _sortKeyByRoute[route] = area.Prefix.Length > 0
                     ? (1, -area.PrefixSegmentCount)

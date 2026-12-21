@@ -42,6 +42,11 @@ public class AreaModel
     public int PrefixSegmentCount => Prefix.Length == 0 ? 0 : Prefix.Split('/').Length;
 
     /// <summary>
+    /// True when a Page's Route is the prefix itself, or a catch-all, so the URL of the prefix alone shows a Page.
+    /// </summary>
+    public bool HasPageAtPrefix => Pages.Any(page => GetChildPath(page) is "" or "**");
+
+    /// <summary>
     /// A Page's path relative to <see cref="Prefix"/>: <c>''</c> when its Route is the prefix itself, and its whole
     /// path when the area is pathless.
     /// </summary>
