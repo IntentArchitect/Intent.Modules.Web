@@ -45,8 +45,10 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
         {
             PublishMaterialPackageDependencies(application);
 
-            application.EventDispatcher.Publish(new ClientResourceConfigurationRequestEvent("stylesheet", "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"));
-            application.EventDispatcher.Publish(new ClientResourceConfigurationRequestEvent("stylesheet", "https://fonts.googleapis.com/icon?family=Material+Icons"));
+            // Self-hosted fonts (no fonts.googleapis.com links in index.html): Material Icons renders <mat-icon> ligatures,
+            // Roboto is Material's typography. A new app's styles.scss imports them (see SampleFileConfiguration).
+            application.EventDispatcher.Publish(new NpmPackageDependency("material-icons", "^1.13.14"));
+            application.EventDispatcher.Publish(new NpmPackageDependency("@fontsource/roboto", "^5.3.1"));
 
             application.EventDispatcher.Publish(new ServiceConfigurationRequestEvent("provideAnimations", "@angular/platform-browser/animations"));
 

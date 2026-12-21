@@ -61,6 +61,29 @@ A component's `.scss` file imports only `theme.scss`:
 
 Never `@use` `styles.scss` from a component. Doing so copies all the global styles, and with Angular Material the whole Material theme, into that component, and production builds then fail their budgets. Put new shared tokens and mixins in `theme.scss`. Put new global classes in `styles.scss`, and use them from templates by class name.
 
+### Fonts and icons
+
+With Intent.Angular.Components.Material 2.1.0 or later, the application hosts its own fonts and makes no calls to Google for them:
+
+- `package.json` gets `material-icons`, the icon font that `<mat-icon>` names such as `menu` and `home` need, and `@fontsource/roboto`, the font of Material's typography.
+- A new application's `styles.scss` imports them:
+
+```scss
+@use 'material-icons/iconfont/filled';
+@use '@fontsource/roboto/300' as roboto-300;
+@use '@fontsource/roboto/400' as roboto-400;
+@use '@fontsource/roboto/500' as roboto-500;
+@use '@fontsource/roboto/700' as roboto-700;
+```
+
+- `index.html` no longer has links to `fonts.googleapis.com` added, so a link you delete stays deleted.
+
+An application created before 2.1.0 keeps its Google links, and its `styles.scss` isn't changed, so it looks the same after the update. To switch it to the self-hosted fonts, delete the two `fonts.googleapis.com` links from `src/index.html` and add the five lines above to `src/styles.scss`, after its other `@use` lines. Without the icon font, icons show as their names.
+
+With [Use Custom Stylesheets](#use-custom-stylesheets) on, `styles.scss` isn't generated, so add the five lines to your own global stylesheet.
+
+On a version before 2.1.0, a deleted link is added back on every Software Factory run. To stop that, right-click the `src/index.html` change in the Software Factory's changes and choose **Ignore Change**. The ignore is saved with the application, so it applies to everyone and to CI. Choose **Unignore Change** once you're on 2.1.0 or later.
+
 ## Extension Points
 
 Other modules can add to what this module generates without editing its templates. To add a provider to `app.config.ts`, such as `provideAuth(authConfig)`, publish a `ProviderRequestEvent`. To pass a feature to the application's one `provideHttpClient(...)` call, publish an `HttpClientFeatureRequestEvent`; interceptors requested with `HttpClientFeatureRequestEvent.ForInterceptor` are merged into a single `withInterceptors([...])` in their `Order`. Both take the `AngularImport`s the expression needs, from an npm package or from another template's file. To add route guards or route data to a Page's route in `app.routes.ts`, such as `canActivate` and `data`, call `AddRouteDecorator` on the `AppRoutesTemplate`. Intent.Angular.Authentication uses all three.
