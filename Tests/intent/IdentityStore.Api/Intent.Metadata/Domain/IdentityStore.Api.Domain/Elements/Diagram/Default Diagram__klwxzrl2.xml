@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5d223808-fd2a-4816-94d4-6245b2d1e7ab" type="Diagram" typeId="4d66fecd-e9b8-436f-aa50-c59040ad0879">
+  <name>Default Diagram</name>
+  <display>Default Diagram</display>
+  <externalReference>1b7fb00b-5ce4-45b8-876c-8f0f1874fdbb</externalReference>
+  <parentFolderId>31523e08-4e2a-4981-8c61-a97aeba724f4</parentFolderId>
+  <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+  <packageName>IdentityStore.Api.Domain</packageName>
+  <diagram>
+    <targetPackageId>31523e08-4e2a-4981-8c61-a97aeba724f4</targetPackageId>
+  </diagram>
+</class>

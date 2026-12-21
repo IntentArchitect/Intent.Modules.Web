@@ -34,6 +34,29 @@
     <entry key="angular-auth-page-id" value="jwt-confirm-email" />
   </metadata>
   <children>
+    <association id="2f3aa909-f364-4a82-b2fd-3c476f05b56a">
+      <sourceEnd id="34d32d3e-951e-49f2-a0c8-44c8ec30c54f" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: ConfirmEmail</display>
+        <typeReference id="7d19d920-50db-4271-890b-c110b0db4a77">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="2f3aa909-f364-4a82-b2fd-3c476f05b56a" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>ConfirmEmail</name>
+        <display>[call] IdentityApi.ConfirmEmail(userId: string, code: string, changedEmail: string?): string</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="8b62cc6c-0155-4c05-a4f2-d6a3ce055305">
+          <typeId>aa73670f-17b2-47d9-a811-1fb683f8e567</typeId>
+          <typeName>ConfirmEmail</typeName>
+          <typePackageName>AngularMaterialApp.Jwt.UI</typePackageName>
+          <typePackageId>ec4de101-6e56-4e68-a811-46a1d123cb21</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
     <element id="a239d3b6-27d7-405b-ade3-807f0791e0e1" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
       <name>ngOnInit</name>
       <display>ngOnInit(): void</display>

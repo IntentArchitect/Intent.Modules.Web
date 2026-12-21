@@ -1,0 +1,53 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 17
+VisualStudioVersion = 17.8.34322.80
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1 - Api", "1 - Api", "{5F10A3E2-5117-4698-A31F-4791E8B4ADC4}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityStore.Api.Api", "IdentityStore.Api.Api\IdentityStore.Api.Api.csproj", "{01D9AFE5-0860-4E7C-9D2D-0A5D2583F639}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2 - Application", "2 - Application", "{3857801B-3CDC-4ABD-B4FD-6E10EDF8CFDB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityStore.Api.Application", "IdentityStore.Api.Application\IdentityStore.Api.Application.csproj", "{DE56DB56-6E72-48CE-92FB-08620E292FE3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3 - Domain", "3 - Domain", "{A6592D0E-7F1C-462C-9E33-92074A7030BD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityStore.Api.Domain", "IdentityStore.Api.Domain\IdentityStore.Api.Domain.csproj", "{F21EFD3F-D582-423C-9B26-BC28A7619946}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4 - Infrastructure", "4 - Infrastructure", "{C45C702B-2E59-4F70-8218-52A35489F98E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityStore.Api.Infrastructure", "IdentityStore.Api.Infrastructure\IdentityStore.Api.Infrastructure.csproj", "{BF96866B-386D-4B3C-B161-97389C89A272}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{01D9AFE5-0860-4E7C-9D2D-0A5D2583F639} = {5F10A3E2-5117-4698-A31F-4791E8B4ADC4}
+		{DE56DB56-6E72-48CE-92FB-08620E292FE3} = {3857801B-3CDC-4ABD-B4FD-6E10EDF8CFDB}
+		{F21EFD3F-D582-423C-9B26-BC28A7619946} = {A6592D0E-7F1C-462C-9E33-92074A7030BD}
+		{BF96866B-386D-4B3C-B161-97389C89A272} = {C45C702B-2E59-4F70-8218-52A35489F98E}
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{01D9AFE5-0860-4E7C-9D2D-0A5D2583F639}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01D9AFE5-0860-4E7C-9D2D-0A5D2583F639}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01D9AFE5-0860-4E7C-9D2D-0A5D2583F639}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01D9AFE5-0860-4E7C-9D2D-0A5D2583F639}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE56DB56-6E72-48CE-92FB-08620E292FE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE56DB56-6E72-48CE-92FB-08620E292FE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE56DB56-6E72-48CE-92FB-08620E292FE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE56DB56-6E72-48CE-92FB-08620E292FE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F21EFD3F-D582-423C-9B26-BC28A7619946}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F21EFD3F-D582-423C-9B26-BC28A7619946}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F21EFD3F-D582-423C-9B26-BC28A7619946}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F21EFD3F-D582-423C-9B26-BC28A7619946}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BF96866B-386D-4B3C-B161-97389C89A272}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF96866B-386D-4B3C-B161-97389C89A272}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF96866B-386D-4B3C-B161-97389C89A272}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF96866B-386D-4B3C-B161-97389C89A272}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

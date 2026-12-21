@@ -54,6 +54,13 @@
   <file path="src/app/account/forgot-password/forgot-password.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="6e2e4b1a-0843-48d7-ae9d-242d7b48494c" />
   <file path="src/app/account/forgot-password/forgot-password.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="6e2e4b1a-0843-48d7-ae9d-242d7b48494c" />
   <file path="src/app/account/forgot-password/forgot-password.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="6e2e4b1a-0843-48d7-ae9d-242d7b48494c" />
+  <file path="src/app/account/identity-api/access-token-response-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="b97760e2-fa56-4b81-9aaa-66236d98a0a5" />
+  <file path="src/app/account/identity-api/forgot-password-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="9152a2de-7ea7-4d4d-a0c5-88192f58bdf8" />
+  <file path="src/app/account/identity-api/login-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="3259cbba-fc0b-419d-bac1-03d689150025" />
+  <file path="src/app/account/identity-api/refresh-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="6b93d0bc-2d8a-4a75-bd44-56a1f6e6ed95" />
+  <file path="src/app/account/identity-api/register-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="a53a36b8-3e05-4a4a-acec-97a0f638e131" />
+  <file path="src/app/account/identity-api/resend-confirmation-email-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="473ea045-e968-41a4-b5f7-b7c908f7daa0" />
+  <file path="src/app/account/identity-api/reset-password-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="899aa117-0bab-4cf9-844f-f5d8ba5fcdf1" />
   <file path="src/app/account/login/login.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="4e321ac4-ce9e-428b-bdbb-c07359617a6d" />
   <file path="src/app/account/login/login.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="4e321ac4-ce9e-428b-bdbb-c07359617a6d" />
   <file path="src/app/account/login/login.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="4e321ac4-ce9e-428b-bdbb-c07359617a6d" />
@@ -92,6 +99,10 @@
   <file path="src/app/pages/home/home.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="6d3a9d4c-ac50-4583-9d7b-c9bad73b8ea6" />
   <file path="src/app/pages/home/home.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="6d3a9d4c-ac50-4583-9d7b-c9bad73b8ea6" />
   <file path="src/app/pages/home/home.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="6d3a9d4c-ac50-4583-9d7b-c9bad73b8ea6" />
+  <file path="src/app/service-proxies/account/identity-api/identity-api.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" elementId="2b6e33d9-e681-47b5-aa3d-becbd5779adf" />
+  <file path="src/app/service-proxies/models/api-request-error.ts" templateId="Intent.Angular.HttpClients.ApiRequestError" />
+  <file path="src/app/service-proxies/models/file-download.ts" templateId="Intent.Angular.HttpClients.FileDownload" />
+  <file path="src/app/service-proxies/models/paged-result.ts" templateId="Intent.Angular.HttpClients.PagedResult" />
   <file path="src/app/theme/theme.service.ts" templateId="Intent.Angular.Core.ThemeService" />
   <file path="src/environments/environment-types.ts" templateId="Intent.Angular.Environment.EnvironmentTypes" />
   <file path="src/environments/environment.development.ts" templateId="Intent.Angular.Environment.EnvironmentDotDevelopment" />

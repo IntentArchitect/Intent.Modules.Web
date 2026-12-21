@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="2b6e33d9-e681-47b5-aa3d-becbd5779adf" type="Proxy" typeId="5da54fe1-4fcc-4103-b44b-9ec78b5115c7">
+  <name>IdentityApi</name>
+  <display>IdentityApi</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>ef7a118a-1d87-4684-871f-2ee15dacc77b</parentFolderId>
+  <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+  <packageName>AngularTemplateApp.Jwt.UI</packageName>
+  <traits>
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="1a8ec31e-4d33-40ce-a7d4-e459f2121932" name="[Usable]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="1ff0f030-5e5f-4e7e-ac09-66e2de668f40" name="Base URL">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="be8f0cb5-7678-4156-9871-878d375a2138" display="Url" value="https://localhost:5001/" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <metadata>
+    <entry key="angular-auth-proxy-id" value="identity-api" />
+  </metadata>
+  <children>
+    <element id="c04b9683-461b-4717-897f-9416881b2925" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ConfirmEmail</name>
+      <display>ConfirmEmail(userId: string, code: string, changedEmail: string?): string</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="e7ba2ac8-c347-4160-86e9-7f9f12d2ed4b">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>2b6e33d9-e681-47b5-aa3d-becbd5779adf</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="GET" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="confirmEmail" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="confirm-email" />
+      </metadata>
+      <children>
+        <element id="1d2fe05e-e21d-4a25-ac3f-c4277f62031e" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>userId</name>
+          <display>in : userId: string</display>
+          <typeReference id="f81ae137-e363-4d6e-9c33-266b2175285e">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>c04b9683-461b-4717-897f-9416881b2925</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+        <element id="be0eb4b7-ff1c-4fbc-a821-8a824f36cfaf" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>code</name>
+          <display>in : code: string</display>
+          <typeReference id="ef9fd829-7f60-42c4-b31a-7968256e4bd6">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>c04b9683-461b-4717-897f-9416881b2925</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+        <element id="045f1c05-db7d-45a1-8322-4e6992c96f96" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>changedEmail</name>
+          <display>in : changedEmail: string?</display>
+          <typeReference id="ecced79f-8fda-4f8f-aafc-075b8e6353dc">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>c04b9683-461b-4717-897f-9416881b2925</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="692a7858-0f5a-44b0-a17a-39478fc59a30" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ForgotPassword</name>
+      <display>ForgotPassword(resetRequest: ForgotPasswordRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="bd030155-d101-474d-9fec-5c1befaeb040" />
+      <parentFolderId>2b6e33d9-e681-47b5-aa3d-becbd5779adf</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="forgotPassword" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="forgot-password" />
+      </metadata>
+      <children>
+        <element id="5e1890a1-cb2b-44fc-8c97-aa4d2d0bdb66" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resetRequest</name>
+          <display>in : resetRequest: ForgotPasswordRequestDto</display>
+          <typeReference id="e8dc27c2-26c6-493d-ab2f-07f56b6be8a7">
+            <typeId>9152a2de-7ea7-4d4d-a0c5-88192f58bdf8</typeId>
+            <typeName>ForgotPasswordRequestDto</typeName>
+            <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+            <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+          </typeReference>
+          <parentFolderId>692a7858-0f5a-44b0-a17a-39478fc59a30</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="a20da6a5-c529-494e-87d7-97d8c6aa854d" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>Login</name>
+      <display>Login(login: LoginRequestDto, useCookies: bool?, useSessionCookies: bool?): AccessTokenResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="70872b27-53a8-4a8e-8cfa-ce00a3a57b15">
+        <typeId>b97760e2-fa56-4b81-9aaa-66236d98a0a5</typeId>
+        <typeName>AccessTokenResponseDto</typeName>
+        <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+        <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+      </typeReference>
+      <parentFolderId>2b6e33d9-e681-47b5-aa3d-becbd5779adf</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="login" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="login" />
+      </metadata>
+      <children>
+        <element id="65a74368-ee7a-4ec5-8557-fd0c0142ba21" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>login</name>
+          <display>in : login: LoginRequestDto</display>
+          <typeReference id="1466a009-3cc3-47ce-9841-d4df91fe3aa0">
+            <typeId>3259cbba-fc0b-419d-bac1-03d689150025</typeId>
+            <typeName>LoginRequestDto</typeName>
+            <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+            <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+          </typeReference>
+          <parentFolderId>a20da6a5-c529-494e-87d7-97d8c6aa854d</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+        <element id="d06bc716-1c0e-4231-b6d4-b5b292fcbd4c" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>useCookies</name>
+          <display>in : useCookies: bool?</display>
+          <typeReference id="eb387b4d-7652-44da-b5e3-5f0912a8ba0d">
+            <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+            <typeName>bool</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>a20da6a5-c529-494e-87d7-97d8c6aa854d</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+        <element id="7911fffa-51e6-4f0e-80a5-27284688d96a" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>useSessionCookies</name>
+          <display>in : useSessionCookies: bool?</display>
+          <typeReference id="7ae09580-1fcb-41bd-815e-9e245a638a55">
+            <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+            <typeName>bool</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>a20da6a5-c529-494e-87d7-97d8c6aa854d</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="6d009d7c-aa00-4144-a1e5-e6f43af9ca32" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>Refresh</name>
+      <display>Refresh(refreshRequest: RefreshRequestDto): AccessTokenResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="2a0b9e8f-0b6c-49ce-aa19-e41a8aa881c6">
+        <typeId>b97760e2-fa56-4b81-9aaa-66236d98a0a5</typeId>
+        <typeName>AccessTokenResponseDto</typeName>
+        <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+        <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+      </typeReference>
+      <parentFolderId>2b6e33d9-e681-47b5-aa3d-becbd5779adf</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="refresh" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="refresh" />
+      </metadata>
+      <children>
+        <element id="a5761e1f-7b4e-41af-a29e-b548fe03a7e0" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>refreshRequest</name>
+          <display>in : refreshRequest: RefreshRequestDto</display>
+          <typeReference id="cfe5ee58-2fca-41ff-90c7-f529865dd572">
+            <typeId>6b93d0bc-2d8a-4a75-bd44-56a1f6e6ed95</typeId>
+            <typeName>RefreshRequestDto</typeName>
+            <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+            <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+          </typeReference>
+          <parentFolderId>6d009d7c-aa00-4144-a1e5-e6f43af9ca32</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="71423788-1378-497a-b537-fc7f10502ae2" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>Register</name>
+      <display>Register(register: RegisterRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="4532487b-143f-4f73-863b-432e6fe9addf" />
+      <parentFolderId>2b6e33d9-e681-47b5-aa3d-becbd5779adf</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="register" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="register" />
+      </metadata>
+      <children>
+        <element id="08501686-6105-4b19-a198-58eab7c8e1ac" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>register</name>
+          <display>in : register: RegisterRequestDto</display>
+          <typeReference id="bf9b3622-a8d7-4a4a-be0d-947fe33a2c98">
+            <typeId>a53a36b8-3e05-4a4a-acec-97a0f638e131</typeId>
+            <typeName>RegisterRequestDto</typeName>
+            <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+            <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+          </typeReference>
+          <parentFolderId>71423788-1378-497a-b537-fc7f10502ae2</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="31291c18-d1d1-4c79-8323-b22a634a495f" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ResendConfirmationEmail</name>
+      <display>ResendConfirmationEmail(resendRequest: ResendConfirmationEmailRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="b6c80981-35c6-411f-b3e2-3048f06267df" />
+      <parentFolderId>2b6e33d9-e681-47b5-aa3d-becbd5779adf</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="resendConfirmationEmail" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="resend-confirmation-email" />
+      </metadata>
+      <children>
+        <element id="27893555-20c3-4bc5-ac55-19fa2ce4f07b" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resendRequest</name>
+          <display>in : resendRequest: ResendConfirmationEmailRequestDto</display>
+          <typeReference id="e3495399-645a-4581-9293-bc07e1e2d785">
+            <typeId>473ea045-e968-41a4-b5f7-b7c908f7daa0</typeId>
+            <typeName>ResendConfirmationEmailRequestDto</typeName>
+            <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+            <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+          </typeReference>
+          <parentFolderId>31291c18-d1d1-4c79-8323-b22a634a495f</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="4e599e6b-9595-4a26-811d-62cdc762a79d" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ResetPassword</name>
+      <display>ResetPassword(resetRequest: ResetPasswordRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="2f0d4ef7-2386-4d37-9f84-f263547e9cd9" />
+      <parentFolderId>2b6e33d9-e681-47b5-aa3d-becbd5779adf</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="resetPassword" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="reset-password" />
+      </metadata>
+      <children>
+        <element id="b575e311-d7f5-458a-88f2-59d7a12c1494" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resetRequest</name>
+          <display>in : resetRequest: ResetPasswordRequestDto</display>
+          <typeReference id="7c75ea1c-1982-4d59-8b52-04526a4bc2b5">
+            <typeId>899aa117-0bab-4cf9-844f-f5d8ba5fcdf1</typeId>
+            <typeName>ResetPasswordRequestDto</typeName>
+            <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+            <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+          </typeReference>
+          <parentFolderId>4e599e6b-9595-4a26-811d-62cdc762a79d</parentFolderId>
+          <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+          <packageName>AngularTemplateApp.Jwt.UI</packageName>
+        </element>
+      </children>
+    </element>
+  </children>
+</class>

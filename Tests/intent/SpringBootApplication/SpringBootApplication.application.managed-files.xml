@@ -2,15 +2,15 @@
 <managedFiles version="1" applicationId="7510940e-4d4d-49bf-8086-8353ca131d36">
   <file path="pom.xml" templateId="Intent.Java.Maven.PomFile" />
   <file path="src/main/java/com/AngularTest/JavaApplication/Application.java" templateId="Intent.Java.SpringBoot.Application" />
-  <file path="src/main/java/com/AngularTest/JavaApplication/application/models/Integration/CustomDTO.java" templateId="Intent.Java.Services.DataTransferModel" />
-  <file path="src/main/java/com/AngularTest/JavaApplication/application/rest/IntegrationController.java" templateId="Intent.Java.SpringBoot.RestController" />
+  <file path="src/main/java/com/AngularTest/JavaApplication/application/models/Integration/CustomDTO.java" templateId="Intent.Java.Services.DataTransferModel" elementId="8a8ddaae-5dfe-432d-bf46-745ff090904b" />
+  <file path="src/main/java/com/AngularTest/JavaApplication/application/rest/IntegrationController.java" templateId="Intent.Java.SpringBoot.RestController" elementId="424298e9-9be5-44c7-ae01-293ebd034e57" />
   <file path="src/main/java/com/AngularTest/JavaApplication/application/rest/JsonResponse.java" templateId="Intent.Java.SpringBoot.JsonResponse" />
   <file path="src/main/java/com/AngularTest/JavaApplication/application/rest/RestResponseEntityExceptionHandler.java" templateId="Intent.Java.SpringBoot.Validation.RestResponseEntityExceptionHandler" />
-  <file path="src/main/java/com/AngularTest/JavaApplication/application/services/IntegrationService.java" templateId="Intent.Java.Services.ServiceInterface" />
-  <file path="src/main/java/com/AngularTest/JavaApplication/application/services/impl/IntegrationServiceImpl.java" templateId="Intent.Java.Services.ServiceImplementation" />
+  <file path="src/main/java/com/AngularTest/JavaApplication/application/services/IntegrationService.java" templateId="Intent.Java.Services.ServiceInterface" elementId="424298e9-9be5-44c7-ae01-293ebd034e57" />
+  <file path="src/main/java/com/AngularTest/JavaApplication/application/services/impl/IntegrationServiceImpl.java" templateId="Intent.Java.Services.ServiceImplementation" elementId="424298e9-9be5-44c7-ae01-293ebd034e57" />
   <file path="src/main/java/com/AngularTest/JavaApplication/configuration/CorsConfig.java" templateId="Intent.Java.Spring.Cors.CorsConfig" />
   <file path="src/main/java/com/AngularTest/JavaApplication/configuration/ModelMapperBean.java" templateId="Intent.Java.ModelMapper.ModelMapperBean" />
-  <file path="src/main/java/com/AngularTest/JavaApplication/exceptions/Integration/TestException.java" templateId="Intent.Java.Services.ExceptionType" />
+  <file path="src/main/java/com/AngularTest/JavaApplication/exceptions/Integration/TestException.java" templateId="Intent.Java.Services.ExceptionType" elementId="bfdd167b-f418-4358-9c6c-291a2192fe04" />
   <file path="src/main/java/com/AngularTest/JavaApplication/intent/IntentCanAdd.java" templateId="Intent.Java.Weaving.Annotations.IntentCanAdd" />
   <file path="src/main/java/com/AngularTest/JavaApplication/intent/IntentCanRemove.java" templateId="Intent.Java.Weaving.Annotations.IntentCanRemove" />
   <file path="src/main/java/com/AngularTest/JavaApplication/intent/IntentCanUpdate.java" templateId="Intent.Java.Weaving.Annotations.IntentCanUpdate" />

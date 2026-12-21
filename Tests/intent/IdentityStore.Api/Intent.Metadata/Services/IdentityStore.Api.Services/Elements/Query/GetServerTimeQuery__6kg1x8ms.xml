@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="6716f65e-f289-45d3-8f2c-ac11bd7c3554" type="Query" typeId="e71b0662-e29d-4db2-868b-8a12464b25d0">
+  <comment>Unsecured endpoint: the server's UTC time.</comment>
+  <name>GetServerTimeQuery</name>
+  <display>GetServerTimeQuery: datetime</display>
+  <typeReference id="8076c6f7-e575-4a0a-abae-47ef9be6a2cc">
+    <typeId>a4107c29-7851-4121-9416-cf1236908f1e</typeId>
+    <typeName>datetime</typeName>
+    <typePackageName>Intent.Common.Types</typePackageName>
+    <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+  </typeReference>
+  <parentFolderId>147fefab-57a3-4e4a-b841-cb9c2ec1ec8f</parentFolderId>
+  <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+  <packageName>IdentityStore.Api.Services</packageName>
+  <traits>
+    <trait id="9e587d4d-f317-4ab8-9bbb-9394234d2a88" name="[Allow Comment]" />
+    <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+    <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+      <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+      <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+      <properties>
+        <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="GET" />
+        <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="api/public/time" />
+        <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+        <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+</class>

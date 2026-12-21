@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="81cd712a-86dd-4a5c-9852-993a15853603" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>RefreshRequestDto</name>
+  <display>RefreshRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>f1dfd75d-06eb-4d79-83ac-f34eea1b9106</parentFolderId>
+  <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+  <packageName>IdentityStore.Custom.Web.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="refresh-request" />
+  </metadata>
+  <children>
+    <element id="3790bdc9-8401-4d2a-8829-4530193a005c" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>refreshToken</name>
+      <display>refreshToken: string</display>
+      <typeReference id="f0ad0a60-f58d-4fd9-a30d-fb81ec690581">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>81cd712a-86dd-4a5c-9852-993a15853603</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+    </element>
+  </children>
+</class>

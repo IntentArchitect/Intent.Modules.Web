@@ -1,0 +1,31 @@
+<div class="identity-page">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Sign up</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="identity-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" />
+        </mat-form-field>
+        @if (serviceErrors.signUpError) {
+          <p class="error-message">{{ serviceErrors.signUpError }}</p>
+        }
+        @if (successMessage) {
+          <p>{{ successMessage }}</p>
+        }
+        <div class="button-row">
+          <button mat-flat-button color="primary" type="submit" [disabled]="isLoading">Sign up</button>
+        </div>
+      </form>
+      <div class="button-row">
+        <button mat-button type="button" (click)="navigateToSignInPage()">Already have an account? Sign in</button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

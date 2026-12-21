@@ -1,0 +1,20 @@
+<div class="home-container">
+  <div class="content-wrapper">
+    <h1 class="page-title">IdentityStore</h1>
+    @if (auth.user(); as user) {
+      <p class="description" data-testid="greeting">Signed in as {{ user.name }}</p>
+    } @else {
+      <p class="description" data-testid="greeting">You are signed out.</p>
+    }
+    <div class="info-display">
+      @if (serverTime) {
+        <p data-testid="server-time">Server time: {{ serverTime | date: 'medium' : 'UTC' }} UTC</p>
+      }
+      @if (serviceErrors.loadServerTimeError) {
+        <p data-testid="server-time-error">{{ serviceErrors.loadServerTimeError }}</p>
+      }
+      <p><a routerLink="/notes" data-testid="link-notes">My notes</a></p>
+      <p *appHasRole="['Admin']"><a routerLink="/admin/notes" data-testid="link-admin">All notes (Admin)</a></p>
+    </div>
+  </div>
+</div>

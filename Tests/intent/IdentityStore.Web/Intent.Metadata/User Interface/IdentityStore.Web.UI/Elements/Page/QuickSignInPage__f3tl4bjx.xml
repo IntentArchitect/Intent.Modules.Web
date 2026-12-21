@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4764e2bd-b307-456e-a8f5-8a32635fa1bd" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Public alternative sign-in form that calls the backend's IdentityService.Login directly (not the IdentityApi Proxy), then starts the session with AuthService.startSession and returns home.</comment>
+  <name>QuickSignInPage</name>
+  <display>QuickSignInPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>4cfd0dd4-3073-43cd-bd01-494d3edb32e6</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/tools/quick-sign-in" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Quick sign-in" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="2ec80bdc-8118-4731-8294-660bf74bf9aa" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="80bbea45-4994-414e-9636-cabd8bb17daf" />
+      <parentFolderId>4764e2bd-b307-456e-a8f5-8a32635fa1bd</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="16b0a5af-07f0-407d-be6c-39e04d8c22d7" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Signs in through IdentityService.Login and starts the session.</comment>
+      <name>signIn</name>
+      <display>signIn(email: string, password: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="4aaf0a71-46e1-40be-b27c-09fbe2e3b2e7" />
+      <parentFolderId>4764e2bd-b307-456e-a8f5-8a32635fa1bd</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="36670400-6925-4137-816c-9a6b08bb5b32" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>email</name>
+          <display>in : email: string</display>
+          <typeReference id="8562fe65-9e95-4739-9f0d-1a366af852df">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>16b0a5af-07f0-407d-be6c-39e04d8c22d7</parentFolderId>
+          <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+          <packageName>IdentityStore.Web.UI</packageName>
+        </element>
+        <element id="a7d09420-036e-4200-a7f0-40b1d1644cab" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>password</name>
+          <display>in : password: string</display>
+          <typeReference id="484bbb62-5b6f-4a08-b394-ee3f369724bc">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>16b0a5af-07f0-407d-be6c-39e04d8c22d7</parentFolderId>
+          <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+          <packageName>IdentityStore.Web.UI</packageName>
+        </element>
+        <association id="dbd975ff-8442-4481-a993-40966df78e89">
+          <sourceEnd id="66d2b477-6173-4d36-a037-d1d3b49bd744" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: signIn</display>
+            <typeReference id="c7daf722-74c4-4a59-9a2a-c82107841457">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="dbd975ff-8442-4481-a993-40966df78e89" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>Login</name>
+            <display>[call] IdentityService.Login(login: LoginRequestDto, useCookies: bool?, useSessionCookies: bool?): AccessTokenResponseDto</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="44efd78a-9103-4045-8476-b27238676241">
+              <typeId>49c17c36-09e5-4813-adcb-1daf1162d1ad</typeId>
+              <typeName>Login</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

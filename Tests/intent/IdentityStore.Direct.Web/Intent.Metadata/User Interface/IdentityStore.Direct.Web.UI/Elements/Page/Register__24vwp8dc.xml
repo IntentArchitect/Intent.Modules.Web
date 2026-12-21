@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="e1ce351f-f699-415d-bdbe-949fb8d92750" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>Register</name>
+  <display>Register</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>ec23e1f8-e487-40e0-b525-07889e0022bd</parentFolderId>
+  <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+  <packageName>IdentityStore.Direct.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/account/register" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Register" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <metadata>
+    <entry key="angular-auth-page-id" value="jwt-register" />
+  </metadata>
+  <children>
+    <association id="76f775e7-b36c-40c1-8f74-f158eb5f44dd">
+      <sourceEnd id="ec880305-eeb7-4491-9b44-53b1c7866cea" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: Register</display>
+        <typeReference id="ab56dacc-a28a-495f-8666-d4579c7a2bb9">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="76f775e7-b36c-40c1-8f74-f158eb5f44dd" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>Register</name>
+        <display>[call] IdentityService.Register(register: RegisterRequestDto): void</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="a2d4f6b8-8517-46cc-ad70-9dee2fa6abd5">
+          <typeId>9fe6d518-ec52-45a3-bdf7-a825230f2d93</typeId>
+          <typeName>Register</typeName>
+          <typePackageName>IdentityStore.Api.Services</typePackageName>
+          <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
+    <element id="99e3a132-42f7-4963-8df0-f184a79116c0" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="bca0e89d-20f2-477a-8ed6-8b849ead22cd" />
+      <parentFolderId>e1ce351f-f699-415d-bdbe-949fb8d92750</parentFolderId>
+      <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+      <packageName>IdentityStore.Direct.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+  </children>
+</class>

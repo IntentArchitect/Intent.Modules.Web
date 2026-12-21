@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c71d3910-2281-4ddf-83b0-f6abd763ca51" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>src</name>
+  <display>src</display>
+  <parentFolderId>685cb419-1d97-4457-87b1-3fcc67e5f44b</parentFolderId>
+  <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+  <packageName>IdentityStore.Upgrade.Web</packageName>
+  <children>
+    <element id="6d656044-738d-40e8-9cf4-3e763cbcf4ef" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.IndexHtmlTemplate</name>
+      <display>Intent.Angular.Core.IndexHtmlTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>c71d3910-2281-4ddf-83b0-f6abd763ca51</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="b23946a7-c9c0-4952-b490-f343ebac510c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.Main</name>
+      <display>Intent.Angular.Core.Main</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>c71d3910-2281-4ddf-83b0-f6abd763ca51</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="3e3ef290-abc6-42d7-addb-457a583345ac" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.StylesDotScssFileTemplate</name>
+      <display>Intent.Angular.Core.StylesDotScssFileTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>c71d3910-2281-4ddf-83b0-f6abd763ca51</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="fe089a0c-8a36-4128-bac5-ee912ec0bd54" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.ThemeDotScssFileTemplate</name>
+      <display>Intent.Angular.Core.ThemeDotScssFileTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>c71d3910-2281-4ddf-83b0-f6abd763ca51</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

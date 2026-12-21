@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5e53b714-2198-4405-907f-8f82aa8f227c" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>ExamplePage</name>
+  <display>ExamplePage</display>
+  <externalReference>ca58167b-0c67-4fe1-ba0b-06dbbbc20aa1</externalReference>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>e37abeec-0b51-4399-86be-04a0525d5d7c</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/example-page/{Title}" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="92728749-3952-4174-a983-6840664cc249" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>Title</name>
+      <display>Title: string</display>
+      <externalReference>17d84751-ea5e-4a83-8fcf-d048d93e4716</externalReference>
+      <typeReference id="5ba8b90d-8380-4f68-afb1-f6d63f11042e">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>5e53b714-2198-4405-907f-8f82aa8f227c</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="f324c4ea-bac2-450d-b1b1-cc7f09ca3472" name="[Route Parameter]">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="6fad210a-0ab0-4a24-90fe-b6ccc83ed742" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <externalReference>c71fd35e-cab1-4db4-a9a9-b8c101900b75</externalReference>
+      <typeReference id="b129f508-6e36-4194-a14d-c31fbb64787a" />
+      <parentFolderId>5e53b714-2198-4405-907f-8f82aa8f227c</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+  </children>
+</class>

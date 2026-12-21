@@ -1,0 +1,17 @@
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: auto;
+}
+
+.tools-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: $spacing-lg;
+}
+
+mat-form-field {
+  width: 100%;
+}

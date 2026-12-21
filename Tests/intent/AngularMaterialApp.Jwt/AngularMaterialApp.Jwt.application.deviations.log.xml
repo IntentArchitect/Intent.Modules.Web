@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <deviationsLog>
   <files />
+  <customFiles>
+    <customFile>
+      <path>Tests/AngularMaterialApp.Jwt/package-lock.json</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:32:57.8584422Z</approvedAt>
+    </customFile>
+  </customFiles>
 </deviationsLog>

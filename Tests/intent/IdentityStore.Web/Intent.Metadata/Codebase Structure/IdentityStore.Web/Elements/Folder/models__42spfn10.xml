@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f48c2e3b-85ff-4a87-8899-d83f8a62a4fa" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>models</name>
+  <display>models</display>
+  <parentFolderId>18ca986e-0af1-4b4a-b6da-8992738046e8</parentFolderId>
+  <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+  <packageName>IdentityStore.Web</packageName>
+  <children>
+    <element id="3abe72ad-a6af-4fc5-a6d0-f3174072ea69" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.ApiRequestError</name>
+      <display>Intent.Angular.HttpClients.ApiRequestError</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>f48c2e3b-85ff-4a87-8899-d83f8a62a4fa</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="42263224-b500-49cb-b623-a06c213b15fa" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.DtoContract</name>
+      <display>Intent.Angular.HttpClients.DtoContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>f48c2e3b-85ff-4a87-8899-d83f8a62a4fa</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="c1db40a3-6d81-4326-96fd-111f7550fc6d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.EnumContract</name>
+      <display>Intent.Angular.HttpClients.EnumContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>f48c2e3b-85ff-4a87-8899-d83f8a62a4fa</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="53459796-06a7-4b9d-b525-175563bf583c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.FileDownload</name>
+      <display>Intent.Angular.HttpClients.FileDownload</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>f48c2e3b-85ff-4a87-8899-d83f8a62a4fa</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="9a3111d1-3574-40a8-bdb3-458e0ac9545d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.JsonResponse</name>
+      <display>Intent.Angular.HttpClients.JsonResponse</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>f48c2e3b-85ff-4a87-8899-d83f8a62a4fa</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="a357a874-cb73-4d83-a959-0fd07b8622cb" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.PagedResult</name>
+      <display>Intent.Angular.HttpClients.PagedResult</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>f48c2e3b-85ff-4a87-8899-d83f8a62a4fa</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

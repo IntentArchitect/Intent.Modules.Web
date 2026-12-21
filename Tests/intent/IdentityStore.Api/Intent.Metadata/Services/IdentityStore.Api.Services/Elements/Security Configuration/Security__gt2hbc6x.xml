@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="883546d6-6a84-4e22-a744-d9608eff29a2" type="Security Configuration" typeId="35a8b318-fd7e-40ec-b3b7-dd79cf26524a">
+  <name>Security</name>
+  <display>Security</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>1952b656-f578-4af6-9d25-08efc685f337</parentFolderId>
+  <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+  <packageName>IdentityStore.Api.Services</packageName>
+</class>

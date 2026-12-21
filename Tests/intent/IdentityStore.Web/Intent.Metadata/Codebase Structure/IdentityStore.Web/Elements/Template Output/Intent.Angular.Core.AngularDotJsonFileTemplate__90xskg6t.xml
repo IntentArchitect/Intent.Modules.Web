@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="48e3a782-00c2-44cd-a75b-dab9649be496" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+  <name>Intent.Angular.Core.AngularDotJsonFileTemplate</name>
+  <display>Intent.Angular.Core.AngularDotJsonFileTemplate</display>
+  <externalReference>Intent.Angular</externalReference>
+  <parentFolderId>15a6d032-4d33-463e-a48a-fedcb9693300</parentFolderId>
+  <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+  <packageName>IdentityStore.Web</packageName>
+  <metadata>
+    <entry key="status" value="assigned" />
+  </metadata>
+</class>

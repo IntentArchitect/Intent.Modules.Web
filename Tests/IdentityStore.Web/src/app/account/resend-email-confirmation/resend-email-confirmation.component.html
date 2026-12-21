@@ -1,0 +1,27 @@
+<mat-card class="account-page">
+  <mat-card-header>
+    <mat-card-title>Resend email confirmation</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="account-intro">Enter your email and we'll send the confirmation link again.</p>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <mat-form-field appearance="outline" class="account-field">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="username" />
+        @if (form.controls.email.invalid) {
+          <mat-error>Enter a valid email address.</mat-error>
+        }
+      </mat-form-field>
+      @if (errorMessage) {
+        <p class="account-error" role="alert">{{ errorMessage }}</p>
+      }
+      @if (successMessage) {
+        <p class="account-success" role="status">{{ successMessage }}</p>
+      }
+      <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">Resend</button>
+    </form>
+  </mat-card-content>
+  <mat-card-actions class="account-links">
+    <a mat-button routerLink="/account/login">Back to sign in</a>
+  </mat-card-actions>
+</mat-card>

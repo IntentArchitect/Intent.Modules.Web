@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="62c122e7-761a-442b-8862-8b803f99ee47" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Models</name>
+  <display>Models</display>
+  <parentFolderId>e5d7050c-6bfb-4f8b-b9ac-1728f2238647</parentFolderId>
+  <packageId>ac1a09d2-0083-4fa1-a1d5-fde80632101f</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="23d0388b-118c-4c1c-ab55-d10b9ff7d2f4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Application.Identity.ResultModel</name>
+      <display>Intent.Application.Identity.ResultModel</display>
+      <externalReference>Intent.Application.Identity</externalReference>
+      <parentFolderId>62c122e7-761a-442b-8862-8b803f99ee47</parentFolderId>
+      <packageId>ac1a09d2-0083-4fa1-a1d5-fde80632101f</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

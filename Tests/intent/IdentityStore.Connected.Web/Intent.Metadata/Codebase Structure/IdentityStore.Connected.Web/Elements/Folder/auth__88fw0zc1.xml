@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="a22cb277-bd00-44a2-9a07-e1283f7596c8" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>auth</name>
+  <display>auth</display>
+  <parentFolderId>a44cb7cb-5ae8-41c7-a61b-ba499d0d6230</parentFolderId>
+  <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+  <packageName>IdentityStore.Connected.Web</packageName>
+  <children>
+    <element id="56e8eec4-7bf3-4eb1-8668-0a11812b1c5d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthConfig</name>
+      <display>Intent.Angular.Authentication.AuthConfig</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>a22cb277-bd00-44a2-9a07-e1283f7596c8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="c3898eef-cf64-417b-87bd-cefa0bdfae2c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthGuard</name>
+      <display>Intent.Angular.Authentication.AuthGuard</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>a22cb277-bd00-44a2-9a07-e1283f7596c8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="ba0b6446-d5e9-43e7-8a26-fc49e3d9a1fb" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthInterceptor</name>
+      <display>Intent.Angular.Authentication.AuthInterceptor</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>a22cb277-bd00-44a2-9a07-e1283f7596c8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="47d5cf05-92bc-46f2-9389-71cd65c927ac" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthService</name>
+      <display>Intent.Angular.Authentication.AuthService</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>a22cb277-bd00-44a2-9a07-e1283f7596c8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="ebae227a-3138-4e50-96d4-687edb3b3334" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.HasRoleDirective</name>
+      <display>Intent.Angular.Authentication.HasRoleDirective</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>a22cb277-bd00-44a2-9a07-e1283f7596c8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="7b9c78ca-3bc1-46de-b4d8-4dad84efb671" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.JwtTokenStore</name>
+      <display>Intent.Angular.Authentication.JwtTokenStore</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>a22cb277-bd00-44a2-9a07-e1283f7596c8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

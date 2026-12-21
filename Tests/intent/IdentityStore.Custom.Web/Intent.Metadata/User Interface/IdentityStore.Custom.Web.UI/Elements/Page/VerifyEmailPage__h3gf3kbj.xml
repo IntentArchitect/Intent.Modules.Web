@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="0792a7da-e7b6-4eb1-8469-907b2be84a6a" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Hand-modelled page that confirms the email from the userId and code query parameters (IdentityApi.ConfirmEmail) and can resend the confirmation (IdentityApi.ResendConfirmationEmail).</comment>
+  <name>VerifyEmailPage</name>
+  <display>VerifyEmailPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>bd665463-c8ad-4a3a-967b-5aaefc47aee6</parentFolderId>
+  <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+  <packageName>IdentityStore.Custom.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/verify-email" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Verify email" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="373f5111-9f27-4a3e-a2db-8da559f77e53" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="c3044f4a-1719-4f8d-8bf8-2a43d0896f09" />
+      <parentFolderId>0792a7da-e7b6-4eb1-8469-907b2be84a6a</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="f136a273-ee57-47c8-befb-4069566a5ab9" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Confirms the email through IdentityApi.ConfirmEmail.</comment>
+      <name>confirm</name>
+      <display>confirm(userId: string, code: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="ab83320a-c3b1-4aa1-8aa4-716654b0e7d9" />
+      <parentFolderId>0792a7da-e7b6-4eb1-8469-907b2be84a6a</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="dc9d90ab-dcd6-4778-a5e3-83283b32cd4a" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>userId</name>
+          <display>in : userId: string</display>
+          <typeReference id="e367ff22-f4db-42f6-bc94-b3e0034041b0">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>f136a273-ee57-47c8-befb-4069566a5ab9</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <element id="fc873465-5a2f-4a02-8b17-837aa69bfad5" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>code</name>
+          <display>in : code: string</display>
+          <typeReference id="90c53b70-24ea-46aa-9eb5-f3cdb44396de">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>f136a273-ee57-47c8-befb-4069566a5ab9</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <association id="5bb74b1e-fe50-41a9-9a41-45254f21f14b">
+          <sourceEnd id="e152fd6e-d07e-4881-93c6-9d3608f2a8a2" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: confirm</display>
+            <typeReference id="bdfd5ab2-41b9-4ca9-8d0f-5daea1c3e3eb">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="5bb74b1e-fe50-41a9-9a41-45254f21f14b" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ConfirmEmail</name>
+            <display>[call] IdentityApi.ConfirmEmail(userId: string, code: string, changedEmail: string?): string</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="1a888e43-9c94-4444-9575-9a7676195123">
+              <typeId>17794056-6eee-4c14-b8a9-526c9c4c8896</typeId>
+              <typeName>ConfirmEmail</typeName>
+              <typePackageName>IdentityStore.Custom.Web.UI</typePackageName>
+              <typePackageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="5de1208f-c4f0-4eb9-bef3-1fc153470116" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Resends the confirmation through IdentityApi.ResendConfirmationEmail.</comment>
+      <name>resend</name>
+      <display>resend(email: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="65fa4e8b-6585-4568-b9ec-566adff7f40b" />
+      <parentFolderId>0792a7da-e7b6-4eb1-8469-907b2be84a6a</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="b24eb19e-db67-4826-ad6e-50912431ae00" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>email</name>
+          <display>in : email: string</display>
+          <typeReference id="c13d349b-d749-476a-9063-439be2139c43">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>5de1208f-c4f0-4eb9-bef3-1fc153470116</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <association id="46c87e5e-0c1d-45b7-8572-07dc6d96878b">
+          <sourceEnd id="f840c141-37bf-4457-9859-ca06e9c0963b" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: resend</display>
+            <typeReference id="08b96e90-2461-4c56-b95a-12c2dbeb4da7">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="46c87e5e-0c1d-45b7-8572-07dc6d96878b" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ResendConfirmationEmail</name>
+            <display>[call] IdentityApi.ResendConfirmationEmail(resendRequest: ResendConfirmationEmailRequestDto): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="ee690eec-d4f3-4e0d-b25a-b516101ebfa3">
+              <typeId>f2531550-dce5-4ae5-873a-2c9ff05708bb</typeId>
+              <typeName>ResendConfirmationEmail</typeName>
+              <typePackageName>IdentityStore.Custom.Web.UI</typePackageName>
+              <typePackageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

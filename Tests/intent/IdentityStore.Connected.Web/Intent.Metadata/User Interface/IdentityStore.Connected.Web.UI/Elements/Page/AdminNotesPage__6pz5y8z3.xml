@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4e351261-be17-42ae-91b1-685edb24a25f" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Lists every user's notes with their owner (GetAllNotesQuery, which the API restricts to the Admin role). Only users in the Admin role can open it; other signed-in users are sent to the Access Denied page.</comment>
+  <name>AdminNotesPage</name>
+  <display>AdminNotesPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>43e66662-554e-4e5e-acf8-c010fc936ab4</parentFolderId>
+  <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+  <packageName>IdentityStore.Connected.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/admin/notes" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="All notes" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="012f5173-6419-4006-a9a8-ab5c20b8a42e" name="Secured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" value="Admin" />
+        <property name="f7079953-a05f-4ca6-b51a-40f160460003" display="Policy" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="bd370b0f-cd0b-4ce0-a844-243ed54baa85" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="9f19f2e7-be44-44c1-bee3-79af35c8611d" />
+      <parentFolderId>4e351261-be17-42ae-91b1-685edb24a25f</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="0d903592-ace9-4ae7-b24b-d3d7976ff79c" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Loads every user's notes from GetAllNotesQuery into the page's list.</comment>
+      <name>loadNotes</name>
+      <display>loadNotes(): void</display>
+      <typeReference id="9699f95b-215b-4b8c-aac6-fc9d352e90dd" />
+      <parentFolderId>4e351261-be17-42ae-91b1-685edb24a25f</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="c2601be7-7531-4a76-a5de-db264388fe7d">
+          <sourceEnd id="92b46561-70cb-43df-946d-fc591ddfab62" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadNotes</display>
+            <typeReference id="fd675ba1-c1c4-48b3-8c49-c028283ecedf">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="c2601be7-7531-4a76-a5de-db264388fe7d" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetAllNotesQuery</name>
+            <display>[call] Notes.GetAllNotesQuery: NoteDto[*]</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="7d7a63c3-b48e-4947-8a1a-ef9d3fd75b8f">
+              <typeId>38791e2d-5237-4ad3-a9a2-fb8fb3b0ee5f</typeId>
+              <typeName>GetAllNotesQuery</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

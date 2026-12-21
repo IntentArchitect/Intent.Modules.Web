@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="3ceebaf3-5cf6-4fbc-a2e6-6a9be532c2bc" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>RegisterRequestDto</name>
+  <display>RegisterRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>6ffa8148-08fe-4fe9-a251-1d85c2145cb3</parentFolderId>
+  <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+  <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="register-request" />
+  </metadata>
+  <children>
+    <element id="9a0c0a40-650f-4ee9-a5db-10e4405984fc" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>email</name>
+      <display>email: string</display>
+      <typeReference id="6b78f092-678e-4f17-a602-e5aea7c1c3f8">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>3ceebaf3-5cf6-4fbc-a2e6-6a9be532c2bc</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+    </element>
+    <element id="445f1dc3-f39f-4c6d-8141-753e6fe1f7db" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>password</name>
+      <display>password: string</display>
+      <typeReference id="ae660e96-58f1-4e17-84a5-d55b3871ac7d">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>3ceebaf3-5cf6-4fbc-a2e6-6a9be532c2bc</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+    </element>
+  </children>
+</class>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="82b95330-3f58-4a05-b340-05cc839e16ce" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>AccessTokenResponseDto</name>
+  <display>AccessTokenResponseDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>6ffa8148-08fe-4fe9-a251-1d85c2145cb3</parentFolderId>
+  <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+  <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="access-token-response" />
+  </metadata>
+  <children>
+    <element id="58169dab-0c5b-4135-b763-0b66c35055a0" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>tokenType</name>
+      <display>tokenType: string</display>
+      <typeReference id="b7e2658a-584f-4c4a-83e5-44cb95a3b0c5">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>82b95330-3f58-4a05-b340-05cc839e16ce</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+    </element>
+    <element id="843b9c4d-6461-4a77-97ef-1796bb8876c6" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>accessToken</name>
+      <display>accessToken: string</display>
+      <typeReference id="7e84895d-daf0-47a2-921b-481c858d49fe">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>82b95330-3f58-4a05-b340-05cc839e16ce</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+    </element>
+    <element id="eb038e9c-a6c2-47a2-ad32-c68ae11b3e6b" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>expiresIn</name>
+      <display>expiresIn: long</display>
+      <typeReference id="70994990-d006-41b1-be20-f6809679e6a6">
+        <typeId>33013006-E404-48C2-AC46-24EF5A5774FD</typeId>
+        <typeName>long</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>82b95330-3f58-4a05-b340-05cc839e16ce</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+    </element>
+    <element id="800275d1-1daf-4f33-b47a-7213424e094d" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>refreshToken</name>
+      <display>refreshToken: string</display>
+      <typeReference id="dd6e1080-f035-4c44-a603-bdb1a1f211ed">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>82b95330-3f58-4a05-b340-05cc839e16ce</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+    </element>
+  </children>
+</class>

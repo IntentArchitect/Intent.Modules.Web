@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="dd01ea1e-d21d-4360-b019-f70aaa32a653" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Layout</name>
+  <display>Layout</display>
+  <externalReference>c8a397ff-98e6-4179-9e81-632e74d7b303</externalReference>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>63e9ee63-919e-43ec-ac60-e8e271264843</parentFolderId>
+  <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+  <packageName>IdentityStore.Direct.Web.UI</packageName>
+</class>

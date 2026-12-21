@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4cfd0dd4-3073-43cd-bd01-494d3edb32e6" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Tools</name>
+  <display>Tools</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+</class>

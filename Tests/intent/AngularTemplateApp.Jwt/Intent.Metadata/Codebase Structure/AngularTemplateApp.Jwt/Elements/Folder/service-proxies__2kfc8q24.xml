@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5bfe1225-cdd5-4ebf-9171-8c2052abe425" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>service-proxies</name>
+  <display>service-proxies</display>
+  <parentFolderId>55fe2552-d45f-4e4a-a280-89134a963a08</parentFolderId>
+  <packageId>58339cdd-32cd-4fb3-a912-1df272fc5cd0</packageId>
+  <packageName>AngularTemplateApp.Jwt</packageName>
+  <children>
+    <element id="98db7062-59ba-46f3-9541-90b7ed74a6ae" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.HttpServiceProxy</name>
+      <display>Intent.Angular.HttpClients.HttpServiceProxy</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>5bfe1225-cdd5-4ebf-9171-8c2052abe425</parentFolderId>
+      <packageId>58339cdd-32cd-4fb3-a912-1df272fc5cd0</packageId>
+      <packageName>AngularTemplateApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

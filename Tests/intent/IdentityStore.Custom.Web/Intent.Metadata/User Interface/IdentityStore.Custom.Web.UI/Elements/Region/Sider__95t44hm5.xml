@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="b638ef84-6671-437e-a0c5-341a100456bc" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <comment>The main menu: one entry per Navigation from this Layout to a Page.</comment>
+  <name>Sider</name>
+  <display>Sider</display>
+  <externalReference>bbe16812-cca3-46c2-a832-37c18a28ca79</externalReference>
+  <order>1</order>
+  <parentFolderId>9d99c525-f970-4248-b44c-dd324c4291ee</parentFolderId>
+  <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+  <packageName>IdentityStore.Custom.Web.UI</packageName>
+</class>

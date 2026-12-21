@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5a05e6f1-bd6e-4af6-bcb7-9008fa7a4411" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Hand-modelled recovery page: sends a reset code (IdentityApi.ForgotPassword) and resets the password with the code (IdentityApi.ResetPassword). Reads email and code from the query string when present.</comment>
+  <name>RecoverPage</name>
+  <display>RecoverPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>bd665463-c8ad-4a3a-967b-5aaefc47aee6</parentFolderId>
+  <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+  <packageName>IdentityStore.Custom.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/recover" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Recover account" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="d0ec3be6-0bc7-46fa-9458-8e46410520dd" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="c87d30f6-5a35-40a2-97b0-f891ad048911" />
+      <parentFolderId>5a05e6f1-bd6e-4af6-bcb7-9008fa7a4411</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="9ef3d44f-945e-44f1-b694-fa3513bb3863" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Sends a reset code through IdentityApi.ForgotPassword.</comment>
+      <name>sendCode</name>
+      <display>sendCode(email: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="88dbd6a4-891f-4a06-8ba9-bd010b996702" />
+      <parentFolderId>5a05e6f1-bd6e-4af6-bcb7-9008fa7a4411</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="503cccab-3323-413a-b3c7-06d188ba87ce" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>email</name>
+          <display>in : email: string</display>
+          <typeReference id="7bc13db2-d95c-4322-b31a-774b8cb01c5a">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>9ef3d44f-945e-44f1-b694-fa3513bb3863</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <association id="470152db-b92f-454c-acc3-41aadc624629">
+          <sourceEnd id="f86d8f6d-6e08-4195-aec9-19b49e93064b" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: sendCode</display>
+            <typeReference id="5063d683-e5c6-4671-8118-b9e3947be204">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="470152db-b92f-454c-acc3-41aadc624629" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ForgotPassword</name>
+            <display>[call] IdentityApi.ForgotPassword(resetRequest: ForgotPasswordRequestDto): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="a1f8b049-0ba8-4da8-888b-597b9e35b7f6">
+              <typeId>c37f65ca-ef39-4103-bc05-051eb95d7a42</typeId>
+              <typeName>ForgotPassword</typeName>
+              <typePackageName>IdentityStore.Custom.Web.UI</typePackageName>
+              <typePackageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="4ddea9a5-ba85-4f14-8738-63c7e9435712" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Resets the password through IdentityApi.ResetPassword.</comment>
+      <name>resetPassword</name>
+      <display>resetPassword(email: string, code: string, newPassword: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="23c7683a-210e-4c8f-9d08-21711ec6b808" />
+      <parentFolderId>5a05e6f1-bd6e-4af6-bcb7-9008fa7a4411</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="908efbed-a6be-4e7d-8ce0-37553ecdf0dd" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>email</name>
+          <display>in : email: string</display>
+          <typeReference id="90814f21-ce69-4ad2-8102-879d36c90896">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>4ddea9a5-ba85-4f14-8738-63c7e9435712</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <element id="5e93c026-6646-484a-9039-801f206cdffe" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>code</name>
+          <display>in : code: string</display>
+          <typeReference id="5cbfb604-7cc9-442f-86a3-51a049d987cf">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>4ddea9a5-ba85-4f14-8738-63c7e9435712</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <element id="10a81da1-6bc3-4ebb-80e5-0cb3ec3bf377" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>newPassword</name>
+          <display>in : newPassword: string</display>
+          <typeReference id="6a6db456-7927-4050-bfce-e6eedd4db2ad">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>4ddea9a5-ba85-4f14-8738-63c7e9435712</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <association id="1701a211-e553-4418-92a0-009bbd8ac5fc">
+          <sourceEnd id="eb2e4c94-27c8-4bb5-90ee-342790472106" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: resetPassword</display>
+            <typeReference id="d8022e38-028c-40c7-aae3-8ebd8e3f04d4">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="1701a211-e553-4418-92a0-009bbd8ac5fc" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ResetPassword</name>
+            <display>[call] IdentityApi.ResetPassword(resetRequest: ResetPasswordRequestDto): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="32d283e5-ca11-429d-8cf4-8cfb9367f1bf">
+              <typeId>215c4a21-72c5-48b9-9480-4e25df5a2ba0</typeId>
+              <typeName>ResetPassword</typeName>
+              <typePackageName>IdentityStore.Custom.Web.UI</typePackageName>
+              <typePackageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

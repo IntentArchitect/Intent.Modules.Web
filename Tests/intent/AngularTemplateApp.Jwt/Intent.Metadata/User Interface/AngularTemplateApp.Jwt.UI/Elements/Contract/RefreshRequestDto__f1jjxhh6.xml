@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="6b93d0bc-2d8a-4a75-bd44-56a1f6e6ed95" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>RefreshRequestDto</name>
+  <display>RefreshRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>ef7a118a-1d87-4684-871f-2ee15dacc77b</parentFolderId>
+  <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+  <packageName>AngularTemplateApp.Jwt.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="refresh-request" />
+  </metadata>
+  <children>
+    <element id="dadd5981-b040-43cc-acfd-44bf71a79dc6" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>refreshToken</name>
+      <display>refreshToken: string</display>
+      <typeReference id="0d094097-71d2-43a2-9d07-eae217d59a71">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>6b93d0bc-2d8a-4a75-bd44-56a1f6e6ed95</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+    </element>
+  </children>
+</class>

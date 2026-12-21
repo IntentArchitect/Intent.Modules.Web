@@ -3,13 +3,8 @@
 // interface for all environment configuration
 // @IntentMerge()
 export interface AppEnvironment {
-  auth: AuthEnvironmentConfig;
+  identityApiConfig: IdentityApiConfig;
   dotNetBackEndServiceServiceConfig: DotNetBackEndServiceServiceConfig;
-}
-
-// sign-in against an ASP.NET Core Identity API (MapIdentityApi)
-export interface AuthEnvironmentConfig {
-  apiBaseUrl: string;
 }
 
 // base config for http service proxies
@@ -24,6 +19,16 @@ export interface ServiceOverride {
   baseUrl?: string;
   retries?: number;
   timeoutMs?: number;
+}
+
+// optional overrides for IdentityApi
+export interface IdentityApiServicesConfig {
+  identityApi?: ServiceOverride;
+}
+
+// specific configuration for IdentityApi
+export interface IdentityApiConfig extends HttpConfig {
+  services?: IdentityApiServicesConfig;
 }
 
 // optional overrides for DotNetBackEndServiceService

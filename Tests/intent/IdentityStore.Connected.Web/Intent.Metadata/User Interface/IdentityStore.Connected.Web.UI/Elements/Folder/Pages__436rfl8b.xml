@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="14e8603b-2ea0-4edd-9e4e-d3d1126a1aa5" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Pages</name>
+  <display>Pages</display>
+  <externalReference>b7b548eb-a3b3-44a2-910f-bb0b7de52667</externalReference>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</parentFolderId>
+  <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+  <packageName>IdentityStore.Connected.Web.UI</packageName>
+</class>

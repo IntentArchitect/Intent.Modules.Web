@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="175989b4-ba3d-4e0f-8fb0-d3a494c71d06" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>theme</name>
+  <display>theme</display>
+  <parentFolderId>c4385615-1c8b-4d01-8aec-977086ca57c7</parentFolderId>
+  <packageId>1bdbd691-1a53-4299-bcc2-7e2dba05ac7c</packageId>
+  <packageName>IdentityStore.Direct.Web</packageName>
+  <children>
+    <element id="13230fe5-017a-4562-aba9-2561ba93fc03" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.ThemeService</name>
+      <display>Intent.Angular.Core.ThemeService</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>175989b4-ba3d-4e0f-8fb0-d3a494c71d06</parentFolderId>
+      <packageId>1bdbd691-1a53-4299-bcc2-7e2dba05ac7c</packageId>
+      <packageName>IdentityStore.Direct.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

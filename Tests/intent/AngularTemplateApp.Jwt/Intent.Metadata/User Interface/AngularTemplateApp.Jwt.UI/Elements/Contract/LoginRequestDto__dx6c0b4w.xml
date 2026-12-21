@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="3259cbba-fc0b-419d-bac1-03d689150025" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>LoginRequestDto</name>
+  <display>LoginRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>ef7a118a-1d87-4684-871f-2ee15dacc77b</parentFolderId>
+  <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+  <packageName>AngularTemplateApp.Jwt.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="login-request" />
+  </metadata>
+  <children>
+    <element id="2af257f9-641b-438a-aa52-6533d7d12163" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>email</name>
+      <display>email: string</display>
+      <typeReference id="34f4ca3d-7cee-42a5-817d-106e1c7b867d">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>3259cbba-fc0b-419d-bac1-03d689150025</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+    </element>
+    <element id="8fbb249b-bfa9-4535-ac45-d0b51a4fccd0" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>password</name>
+      <display>password: string</display>
+      <typeReference id="76a9e5cd-0ade-4146-ba1b-3803db4826bd">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>3259cbba-fc0b-419d-bac1-03d689150025</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+    </element>
+    <element id="1a59e3e8-6213-49ce-934c-b16bb881273a" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>twoFactorCode</name>
+      <display>twoFactorCode: string?</display>
+      <typeReference id="d7e81e42-241f-4c26-908b-5c0246a27d45">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>3259cbba-fc0b-419d-bac1-03d689150025</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+    </element>
+    <element id="397905be-b7fb-46ab-83d5-2cdc14ecc576" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>twoFactorRecoveryCode</name>
+      <display>twoFactorRecoveryCode: string?</display>
+      <typeReference id="959ac1a3-58cb-4a92-872e-f2ae9daa079e">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>3259cbba-fc0b-419d-bac1-03d689150025</parentFolderId>
+      <packageId>c29bece2-df41-415e-adcb-aacc09dd8612</packageId>
+      <packageName>AngularTemplateApp.Jwt.UI</packageName>
+    </element>
+  </children>
+</class>

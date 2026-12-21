@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="6e9a8713-d8e7-4ae4-a3a2-5da7cfe17ff8" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>models</name>
+  <display>models</display>
+  <parentFolderId>43da00f6-a4a4-4a2c-b5cd-ca847e8f40bc</parentFolderId>
+  <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+  <packageName>IdentityStore.Connected.Web</packageName>
+  <children>
+    <element id="c64c2be8-9508-46f9-9b7c-70871576089e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.ApiRequestError</name>
+      <display>Intent.Angular.HttpClients.ApiRequestError</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>6e9a8713-d8e7-4ae4-a3a2-5da7cfe17ff8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="016ae8bb-8841-4764-a9a8-65671514a2d9" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.DtoContract</name>
+      <display>Intent.Angular.HttpClients.DtoContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>6e9a8713-d8e7-4ae4-a3a2-5da7cfe17ff8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="9339a35b-1afe-4f1b-b316-831a63e6bf47" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.EnumContract</name>
+      <display>Intent.Angular.HttpClients.EnumContract</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>6e9a8713-d8e7-4ae4-a3a2-5da7cfe17ff8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="df3a0516-6261-4435-bb33-068dfa4929a2" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.FileDownload</name>
+      <display>Intent.Angular.HttpClients.FileDownload</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>6e9a8713-d8e7-4ae4-a3a2-5da7cfe17ff8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="c27f2b45-c754-427e-a648-05c6dbd72467" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.JsonResponse</name>
+      <display>Intent.Angular.HttpClients.JsonResponse</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>6e9a8713-d8e7-4ae4-a3a2-5da7cfe17ff8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="b3e083c1-3dcf-446e-a11a-21c2f91cdfc8" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.PagedResult</name>
+      <display>Intent.Angular.HttpClients.PagedResult</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>6e9a8713-d8e7-4ae4-a3a2-5da7cfe17ff8</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

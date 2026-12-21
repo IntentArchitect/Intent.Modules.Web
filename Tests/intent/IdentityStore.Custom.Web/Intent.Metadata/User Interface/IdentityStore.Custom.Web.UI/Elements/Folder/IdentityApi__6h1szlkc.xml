@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f1dfd75d-06eb-4d79-83ac-f34eea1b9106" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>IdentityApi</name>
+  <display>IdentityApi</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>59043c5f-0bbe-45bc-abd1-6147843f2ae8</parentFolderId>
+  <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+  <packageName>IdentityStore.Custom.Web.UI</packageName>
+</class>

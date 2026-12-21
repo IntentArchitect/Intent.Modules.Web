@@ -13,8 +13,14 @@ const authorizedBaseUrls: string[] = [
   environment.dotNetBackEndServiceServiceConfig.services?.productsService?.baseUrl ?? environment.dotNetBackEndServiceServiceConfig.baseUrl
 ].filter((url): url is string => !!url);
 
+/**
+ * The Identity API's anonymous calls (sign-in, refresh, registration and the like). They never carry the token or
+ * trigger a refresh: a 401 from sign-in is a wrong password, and a failed refresh must not refresh again.
+ */
+const identityUrls: string[] = [];
+
 function isAuthorized(url: string): boolean {
-  return authorizedBaseUrls.some(baseUrl => url.startsWith(baseUrl));
+  return !identityUrls.includes(url.split('?')[0]) && authorizedBaseUrls.some(baseUrl => url.startsWith(baseUrl));
 }
 
 function withToken(request: HttpRequest<unknown>, token: string | null): HttpRequest<unknown> {
@@ -38,10 +44,10 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
       if (!(error instanceof HttpErrorResponse) || error.status !== 401) {
         return throwError(() => error);
       }
-      return auth.refresh().pipe(
+      return auth.refreshSession().pipe(
         switchMap(refreshed => {
           if (!refreshed) {
-            auth.login(router.url);
+            auth.redirectToLogin(router.url);
             return throwError(() => error);
           }
           return auth.getAccessToken().pipe(switchMap(token => next(withToken(request, token))));

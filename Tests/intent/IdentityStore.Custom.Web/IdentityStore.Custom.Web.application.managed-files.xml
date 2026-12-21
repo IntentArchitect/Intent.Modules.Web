@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<managedFiles version="1" applicationId="0cbc15c5-0f1d-49d7-a93e-1fc9e21df61d">
+  <file path=".agents/design.md" templateId="Intent.Angular.AI.DefaultDesignMdTemplate" />
+  <file path=".agents/instructions/angular-component-general.instructions.md" templateId="Intent.Angular.AI.GeneralAngularComponentInstructionsTemplate" />
+  <file path=".agents/instructions/ui-modeling-angular.instructions.md" templateId="Intent.Angular.AI.UIModellingInstructionsTemplate" />
+  <file path=".agents/skills/angular-app-menu/SKILL.md" templateId="Intent.Angular.AI.AppMenuSkillTemplate" />
+  <file path=".agents/skills/angular-dialog-adding-entity/SKILL.md" templateId="Intent.Angular.AI.DialogAddEntitySkillTemplate" />
+  <file path=".agents/skills/angular-dialog-adding-entity/add-entity-dialog-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-adding-entity/add-entity-dialog-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-adding-entity/add-entity-dialog-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-editing-entity/SKILL.md" templateId="Intent.Angular.AI.DialogEditEntitySkillTemplate" />
+  <file path=".agents/skills/angular-dialog-editing-entity/edit-entity-dialog-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-editing-entity/edit-entity-dialog-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-dialog-editing-entity/edit-entity-dialog-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-layout-application-shell/SKILL.md" templateId="Intent.Angular.AI.LayoutShellSkillTemplate" />
+  <file path=".agents/skills/angular-layout-application-shell/main-layout-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-layout-application-shell/main-layout-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-layout-application-shell/main-layout-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-adding-entity/SKILL.md" templateId="Intent.Angular.AI.PageAddEntitySkillTemplate" />
+  <file path=".agents/skills/angular-page-adding-entity/add-entity-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-adding-entity/add-entity-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-adding-entity/add-entity-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-editing-entity/SKILL.md" templateId="Intent.Angular.AI.PageEditEntitySkillTemplate" />
+  <file path=".agents/skills/angular-page-editing-entity/edit-entity-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-editing-entity/edit-entity-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-editing-entity/edit-entity-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/SKILL.md" templateId="Intent.Angular.AI.PageSearchEntitySkillTemplate" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-delete-dialog.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-delete-dialog.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-search-entity/search-entity-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-viewing-entity/SKILL.md" templateId="Intent.Angular.AI.PageViewEntitySkillTemplate" />
+  <file path=".agents/skills/angular-page-viewing-entity/view-entity-sample.html" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-viewing-entity/view-entity-sample.scss" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-page-viewing-entity/view-entity-sample.ts" templateId="Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration" />
+  <file path=".agents/skills/angular-updating-styling/SKILL.md" templateId="Intent.Angular.AI.UpdatingStylingSkillTemplate" />
+  <file path=".agents/skills/angular-ux-theme-sync/SKILL.md" templateId="Intent.Angular.AI.UxThemeSyncSkillTemplate" />
+  <file path=".editorconfig" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path=".gitignore" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path=".vscode/extensions.json" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path=".vscode/launch.json" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path=".vscode/tasks.json" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path="README.md" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path="angular.json" templateId="Intent.Angular.Core.AngularDotJsonFileTemplate" />
+  <file path="package.json" templateId="Intent.Npm.PackageJsonFile" />
+  <file path="public/favicon.ico" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path="src/app/account/identity-api/access-token-response-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="da643428-c9e7-4508-8b25-a9aac4b04a0a" />
+  <file path="src/app/account/identity-api/forgot-password-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="2b677d3a-f168-4531-ac29-ff3ef44b90e9" />
+  <file path="src/app/account/identity-api/login-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="b3ed2305-dbe0-4be6-abb1-64763fe428e3" />
+  <file path="src/app/account/identity-api/refresh-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="81cd712a-86dd-4a5c-9852-993a15853603" />
+  <file path="src/app/account/identity-api/register-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="ba198f96-a0d4-4191-8933-6437946dee38" />
+  <file path="src/app/account/identity-api/resend-confirmation-email-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="651cc27d-8bad-4120-aeeb-e3659b985121" />
+  <file path="src/app/account/identity-api/reset-password-request-dto.ts" templateId="Intent.Angular.Contract.Contract" elementId="463e9be7-a81c-468d-9f8d-db57cbd32605" />
+  <file path="src/app/app.config.ts" templateId="Intent.Angular.Core.AppConfig" />
+  <file path="src/app/app.routes.ts" templateId="Intent.Angular.Core.AppRoutes" />
+  <file path="src/app/auth/auth.guard.ts" templateId="Intent.Angular.Authentication.AuthGuard" />
+  <file path="src/app/auth/auth.interceptor.ts" templateId="Intent.Angular.Authentication.AuthInterceptor" />
+  <file path="src/app/auth/auth.service.ts" templateId="Intent.Angular.Authentication.AuthService" />
+  <file path="src/app/auth/has-role.directive.ts" templateId="Intent.Angular.Authentication.HasRoleDirective" />
+  <file path="src/app/auth/jwt-token-store.ts" templateId="Intent.Angular.Authentication.JwtTokenStore" />
+  <file path="src/app/identity/no-access-page/no-access-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="fa25f00f-a689-4297-ac46-2db22a3b2b71" />
+  <file path="src/app/identity/no-access-page/no-access-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="fa25f00f-a689-4297-ac46-2db22a3b2b71" />
+  <file path="src/app/identity/no-access-page/no-access-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="fa25f00f-a689-4297-ac46-2db22a3b2b71" />
+  <file path="src/app/identity/recover-page/recover-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="5a05e6f1-bd6e-4af6-bcb7-9008fa7a4411" />
+  <file path="src/app/identity/recover-page/recover-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="5a05e6f1-bd6e-4af6-bcb7-9008fa7a4411" />
+  <file path="src/app/identity/recover-page/recover-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="5a05e6f1-bd6e-4af6-bcb7-9008fa7a4411" />
+  <file path="src/app/identity/sign-in-page/sign-in-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="693d9b09-5d04-4a39-9aed-350e58163055" />
+  <file path="src/app/identity/sign-in-page/sign-in-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="693d9b09-5d04-4a39-9aed-350e58163055" />
+  <file path="src/app/identity/sign-in-page/sign-in-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="693d9b09-5d04-4a39-9aed-350e58163055" />
+  <file path="src/app/identity/sign-up-page/sign-up-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="d5ae6e70-b590-406e-8140-a43e463da143" />
+  <file path="src/app/identity/sign-up-page/sign-up-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="d5ae6e70-b590-406e-8140-a43e463da143" />
+  <file path="src/app/identity/sign-up-page/sign-up-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="d5ae6e70-b590-406e-8140-a43e463da143" />
+  <file path="src/app/identity/verify-email-page/verify-email-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="0792a7da-e7b6-4eb1-8469-907b2be84a6a" />
+  <file path="src/app/identity/verify-email-page/verify-email-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="0792a7da-e7b6-4eb1-8469-907b2be84a6a" />
+  <file path="src/app/identity/verify-email-page/verify-email-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="0792a7da-e7b6-4eb1-8469-907b2be84a6a" />
+  <file path="src/app/intent/intent.decorators.ts" templateId="Intent.Angular.Shared.IntentDecorators" />
+  <file path="src/app/layout/main/main-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="b3df2518-e300-4a31-bdf0-e869e4f8f8ba" />
+  <file path="src/app/layout/main/main-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="b3df2518-e300-4a31-bdf0-e869e4f8f8ba" />
+  <file path="src/app/layout/main/main-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="b3df2518-e300-4a31-bdf0-e869e4f8f8ba" />
+  <file path="src/app/layout/main/main-profile.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="2f287c7a-742f-49c8-a225-6523dc38e1a1" />
+  <file path="src/app/layout/main/main-profile.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="2f287c7a-742f-49c8-a225-6523dc38e1a1" />
+  <file path="src/app/layout/main/main-profile.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="2f287c7a-742f-49c8-a225-6523dc38e1a1" />
+  <file path="src/app/layout/main/main-sider.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="b638ef84-6671-437e-a0c5-341a100456bc" />
+  <file path="src/app/layout/main/main-sider.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="b638ef84-6671-437e-a0c5-341a100456bc" />
+  <file path="src/app/layout/main/main-sider.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="b638ef84-6671-437e-a0c5-341a100456bc" />
+  <file path="src/app/layout/main/main.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" elementId="9d99c525-f970-4248-b44c-dd324c4291ee" />
+  <file path="src/app/layout/main/main.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" elementId="9d99c525-f970-4248-b44c-dd324c4291ee" />
+  <file path="src/app/layout/main/main.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" elementId="9d99c525-f970-4248-b44c-dd324c4291ee" />
+  <file path="src/app/notes/admin-notes-page/admin-notes-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="fffe7055-aa0b-4bdb-8cd4-633caa344709" />
+  <file path="src/app/notes/admin-notes-page/admin-notes-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="fffe7055-aa0b-4bdb-8cd4-633caa344709" />
+  <file path="src/app/notes/admin-notes-page/admin-notes-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="fffe7055-aa0b-4bdb-8cd4-633caa344709" />
+  <file path="src/app/notes/notes-page/notes-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="ab6ff895-e78d-4fd2-b8c6-b2ff0d0da72b" />
+  <file path="src/app/notes/notes-page/notes-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="ab6ff895-e78d-4fd2-b8c6-b2ff0d0da72b" />
+  <file path="src/app/notes/notes-page/notes-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="ab6ff895-e78d-4fd2-b8c6-b2ff0d0da72b" />
+  <file path="src/app/pages/example-page/example-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="c20cfdca-9d86-4eea-9918-2ef8c93d17fc" />
+  <file path="src/app/pages/example-page/example-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="c20cfdca-9d86-4eea-9918-2ef8c93d17fc" />
+  <file path="src/app/pages/example-page/example-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="c20cfdca-9d86-4eea-9918-2ef8c93d17fc" />
+  <file path="src/app/pages/home/home.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="a7278509-c870-443a-95b3-fbf04dd4012e" />
+  <file path="src/app/pages/home/home.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="a7278509-c870-443a-95b3-fbf04dd4012e" />
+  <file path="src/app/pages/home/home.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="a7278509-c870-443a-95b3-fbf04dd4012e" />
+  <file path="src/app/service-proxies/account/identity-api/identity-api.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" elementId="5bbbaf5b-68f0-4fdc-b8b2-e76a86025ecd" />
+  <file path="src/app/service-proxies/models/api-request-error.ts" templateId="Intent.Angular.HttpClients.ApiRequestError" />
+  <file path="src/app/service-proxies/models/api/services/notes/create-note-command.ts" templateId="Intent.Angular.HttpClients.DtoContract" elementId="dc685817-c13c-4cc2-ace1-6ef98b028b04" />
+  <file path="src/app/service-proxies/models/api/services/notes/note-dto.ts" templateId="Intent.Angular.HttpClients.DtoContract" elementId="94929c28-b136-4506-89b1-9efdaf69175e" />
+  <file path="src/app/service-proxies/models/file-download.ts" templateId="Intent.Angular.HttpClients.FileDownload" />
+  <file path="src/app/service-proxies/models/paged-result.ts" templateId="Intent.Angular.HttpClients.PagedResult" />
+  <file path="src/app/service-proxies/notes/notes-service.ts" templateId="Intent.Angular.HttpClients.HttpServiceProxy" elementId="147fefab-57a3-4e4a-b841-cb9c2ec1ec8f" />
+  <file path="src/app/theme/theme.service.ts" templateId="Intent.Angular.Core.ThemeService" />
+  <file path="src/environments/environment-types.ts" templateId="Intent.Angular.Environment.EnvironmentTypes" />
+  <file path="src/environments/environment.development.ts" templateId="Intent.Angular.Environment.EnvironmentDotDevelopment" />
+  <file path="src/environments/environment.ts" templateId="Intent.Angular.Environment.Environment" />
+  <file path="src/index.html" templateId="Intent.Angular.Core.IndexHtmlTemplate" />
+  <file path="src/main.ts" templateId="Intent.Angular.Core.Main" />
+  <file path="src/styles.scss" templateId="Intent.Angular.Core.StylesDotScssFileTemplate" />
+  <file path="src/theme.scss" templateId="Intent.Angular.Core.ThemeDotScssFileTemplate" />
+  <file path="tsconfig.app.json" templateId="Intent.Angular.Core.TypescriptConfigAppJsonFileTemplate" />
+  <file path="tsconfig.json" templateId="Intent.Angular.Core.TypescriptConfigJsonFileTemplate" />
+  <file path="tsconfig.spec.json" templateId="Intent.Angular.Core.TypescriptConfigSpecJsonFileTemplate" />
+</managedFiles>

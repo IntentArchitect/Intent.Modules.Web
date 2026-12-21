@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="3f46bfb4-ae23-4bb0-861b-b8ce6a49301d" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <comment>The application bar: app name, theme toggle and the Profile region's user menu.</comment>
+  <name>Header</name>
+  <display>Header</display>
+  <externalReference>37626b29-6ed2-4409-8de0-5424d758725b</externalReference>
+  <order>0</order>
+  <parentFolderId>77a3da02-bd0a-4a13-ae1d-36ad8d85920a</parentFolderId>
+  <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+  <packageName>IdentityStore.Direct.Web.UI</packageName>
+</class>

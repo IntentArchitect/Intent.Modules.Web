@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { AuthService } from './auth.service';
+import { environment } from './../../environments/environment';
 
 /**
  * The base URLs whose requests carry the bearer token: those of service proxies that call secured endpoints.
@@ -12,8 +13,22 @@ const authorizedBaseUrls: string[] = [
   // No service proxy calls a secured endpoint.
 ];
 
+/**
+ * The Identity API's anonymous calls (sign-in, refresh, registration and the like). They never carry the token or
+ * trigger a refresh: a 401 from sign-in is a wrong password, and a failed refresh must not refresh again.
+ */
+const identityUrls: string[] = [
+  `${environment.identityApiConfig.services?.identityApi?.baseUrl ?? environment.identityApiConfig.baseUrl}confirmEmail`,
+  `${environment.identityApiConfig.services?.identityApi?.baseUrl ?? environment.identityApiConfig.baseUrl}forgotPassword`,
+  `${environment.identityApiConfig.services?.identityApi?.baseUrl ?? environment.identityApiConfig.baseUrl}login`,
+  `${environment.identityApiConfig.services?.identityApi?.baseUrl ?? environment.identityApiConfig.baseUrl}refresh`,
+  `${environment.identityApiConfig.services?.identityApi?.baseUrl ?? environment.identityApiConfig.baseUrl}register`,
+  `${environment.identityApiConfig.services?.identityApi?.baseUrl ?? environment.identityApiConfig.baseUrl}resendConfirmationEmail`,
+  `${environment.identityApiConfig.services?.identityApi?.baseUrl ?? environment.identityApiConfig.baseUrl}resetPassword`
+];
+
 function isAuthorized(url: string): boolean {
-  return authorizedBaseUrls.some(baseUrl => url.startsWith(baseUrl));
+  return !identityUrls.includes(url.split('?')[0]) && authorizedBaseUrls.some(baseUrl => url.startsWith(baseUrl));
 }
 
 function withToken(request: HttpRequest<unknown>, token: string | null): HttpRequest<unknown> {
@@ -37,10 +52,10 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
       if (!(error instanceof HttpErrorResponse) || error.status !== 401) {
         return throwError(() => error);
       }
-      return auth.refresh().pipe(
+      return auth.refreshSession().pipe(
         switchMap(refreshed => {
           if (!refreshed) {
-            auth.login(router.url);
+            auth.redirectToLogin(router.url);
             return throwError(() => error);
           }
           return auth.getAccessToken().pipe(switchMap(token => next(withToken(request, token))));

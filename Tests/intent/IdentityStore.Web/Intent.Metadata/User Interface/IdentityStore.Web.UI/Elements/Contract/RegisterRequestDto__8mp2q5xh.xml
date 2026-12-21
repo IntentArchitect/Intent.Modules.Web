@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4858f07c-e3c6-4b4e-a340-9bc79a7ec665" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>RegisterRequestDto</name>
+  <display>RegisterRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>e3cc95fc-47b0-4da9-b670-65d67c690e55</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="register-request" />
+  </metadata>
+  <children>
+    <element id="2a93756d-ac6a-4c6c-9e30-a639c8197ea0" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>email</name>
+      <display>email: string</display>
+      <typeReference id="c095a562-7631-4a8f-a36d-851f15dea474">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>4858f07c-e3c6-4b4e-a340-9bc79a7ec665</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+    </element>
+    <element id="544e51c0-54d6-416e-ae52-acca6386279a" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>password</name>
+      <display>password: string</display>
+      <typeReference id="20f0bd87-574e-41d5-8a27-488229e948aa">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>4858f07c-e3c6-4b4e-a340-9bc79a7ec665</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+    </element>
+  </children>
+</class>

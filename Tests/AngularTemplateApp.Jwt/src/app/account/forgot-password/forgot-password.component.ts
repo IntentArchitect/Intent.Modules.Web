@@ -7,8 +7,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
-import { AuthService } from './../../auth/auth.service';
 import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/intent.decorators';
+import { IdentityApi } from './../../service-proxies/account/identity-api/identity-api';
 
 @IntentMerge()
 @Component({
@@ -19,7 +19,7 @@ import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/inte
   styleUrls: ['forgot-password.component.scss'],
 })
 export class ForgotPasswordComponent implements OnInit {
-  private readonly auth: AuthService = inject(AuthService);
+  private readonly identityApi: IdentityApi = inject(IdentityApi);
   errorMessage: string | null = null;
   successMessage: string | null = null;
   form: FormGroup<{ email: FormControl<string> }> = new FormGroup({
@@ -45,7 +45,7 @@ export class ForgotPasswordComponent implements OnInit {
     this.errorMessage = null;
     this.successMessage = null;
     const value = this.form.getRawValue();
-    this.auth.forgotPassword(value.email)
+    this.identityApi.forgotPassword({ email: value.email })
       .pipe(finalize(() => this.isSubmitting = false))
       .subscribe({
         next: () => this.successMessage = 'If that email has an account, a reset code is on its way.',

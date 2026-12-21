@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="6632c7b2-dc82-4875-98e7-e0c974e70ab0" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>RegisterRequestDto</name>
+  <display>RegisterRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>7125c6a9-2d31-4db4-804f-4f92281155e3</parentFolderId>
+  <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+  <packageName>IdentityStore.Connected.Web.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="register-request" />
+  </metadata>
+  <children>
+    <element id="222e5f96-2d06-453e-b351-f97da88d59f8" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>email</name>
+      <display>email: string</display>
+      <typeReference id="c8588bd4-e04b-442b-a982-6dbcc2b661fa">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>6632c7b2-dc82-4875-98e7-e0c974e70ab0</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+    </element>
+    <element id="de8c34c0-35d4-457d-aa65-501540d195a6" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>password</name>
+      <display>password: string</display>
+      <typeReference id="45ec988b-3d73-4946-af68-102c5ef254ec">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>6632c7b2-dc82-4875-98e7-e0c974e70ab0</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+    </element>
+  </children>
+</class>

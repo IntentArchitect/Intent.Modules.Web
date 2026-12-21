@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="b7ed796d-07dd-4580-a598-6b031398d9be" type="Proxy" typeId="5da54fe1-4fcc-4103-b44b-9ec78b5115c7">
+  <name>IdentityApi</name>
+  <display>IdentityApi</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>6ffa8148-08fe-4fe9-a251-1d85c2145cb3</parentFolderId>
+  <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+  <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+  <traits>
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="1a8ec31e-4d33-40ce-a7d4-e459f2121932" name="[Usable]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="1ff0f030-5e5f-4e7e-ac09-66e2de668f40" name="Base URL">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="be8f0cb5-7678-4156-9871-878d375a2138" display="Url" value="https://localhost:44314/" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <metadata>
+    <entry key="angular-auth-proxy-id" value="identity-api" />
+  </metadata>
+  <children>
+    <element id="b2fa3a2b-6b39-4962-a23d-71999d4289bc" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ConfirmEmail</name>
+      <display>ConfirmEmail(userId: string, code: string, changedEmail: string?): string</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="c05faa84-9943-4b2a-ae14-252f834c1b78">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>b7ed796d-07dd-4580-a598-6b031398d9be</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="GET" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="confirmEmail" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="confirm-email" />
+      </metadata>
+      <children>
+        <element id="bdc5b6fb-5ae3-4daa-88af-c362f800a1c1" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>userId</name>
+          <display>in : userId: string</display>
+          <typeReference id="084795c0-98f5-4a1c-92eb-d01a23e7250b">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>b2fa3a2b-6b39-4962-a23d-71999d4289bc</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+        <element id="58c9f390-0305-4b95-9810-0af15e72c484" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>code</name>
+          <display>in : code: string</display>
+          <typeReference id="faf3a541-8412-49b6-a5de-c5107154a529">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>b2fa3a2b-6b39-4962-a23d-71999d4289bc</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+        <element id="98871a40-e503-402f-8166-96875d3eead0" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>changedEmail</name>
+          <display>in : changedEmail: string?</display>
+          <typeReference id="1b6e2dd1-e84a-446c-9e1b-da3493d9f9ed">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>b2fa3a2b-6b39-4962-a23d-71999d4289bc</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="0b284349-a8c9-40f4-95a6-6029e844c8bb" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ForgotPassword</name>
+      <display>ForgotPassword(resetRequest: ForgotPasswordRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="c81512bd-c220-4208-b6c2-ac8a970c85f6" />
+      <parentFolderId>b7ed796d-07dd-4580-a598-6b031398d9be</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="forgotPassword" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="forgot-password" />
+      </metadata>
+      <children>
+        <element id="8ee90256-64ad-40cf-93f0-92913a77d34c" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resetRequest</name>
+          <display>in : resetRequest: ForgotPasswordRequestDto</display>
+          <typeReference id="13fb0af2-7307-441e-a5f4-c5ca576d325f">
+            <typeId>a161d79f-1de6-4986-ac54-20b8f9386b6f</typeId>
+            <typeName>ForgotPasswordRequestDto</typeName>
+            <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+            <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+          </typeReference>
+          <parentFolderId>0b284349-a8c9-40f4-95a6-6029e844c8bb</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="3e8ca255-099f-4ca8-8514-1896569adfee" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>Login</name>
+      <display>Login(login: LoginRequestDto, useCookies: bool?, useSessionCookies: bool?): AccessTokenResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="b3a14dcc-0be1-45e2-9085-df56e52ecb15">
+        <typeId>82b95330-3f58-4a05-b340-05cc839e16ce</typeId>
+        <typeName>AccessTokenResponseDto</typeName>
+        <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+        <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+      </typeReference>
+      <parentFolderId>b7ed796d-07dd-4580-a598-6b031398d9be</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="login" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="login" />
+      </metadata>
+      <children>
+        <element id="74adfffc-b070-4add-bb82-d7b6f21d6019" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>login</name>
+          <display>in : login: LoginRequestDto</display>
+          <typeReference id="3c1cd16d-a4bf-4fc1-834c-c10ceb35bf3d">
+            <typeId>014e0d58-909c-4b4a-a44a-da9a3dbbeae7</typeId>
+            <typeName>LoginRequestDto</typeName>
+            <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+            <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+          </typeReference>
+          <parentFolderId>3e8ca255-099f-4ca8-8514-1896569adfee</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+        <element id="001bd5dd-e856-484c-8ab5-1a3cf78c4b97" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>useCookies</name>
+          <display>in : useCookies: bool?</display>
+          <typeReference id="b0b6e71d-a311-4128-aa78-3b668be71ab6">
+            <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+            <typeName>bool</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>3e8ca255-099f-4ca8-8514-1896569adfee</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+        <element id="98f597a1-7188-4c53-9373-44f35c9093de" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>useSessionCookies</name>
+          <display>in : useSessionCookies: bool?</display>
+          <typeReference id="cc48b360-60b7-4c2e-8ff4-3a78985ba785">
+            <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+            <typeName>bool</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>3e8ca255-099f-4ca8-8514-1896569adfee</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="debe9f7c-1aa6-48b1-9cb5-93e1b3ac0420" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>Refresh</name>
+      <display>Refresh(refreshRequest: RefreshRequestDto): AccessTokenResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="93cc7da5-d084-4370-acc7-b6dc3494832a">
+        <typeId>82b95330-3f58-4a05-b340-05cc839e16ce</typeId>
+        <typeName>AccessTokenResponseDto</typeName>
+        <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+        <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+      </typeReference>
+      <parentFolderId>b7ed796d-07dd-4580-a598-6b031398d9be</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="refresh" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="refresh" />
+      </metadata>
+      <children>
+        <element id="9e342722-f600-48df-83a8-17ddd593b696" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>refreshRequest</name>
+          <display>in : refreshRequest: RefreshRequestDto</display>
+          <typeReference id="0556f037-489b-4bd2-8f3f-2bfbc537a69f">
+            <typeId>78dbac3c-2793-4f37-9820-058d2eaa76a2</typeId>
+            <typeName>RefreshRequestDto</typeName>
+            <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+            <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+          </typeReference>
+          <parentFolderId>debe9f7c-1aa6-48b1-9cb5-93e1b3ac0420</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="2459e841-98e0-41a8-9b65-6fe165cdacc9" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>Register</name>
+      <display>Register(register: RegisterRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="cf0331c2-1e0f-41a7-bcd4-c68e4287e2dd" />
+      <parentFolderId>b7ed796d-07dd-4580-a598-6b031398d9be</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="register" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="register" />
+      </metadata>
+      <children>
+        <element id="925d6b94-3cca-4a0c-891f-de374f6f5716" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>register</name>
+          <display>in : register: RegisterRequestDto</display>
+          <typeReference id="19c172c0-eabd-400d-8560-707ceca459d4">
+            <typeId>3ceebaf3-5cf6-4fbc-a2e6-6a9be532c2bc</typeId>
+            <typeName>RegisterRequestDto</typeName>
+            <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+            <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+          </typeReference>
+          <parentFolderId>2459e841-98e0-41a8-9b65-6fe165cdacc9</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="f765b0c1-a0ab-4a96-80d2-9e14e2c21079" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ResendConfirmationEmail</name>
+      <display>ResendConfirmationEmail(resendRequest: ResendConfirmationEmailRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="a300f10a-eebe-4b83-aff3-9d6a07d77bd3" />
+      <parentFolderId>b7ed796d-07dd-4580-a598-6b031398d9be</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="resendConfirmationEmail" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="resend-confirmation-email" />
+      </metadata>
+      <children>
+        <element id="2251805c-242a-432e-80e3-78e3a2021ef4" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resendRequest</name>
+          <display>in : resendRequest: ResendConfirmationEmailRequestDto</display>
+          <typeReference id="61a9e61c-fef8-41f9-925f-9c0137ca3c28">
+            <typeId>abf4d6ef-c4f2-44f0-8f66-aa9408b2c9a3</typeId>
+            <typeName>ResendConfirmationEmailRequestDto</typeName>
+            <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+            <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+          </typeReference>
+          <parentFolderId>f765b0c1-a0ab-4a96-80d2-9e14e2c21079</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+      </children>
+    </element>
+    <element id="c4e4615e-c770-40a5-9aef-1a44abab93e3" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ResetPassword</name>
+      <display>ResetPassword(resetRequest: ResetPasswordRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="05e67e24-11f5-4b82-bd5f-3c06ffd0634c" />
+      <parentFolderId>b7ed796d-07dd-4580-a598-6b031398d9be</parentFolderId>
+      <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+      <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="9d5dfc90-2c1f-429c-8327-781b5d4cebac" name="HTTP Request">
+          <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+          <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+          <properties>
+            <property name="9db3e7aa-6d39-4b80-8e99-5a750ea68110" display="Verb" value="POST" />
+            <property name="51b8e268-0246-40ea-a2c3-0afd3df86b31" display="Route" value="resetPassword" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="reset-password" />
+      </metadata>
+      <children>
+        <element id="f2b06021-21d5-4820-bf76-ef5d5b593ec1" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resetRequest</name>
+          <display>in : resetRequest: ResetPasswordRequestDto</display>
+          <typeReference id="7cc0157b-b8a6-4887-9b49-be3ff6e4b5b8">
+            <typeId>184764fd-d740-433f-8acc-79b2583d243e</typeId>
+            <typeName>ResetPasswordRequestDto</typeName>
+            <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+            <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+          </typeReference>
+          <parentFolderId>c4e4615e-c770-40a5-9aef-1a44abab93e3</parentFolderId>
+          <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+          <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+        </element>
+      </children>
+    </element>
+  </children>
+</class>

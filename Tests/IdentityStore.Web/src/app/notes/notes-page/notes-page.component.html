@@ -1,0 +1,54 @@
+<div class="notes-page">
+  <h1 class="page-title">My notes</h1>
+
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="note-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" data-testid="note-title" />
+          @if (form.controls.title.hasError('required')) {
+            <mat-error>Title is required</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Content</mat-label>
+          <textarea matInput formControlName="content" rows="2" data-testid="note-content"></textarea>
+        </mat-form-field>
+        <div class="button-row">
+          <button mat-flat-button color="primary" type="submit" data-testid="add-note">Add note</button>
+        </div>
+      </form>
+      @if (serviceErrors.addNoteError) {
+        <p class="error-message" data-testid="add-note-error">{{ serviceErrors.addNoteError }}</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  @if (serviceErrors.loadNotesError) {
+    <p class="error-message" data-testid="load-notes-error">{{ serviceErrors.loadNotesError }}</p>
+  }
+  @if (serviceErrors.deleteNoteError) {
+    <p class="error-message" data-testid="delete-note-error">{{ serviceErrors.deleteNoteError }}</p>
+  }
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  } @else if (notes.length === 0) {
+    <p class="empty-state" data-testid="no-notes">You have no notes yet.</p>
+  } @else {
+    <mat-list data-testid="notes">
+      @for (note of notes; track note.id) {
+        <mat-list-item>
+          <span matListItemTitle>{{ note.title }}</span>
+          <span matListItemLine>{{ note.content }} · {{ note.createdAt | date: 'short' }}</span>
+          <button mat-icon-button matListItemMeta (click)="deleteNote(note.id)" aria-label="Delete note" data-testid="delete-note">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-list-item>
+      }
+    </mat-list>
+  }
+</div>

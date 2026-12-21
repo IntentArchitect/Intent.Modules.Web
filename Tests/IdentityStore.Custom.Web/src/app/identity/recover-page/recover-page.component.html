@@ -1,0 +1,40 @@
+<div class="identity-page">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>{{ hasCode ? 'Choose a new password' : 'Recover your account' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="identity-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+        </mat-form-field>
+        @if (hasCode) {
+          <mat-form-field appearance="outline">
+            <mat-label>Reset code</mat-label>
+            <input matInput formControlName="resetCode" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>New password</mat-label>
+            <input matInput type="password" formControlName="password" />
+          </mat-form-field>
+        }
+        @if (serviceErrors.sendCodeError) {
+          <p class="error-message">{{ serviceErrors.sendCodeError }}</p>
+        }
+        @if (serviceErrors.resetPasswordError) {
+          <p class="error-message">{{ serviceErrors.resetPasswordError }}</p>
+        }
+        @if (successMessage) {
+          <p>{{ successMessage }}</p>
+        }
+        <div class="button-row">
+          <button mat-flat-button color="primary" type="submit" [disabled]="isLoading">{{ hasCode ? 'Reset password' : 'Send reset code' }}</button>
+        </div>
+      </form>
+      <div class="button-row">
+        <button mat-button type="button" (click)="navigateToSignInPage()">Back to sign in</button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="78b0b275-85ed-4130-ac1c-0b1394355cb9" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>LoginRequestDto</name>
+  <display>LoginRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>e3cc95fc-47b0-4da9-b670-65d67c690e55</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="login-request" />
+  </metadata>
+  <children>
+    <element id="0dc00fde-99f6-4abb-9659-0dff2987c2fc" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>email</name>
+      <display>email: string</display>
+      <typeReference id="199c9335-1766-4a7a-8bcf-143bed0bdc00">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>78b0b275-85ed-4130-ac1c-0b1394355cb9</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+    </element>
+    <element id="5103dd77-2841-4e01-a457-c2b6676154e0" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>password</name>
+      <display>password: string</display>
+      <typeReference id="7c3d3d87-6557-4af0-b3df-dee821e3a370">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>78b0b275-85ed-4130-ac1c-0b1394355cb9</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+    </element>
+    <element id="15b41c30-da5d-464d-befe-425a86391882" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>twoFactorCode</name>
+      <display>twoFactorCode: string?</display>
+      <typeReference id="31152aeb-9719-4d90-a134-6e19c48e7c6d">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>78b0b275-85ed-4130-ac1c-0b1394355cb9</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+    </element>
+    <element id="5ba624f7-e809-4232-87ac-aa25f5ac0abb" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>twoFactorRecoveryCode</name>
+      <display>twoFactorRecoveryCode: string?</display>
+      <typeReference id="726c6cf0-d64c-4bbe-af91-e70031f6820d">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>78b0b275-85ed-4130-ac1c-0b1394355cb9</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+    </element>
+  </children>
+</class>

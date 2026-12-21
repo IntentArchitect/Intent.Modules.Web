@@ -1,0 +1,19 @@
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: auto;
+}
+
+.quick-sign-in-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: $spacing-lg;
+}
+
+.sign-in-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}

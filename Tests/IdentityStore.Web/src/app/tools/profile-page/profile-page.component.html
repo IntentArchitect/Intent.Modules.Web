@@ -1,0 +1,19 @@
+<div class="profile-page">
+  <h1 class="page-title">Profile</h1>
+  @if (isLoading) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  }
+  @if (serviceErrors.loadProfileError) {
+    <p class="error-message" data-testid="profile-error">{{ serviceErrors.loadProfileError }}</p>
+  }
+  @if (profile) {
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <p data-testid="profile-email">{{ profile.email }}</p>
+        <p data-testid="profile-confirmed">{{ profile.isEmailConfirmed ? 'Email confirmed' : 'Email not confirmed' }}</p>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

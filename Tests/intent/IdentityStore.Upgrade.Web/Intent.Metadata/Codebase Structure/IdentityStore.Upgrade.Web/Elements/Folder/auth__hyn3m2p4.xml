@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="6b2ee0e6-ac2a-43d3-a8ad-612880cd33c5" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>auth</name>
+  <display>auth</display>
+  <parentFolderId>1136ae01-9af2-4899-8a0d-4e0094a2e542</parentFolderId>
+  <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+  <packageName>IdentityStore.Upgrade.Web</packageName>
+  <children>
+    <element id="70f6d6fd-23f8-4aa9-a622-fedb13bff8bc" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthConfig</name>
+      <display>Intent.Angular.Authentication.AuthConfig</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>6b2ee0e6-ac2a-43d3-a8ad-612880cd33c5</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="4665eced-d0ae-446c-ba80-c9de1c1196f9" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthGuard</name>
+      <display>Intent.Angular.Authentication.AuthGuard</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>6b2ee0e6-ac2a-43d3-a8ad-612880cd33c5</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="29743ce8-8573-42aa-8d0a-bd4fef574d6a" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthInterceptor</name>
+      <display>Intent.Angular.Authentication.AuthInterceptor</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>6b2ee0e6-ac2a-43d3-a8ad-612880cd33c5</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="64236f4c-4c03-420f-b36c-6a8883a34a62" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthService</name>
+      <display>Intent.Angular.Authentication.AuthService</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>6b2ee0e6-ac2a-43d3-a8ad-612880cd33c5</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="3a47dd99-8608-4985-a632-f823dc39f2db" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.HasRoleDirective</name>
+      <display>Intent.Angular.Authentication.HasRoleDirective</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>6b2ee0e6-ac2a-43d3-a8ad-612880cd33c5</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="55536df1-e573-41a7-ba72-7a8b502cecd2" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.JwtTokenStore</name>
+      <display>Intent.Angular.Authentication.JwtTokenStore</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>6b2ee0e6-ac2a-43d3-a8ad-612880cd33c5</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

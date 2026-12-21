@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="abfedc0c-aecb-47b8-84bd-0dc2963d4ce5" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <comment>The application bar: app name, theme toggle and the Profile region's user menu.</comment>
+  <name>Header</name>
+  <display>Header</display>
+  <externalReference>37626b29-6ed2-4409-8de0-5424d758725b</externalReference>
+  <order>0</order>
+  <parentFolderId>67f94eb0-9703-4aae-a077-b3500daaed3d</parentFolderId>
+  <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+  <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+</class>

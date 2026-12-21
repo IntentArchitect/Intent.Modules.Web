@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c2fe5ee5-9a8f-4fb8-80a3-fe53b4f19fa1" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>.agents</name>
+  <display>.agents</display>
+  <externalReference>e5089b3e-8e60-4260-932c-341c4fcceede</externalReference>
+  <parentFolderId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</parentFolderId>
+  <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+  <packageName>IdentityStore.Custom.Web</packageName>
+  <children>
+    <element id="5d29d05b-d1a1-42e7-8bc3-9d4d55efefc5" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+      <name>instructions</name>
+      <display>instructions</display>
+      <externalReference>c9762015-339b-4a98-b578-9c565a48990b</externalReference>
+      <parentFolderId>c2fe5ee5-9a8f-4fb8-80a3-fe53b4f19fa1</parentFolderId>
+      <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+      <packageName>IdentityStore.Custom.Web</packageName>
+      <children>
+        <element id="d76c93d3-d46a-418f-a91a-2bd2ca4dd3d9" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+          <name>AI.Context.Instructions</name>
+          <display>AI.Context.Instructions</display>
+          <externalReference>16f687a7-9f74-4a1e-8259-cfd6d521f613</externalReference>
+          <parentFolderId>5d29d05b-d1a1-42e7-8bc3-9d4d55efefc5</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="918294fa-c461-4bcf-ad18-20e24ebcc50d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.GeneralAngularComponentInstructionsTemplate</name>
+          <display>Intent.Angular.AI.GeneralAngularComponentInstructionsTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>5d29d05b-d1a1-42e7-8bc3-9d4d55efefc5</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="0543cea2-0b37-472f-a6c5-a330c409f383" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.UIModellingInstructionsTemplate</name>
+          <display>Intent.Angular.AI.UIModellingInstructionsTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>5d29d05b-d1a1-42e7-8bc3-9d4d55efefc5</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+      </children>
+    </element>
+    <element id="113da5e2-756b-4e7d-a23a-b82fbcd8134c" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+      <name>skills</name>
+      <display>skills</display>
+      <externalReference>2347fdce-844a-4e14-a8ec-0a28f6a7fd53</externalReference>
+      <parentFolderId>c2fe5ee5-9a8f-4fb8-80a3-fe53b4f19fa1</parentFolderId>
+      <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+      <packageName>IdentityStore.Custom.Web</packageName>
+      <children>
+        <element id="1ad62b50-1d99-4cb9-b866-2f762b7565a8" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+          <name>AI.Context.Skills</name>
+          <display>AI.Context.Skills</display>
+          <externalReference>15fb1de0-5ef5-411b-924f-766752942760</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="5d18f24c-fad6-43a0-92c5-9442b3b08c10" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.AppMenuSkillTemplate</name>
+          <display>Intent.Angular.AI.AppMenuSkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="e60a929d-8265-4db1-b932-a6e2d4651126" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.DialogAddEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.DialogAddEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="e513b453-d9da-4f16-90fe-f030658cb276" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.DialogEditEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.DialogEditEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="f473b8a3-426b-43f2-b5d8-a5c0fa75d5b4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.LayoutShellSkillTemplate</name>
+          <display>Intent.Angular.AI.LayoutShellSkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="74c1a89b-5d6e-48b8-835d-fc9c533ed405" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.PageAddEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.PageAddEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="49e0dc0b-85c8-49c7-b129-7926f316285f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.PageEditEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.PageEditEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="9d5acf0c-028e-4138-b235-fd1de873225e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.PageSearchEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.PageSearchEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="67c6f3b5-ebee-49ec-8345-62111122ccfe" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.PageViewEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.PageViewEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="db4df964-beab-467b-8f9c-00cda1b328b7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.UpdatingStylingSkillTemplate</name>
+          <display>Intent.Angular.AI.UpdatingStylingSkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="46762b48-d1af-4817-80dc-44828b82872e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.UxThemeSyncSkillTemplate</name>
+          <display>Intent.Angular.AI.UxThemeSyncSkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="32d085f2-7e01-4670-a862-77cd2c708ece" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>113da5e2-756b-4e7d-a23a-b82fbcd8134c</parentFolderId>
+          <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+          <packageName>IdentityStore.Custom.Web</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+      </children>
+    </element>
+    <element id="e3506296-0f34-4d80-946d-07c9fd423092" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+      <name>AI.Context</name>
+      <display>AI.Context</display>
+      <externalReference>48ccf977-d257-4e75-bea4-79d6992918d4</externalReference>
+      <parentFolderId>c2fe5ee5-9a8f-4fb8-80a3-fe53b4f19fa1</parentFolderId>
+      <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+      <packageName>IdentityStore.Custom.Web</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="17e6c512-38ea-4ea9-bb6a-af1a84884223" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.AI.DefaultDesignMdTemplate</name>
+      <display>Intent.Angular.AI.DefaultDesignMdTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>c2fe5ee5-9a8f-4fb8-80a3-fe53b4f19fa1</parentFolderId>
+      <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+      <packageName>IdentityStore.Custom.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="efbb3114-371f-49e6-b12f-68605780b44d" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Lists the signed-in user's notes (GetMyNotesQuery), lets them add a note with a title and content (CreateNoteCommand) and delete one (DeleteNoteCommand), reloading the list after each. Requires a signed-in user; a signed-out user is sent to sign in and returns here afterwards.</comment>
+  <name>NotesPage</name>
+  <display>NotesPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>43e66662-554e-4e5e-acf8-c010fc936ab4</parentFolderId>
+  <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+  <packageName>IdentityStore.Connected.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/notes" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="My notes" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="012f5173-6419-4006-a9a8-ab5c20b8a42e" name="Secured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" />
+        <property name="f7079953-a05f-4ca6-b51a-40f160460003" display="Policy" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="aee1075d-1a65-4210-acf6-168a0681af38" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="08727363-b520-4b49-887a-83d65761ad0c" />
+      <parentFolderId>efbb3114-371f-49e6-b12f-68605780b44d</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="7b4bc322-9188-4ee1-bed0-e5b37c136a1b" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Loads the signed-in user's notes from GetMyNotesQuery into the page's list.</comment>
+      <name>loadNotes</name>
+      <display>loadNotes(): void</display>
+      <typeReference id="49161882-c33c-4879-8b66-ec3c1a8227ca" />
+      <parentFolderId>efbb3114-371f-49e6-b12f-68605780b44d</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="004c51cc-73e1-458f-99c6-476dab1b4ee6">
+          <sourceEnd id="95a01f7f-b050-43d7-94bf-9cfeb3616868" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadNotes</display>
+            <typeReference id="571c7f4f-b47a-46c2-86ee-8cf716c21223">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="004c51cc-73e1-458f-99c6-476dab1b4ee6" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetMyNotesQuery</name>
+            <display>[call] Notes.GetMyNotesQuery: NoteDto[*]</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="0061f2b1-c433-444a-bf5a-7806ae8c9598">
+              <typeId>b3654dd0-d66b-41dd-ade2-a6e8aafce26d</typeId>
+              <typeName>GetMyNotesQuery</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="3e4dedc7-ed6d-40f9-aaab-cc56edea84ce" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Creates a note with CreateNoteCommand, then reloads the list.</comment>
+      <name>addNote</name>
+      <display>addNote(title: string, content: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="ce9aeb7e-2fdf-429e-9a58-534507aa0623" />
+      <parentFolderId>efbb3114-371f-49e6-b12f-68605780b44d</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="a4c94fed-c93b-4c46-9904-88d464203c65" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>title</name>
+          <display>in : title: string</display>
+          <typeReference id="69a82a97-e268-49dc-a1ce-27bb2a72b706">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>3e4dedc7-ed6d-40f9-aaab-cc56edea84ce</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <element id="1bb53297-89ed-499c-a27e-375ab033cbd0" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>content</name>
+          <display>in : content: string</display>
+          <typeReference id="46e14a1b-cb45-4efa-8851-50ceb9101bff">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>3e4dedc7-ed6d-40f9-aaab-cc56edea84ce</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="8db0a441-9f20-4448-9af6-d99c1f19c567">
+          <sourceEnd id="d7aa3183-9670-401d-9563-3cb3cc49817f" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: addNote</display>
+            <typeReference id="cde2e67c-d8b2-47e2-86bd-cf6e163a1120">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="8db0a441-9f20-4448-9af6-d99c1f19c567" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>CreateNoteCommand</name>
+            <display>[call] Notes.CreateNoteCommand: guid</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="e07f89b1-fca3-4e1a-a180-64d96899e1d7">
+              <typeId>dc685817-c13c-4cc2-ace1-6ef98b028b04</typeId>
+              <typeName>CreateNoteCommand</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="30d65107-1f4e-4e73-b869-1fb78ef0acd5" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Deletes the note with DeleteNoteCommand, then reloads the list.</comment>
+      <name>deleteNote</name>
+      <display>deleteNote(id: guid): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="d011710d-0666-4917-87b5-7cf57780859b" />
+      <parentFolderId>efbb3114-371f-49e6-b12f-68605780b44d</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="0143835a-89b0-48f5-ac42-a85da1228b27" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>id</name>
+          <display>in : id: guid</display>
+          <typeReference id="598b3154-7bce-4013-90b7-981244569562">
+            <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+            <typeName>guid</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>30d65107-1f4e-4e73-b869-1fb78ef0acd5</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="040175c8-317f-453e-94e0-582f47da313f">
+          <sourceEnd id="996793b2-3f5d-452d-844b-ed3af2556b50" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: deleteNote</display>
+            <typeReference id="d34ad1f9-3d54-479d-9924-047d74c1df69">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="040175c8-317f-453e-94e0-582f47da313f" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>DeleteNoteCommand</name>
+            <display>[call] Notes.DeleteNoteCommand: void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="88a47077-6b5c-4b0f-8fe2-39bea0e394cc">
+              <typeId>025b3bed-93cb-49f9-aaf9-7270a93d11d9</typeId>
+              <typeName>DeleteNoteCommand</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

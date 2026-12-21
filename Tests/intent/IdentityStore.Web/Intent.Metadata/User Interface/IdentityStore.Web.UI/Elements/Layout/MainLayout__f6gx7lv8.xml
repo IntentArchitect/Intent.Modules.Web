@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="31502a06-1280-4723-9a17-984a70288f97" type="Layout" typeId="776a9393-6b23-4a8c-8937-fd7e833fa0ef">
+  <comment>The application shell. The Header shows the app name, theme toggle and the Profile region's user menu; the Sider lists the main menu entries (one per Navigation from this Layout); pages render in the router outlet.</comment>
+  <name>MainLayout</name>
+  <display>MainLayout</display>
+  <externalReference>c1c2682d-7a09-446d-8a19-d24d63cc99e4</externalReference>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>19c94be3-bb0e-4422-b3e2-be3d662fea3a</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <association id="cdd361a9-4d06-49ad-85f9-7fa07a2de5e2">
+      <comment>Side menu entry 'All notes', for Admins.</comment>
+      <sourceEnd id="f0d63a21-d1d0-4b4d-92f7-1973e606bc4e" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="0c882d61-78d8-49eb-952a-3d4ab1cebdca">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="cdd361a9-4d06-49ad-85f9-7fa07a2de5e2" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Side menu entry 'All notes', for Admins.</comment>
+        <name>NavigateToAdminNotesPage</name>
+        <display>[navigate] AdminNotesPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="19a5d3a7-f365-4c81-b090-ed952c704a23">
+          <typeId>46242d6d-d669-4c9b-b551-2ff0d3373459</typeId>
+          <typeName>AdminNotesPage</typeName>
+          <typePackageName>IdentityStore.Web.UI</typePackageName>
+          <typePackageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="8c86d591-8801-4fbe-925c-a6c40648ae98">
+      <comment>Side menu entry 'Profile', for signed-in users.</comment>
+      <sourceEnd id="d48995e4-b6f8-4a9c-af92-f7e24be67835" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="5756278f-61ef-41b7-853a-67f9d65dc1af">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="8c86d591-8801-4fbe-925c-a6c40648ae98" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Side menu entry 'Profile', for signed-in users.</comment>
+        <name>NavigateToProfilePage</name>
+        <display>[navigate] ProfilePage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="ead02c78-9570-48de-9d43-bd4d2dc31baf">
+          <typeId>4b82fe67-de3b-4d41-a7e5-02644620dce7</typeId>
+          <typeName>ProfilePage</typeName>
+          <typePackageName>IdentityStore.Web.UI</typePackageName>
+          <typePackageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="9b04f6c5-912e-4f0f-9c45-af335878aaf2">
+      <comment>Side menu entry 'My notes'.</comment>
+      <sourceEnd id="2c96aaba-f99c-4729-8138-7014ba9ed531" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="5f98b1e6-c4a2-433f-9e51-74538bac80fa">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="9b04f6c5-912e-4f0f-9c45-af335878aaf2" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Side menu entry 'My notes'.</comment>
+        <name>NavigateToNotesPage</name>
+        <display>[navigate] NotesPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="d66b8e9c-499a-487f-8592-072f586f89be">
+          <typeId>96d01f2e-a4c9-49c9-8676-9a9103f7c9ac</typeId>
+          <typeName>NotesPage</typeName>
+          <typePackageName>IdentityStore.Web.UI</typePackageName>
+          <typePackageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="7a4c0105-0fdc-46b9-b563-d6f549926b28">
+      <sourceEnd id="ec7d120d-40bb-42a3-8a18-caa8280b5d7a" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="9f8d8510-05e5-4c9e-9612-202485a69f30">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="7a4c0105-0fdc-46b9-b563-d6f549926b28" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToHome</name>
+        <display>[navigate] Home</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="9996f3fd-9451-4cb1-9f78-dc006a034b2d">
+          <typeId>4715bc55-5762-4dd3-88a7-95929a7f8d49</typeId>
+          <typeName>Home</typeName>
+          <typePackageName>IdentityStore.Web.UI</typePackageName>
+          <typePackageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</typePackageId>
+        </typeReference>
+        <externalReference>46777793-99fe-4560-b9b7-6dd8527b0c12</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>46777793-99fe-4560-b9b7-6dd8527b0c12</externalReference>
+    </association>
+    <association id="c08e3053-7da3-4ddb-8447-8f2523256640">
+      <sourceEnd id="b7fb310a-861d-42f6-88ec-20e7cb4cd9f8" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="f5d19e78-ca50-4fdc-9305-9bb43f859645">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="c08e3053-7da3-4ddb-8447-8f2523256640" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToExamplePage</name>
+        <display>[navigate] ExamplePage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="2de29fc3-0a80-4b59-9e39-7e3ce2eda6e2">
+          <typeId>5e53b714-2198-4405-907f-8f82aa8f227c</typeId>
+          <typeName>ExamplePage</typeName>
+          <typePackageName>IdentityStore.Web.UI</typePackageName>
+          <typePackageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</typePackageId>
+        </typeReference>
+        <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+    </association>
+  </children>
+</class>

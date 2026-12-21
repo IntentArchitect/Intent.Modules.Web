@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="1af082ed-3349-4916-9696-f04a98c4a603" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>AccessTokenResponseDto</name>
+  <display>AccessTokenResponseDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>5ec176b6-d4c2-4655-96b6-7ba08d3c461e</parentFolderId>
+  <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+  <packageName>AngularMaterialApp.Jwt.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="access-token-response" />
+  </metadata>
+  <children>
+    <element id="7c16caff-99ff-4106-957d-d5d05612b5fe" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>tokenType</name>
+      <display>tokenType: string</display>
+      <typeReference id="c6b5b3a0-8e8e-4673-9a91-3d2495570bfc">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>1af082ed-3349-4916-9696-f04a98c4a603</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+    </element>
+    <element id="1da4fa1a-0846-4df8-b56a-03a09c2e1ef0" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>accessToken</name>
+      <display>accessToken: string</display>
+      <typeReference id="03b8160c-1c95-4f4d-8962-11461f94e17a">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>1af082ed-3349-4916-9696-f04a98c4a603</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+    </element>
+    <element id="68783e24-1a61-4bca-84d8-54c417d90fbe" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>expiresIn</name>
+      <display>expiresIn: long</display>
+      <typeReference id="52a5040c-0608-4a80-912b-739b41c1fd03">
+        <typeId>33013006-E404-48C2-AC46-24EF5A5774FD</typeId>
+        <typeName>long</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>1af082ed-3349-4916-9696-f04a98c4a603</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+    </element>
+    <element id="f0cfeae8-6b26-4906-86dd-4f2f12d48836" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>refreshToken</name>
+      <display>refreshToken: string</display>
+      <typeReference id="3426d7d2-06ad-4c9c-9bfe-83347e29d735">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>1af082ed-3349-4916-9696-f04a98c4a603</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+    </element>
+  </children>
+</class>

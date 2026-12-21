@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="2cf85626-a782-4a58-9f68-3bed611a486b" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>ConfirmEmail</name>
+  <display>ConfirmEmail</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>ec23e1f8-e487-40e0-b525-07889e0022bd</parentFolderId>
+  <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+  <packageName>IdentityStore.Direct.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/account/confirm-email" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Confirm email" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <metadata>
+    <entry key="angular-auth-page-id" value="jwt-confirm-email" />
+  </metadata>
+  <children>
+    <association id="f4cc93e9-b68f-483a-9f53-e34e29beed9e">
+      <sourceEnd id="6d3a9ba9-2f7d-415a-8bd1-adc397d791cc" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: ConfirmEmail</display>
+        <typeReference id="f253d51c-a734-49ef-b697-8d2e12a8d093">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="f4cc93e9-b68f-483a-9f53-e34e29beed9e" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>ConfirmEmail</name>
+        <display>[call] IdentityService.ConfirmEmail(userId: string, code: string, changedEmail: string?): string</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="b0c6d4ee-e1aa-47bd-882e-92887eb4ad6e">
+          <typeId>ba9066d2-84df-441d-9fb7-f9d7be74d597</typeId>
+          <typeName>ConfirmEmail</typeName>
+          <typePackageName>IdentityStore.Api.Services</typePackageName>
+          <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
+    <element id="72fec522-6bbe-4948-819a-7093fe6badc0" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="7f73b694-62c7-4750-b2ed-7fa7c0955676" />
+      <parentFolderId>2cf85626-a782-4a58-9f68-3bed611a486b</parentFolderId>
+      <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+      <packageName>IdentityStore.Direct.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <association id="66b5a13e-b952-44e0-854b-746bc3831eff">
+      <sourceEnd id="338b470f-6ab0-45c1-90c1-f31271c37bf9" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: ConfirmEmail</display>
+        <typeReference id="e5fff2e9-c171-41bb-8bab-3c8a7498b54b">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="66b5a13e-b952-44e0-854b-746bc3831eff" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToLogin</name>
+        <display>[navigate] Login</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="7aca73a0-de52-4f1f-8d31-2e0021a4b91f">
+          <typeId>7d4e2ed7-230b-4345-b8ba-940a5b845287</typeId>
+          <typeName>Login</typeName>
+          <typePackageName>IdentityStore.Direct.Web.UI</typePackageName>
+          <typePackageId>63e9ee63-919e-43ec-ac60-e8e271264843</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
+</class>

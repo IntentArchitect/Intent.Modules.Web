@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="e2afe7eb-d093-4670-a870-8c5e8121c759" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>ResendConfirmationEmailRequestDto</name>
+  <display>ResendConfirmationEmailRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>5ec176b6-d4c2-4655-96b6-7ba08d3c461e</parentFolderId>
+  <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+  <packageName>AngularMaterialApp.Jwt.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="resend-confirmation-email-request" />
+  </metadata>
+  <children>
+    <element id="a6212b16-7a82-46a8-9e90-ae2d2a9db93a" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>email</name>
+      <display>email: string</display>
+      <typeReference id="ec641cb5-8687-4f39-8469-eab4b31bbad8">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>e2afe7eb-d093-4670-a870-8c5e8121c759</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+    </element>
+  </children>
+</class>

@@ -34,6 +34,29 @@
     <entry key="angular-auth-page-id" value="jwt-login" />
   </metadata>
   <children>
+    <association id="743bd565-c61a-4269-85d0-1fd14d6f094f">
+      <sourceEnd id="4ecb42f4-4049-4a7c-b61e-f9f18713070d" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: Login</display>
+        <typeReference id="73e98389-0144-4d36-8e7c-95da90f636f0">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="743bd565-c61a-4269-85d0-1fd14d6f094f" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>Login</name>
+        <display>[call] IdentityApi.Login(login: LoginRequestDto, useCookies: bool?, useSessionCookies: bool?): AccessTokenResponseDto</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="d9e97ee4-790d-421c-9254-6d005a1252b7">
+          <typeId>a20da6a5-c529-494e-87d7-97d8c6aa854d</typeId>
+          <typeName>Login</typeName>
+          <typePackageName>AngularTemplateApp.Jwt.UI</typePackageName>
+          <typePackageId>c29bece2-df41-415e-adcb-aacc09dd8612</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
     <element id="8e23ff1d-12be-4cee-b516-d8647ae96992" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
       <name>ngOnInit</name>
       <display>ngOnInit(): void</display>

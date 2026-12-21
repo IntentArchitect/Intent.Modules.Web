@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="de59e619-c14e-4289-be22-5237c281d73f" type="Role" typeId="d6ce4e4c-fdd1-4fa1-82d8-f3405e114ec5">
+  <name>Admin</name>
+  <display>Admin</display>
+  <order>0</order>
+  <parentFolderId>883546d6-6a84-4e22-a744-d9608eff29a2</parentFolderId>
+  <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+  <packageName>IdentityStore.Api.Services</packageName>
+</class>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="7d4e2ed7-230b-4345-b8ba-940a5b845287" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>Login</name>
+  <display>Login</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>ec23e1f8-e487-40e0-b525-07889e0022bd</parentFolderId>
+  <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+  <packageName>IdentityStore.Direct.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/account/login" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Sign in" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <metadata>
+    <entry key="angular-auth-page-id" value="jwt-login" />
+  </metadata>
+  <children>
+    <association id="5b830919-5410-43af-93f9-a7bf1174be2c">
+      <sourceEnd id="d7cbcbf9-3b24-46d0-bf07-5b089d565ebd" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: Login</display>
+        <typeReference id="c2e7357b-2833-4191-88c5-4867a94748bd">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="5b830919-5410-43af-93f9-a7bf1174be2c" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>Login</name>
+        <display>[call] IdentityService.Login(login: LoginRequestDto, useCookies: bool?, useSessionCookies: bool?): AccessTokenResponseDto</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="d6320ff1-c069-498f-8e31-ad43bb07873f">
+          <typeId>49c17c36-09e5-4813-adcb-1daf1162d1ad</typeId>
+          <typeName>Login</typeName>
+          <typePackageName>IdentityStore.Api.Services</typePackageName>
+          <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
+    <association id="6c00062a-0449-4f42-9e30-7f3b569b7b27">
+      <sourceEnd id="70c88c0d-f1c9-45af-9b91-934eabd82738" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: Login</display>
+        <typeReference id="ff8d3c2d-3c45-478e-8a09-39dde27d0ba1">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="6c00062a-0449-4f42-9e30-7f3b569b7b27" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>Refresh</name>
+        <display>[call] IdentityService.Refresh(refreshRequest: RefreshRequestDto): AccessTokenResponseDto</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="c8a6869a-1870-4ac6-821b-98053e73c508">
+          <typeId>397962cb-618b-448c-90a8-f51600003979</typeId>
+          <typeName>Refresh</typeName>
+          <typePackageName>IdentityStore.Api.Services</typePackageName>
+          <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
+    <element id="bee4de90-aa65-48fe-b8a3-bbcf8ad8b0fd" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="0b3c960b-c003-4810-bd7e-fd153af9a1cc" />
+      <parentFolderId>7d4e2ed7-230b-4345-b8ba-940a5b845287</parentFolderId>
+      <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+      <packageName>IdentityStore.Direct.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <association id="bfbe2731-aa09-4b70-bf5e-21044c76fd5a">
+      <sourceEnd id="edc41d14-fb8c-46bc-9671-c01740ea3633" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: Login</display>
+        <typeReference id="b718b1a3-9e6e-48ad-89d5-2dd9683a386f">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="bfbe2731-aa09-4b70-bf5e-21044c76fd5a" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToRegister</name>
+        <display>[navigate] Register</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="b3bb84f0-5536-467f-82d7-276e6418a55c">
+          <typeId>e1ce351f-f699-415d-bdbe-949fb8d92750</typeId>
+          <typeName>Register</typeName>
+          <typePackageName>IdentityStore.Direct.Web.UI</typePackageName>
+          <typePackageId>63e9ee63-919e-43ec-ac60-e8e271264843</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="afbd6c23-0ddf-43b7-ac98-907183ac8a6d">
+      <sourceEnd id="f8535703-1b4d-4901-973f-2c636bbeec80" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: Login</display>
+        <typeReference id="b4d62152-f87a-4219-b7a3-34613cdacede">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="afbd6c23-0ddf-43b7-ac98-907183ac8a6d" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToForgotPassword</name>
+        <display>[navigate] ForgotPassword</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="e250c0a2-de07-4201-a821-2031be22ee68">
+          <typeId>656f5d98-415d-4184-86af-f3b225e615ad</typeId>
+          <typeName>ForgotPassword</typeName>
+          <typePackageName>IdentityStore.Direct.Web.UI</typePackageName>
+          <typePackageId>63e9ee63-919e-43ec-ac60-e8e271264843</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="725880ae-9963-4d59-b0da-57db6731aca6">
+      <sourceEnd id="344ce06b-0add-41fb-920e-70002513af55" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: Login</display>
+        <typeReference id="87866f51-05da-45f8-8009-1b7ab0d3cb58">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="725880ae-9963-4d59-b0da-57db6731aca6" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToResendEmailConfirmation</name>
+        <display>[navigate] ResendEmailConfirmation</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="408e4409-c069-4685-a816-abc158fb0052">
+          <typeId>6f8f07a1-9243-4941-a455-ca78d9759fd8</typeId>
+          <typeName>ResendEmailConfirmation</typeName>
+          <typePackageName>IdentityStore.Direct.Web.UI</typePackageName>
+          <typePackageId>63e9ee63-919e-43ec-ac60-e8e271264843</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
+</class>

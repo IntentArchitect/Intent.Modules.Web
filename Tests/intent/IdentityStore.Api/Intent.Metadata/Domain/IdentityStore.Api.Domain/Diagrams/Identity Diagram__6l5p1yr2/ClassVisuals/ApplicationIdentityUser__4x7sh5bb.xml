@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<classVisual id="ea111047-6000-46d8-b84f-f486fd01fb55" zIndex="13">
+  <name>ApplicationIdentityUser</name>
+  <position x="400" y="900" />
+  <size width="200" height="30" />
+  <autoResizeEnabled>true</autoResizeEnabled>
+</classVisual>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="dd1409fe-32e5-4498-9fdc-285a114f4a28" type="Class" typeId="04e12b51-ed12-42a3-9667-a6aa81bb6d10">
+  <comment>A note owned by the signed-in user. OwnerEmail is the user name claim of the access token that created it.</comment>
+  <name>Note</name>
+  <display>Note</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>9db91ef1-8e8f-4457-8c77-f7ffd08bb403</parentFolderId>
+  <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+  <packageName>IdentityStore.Api.Domain</packageName>
+  <traits>
+    <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+  </traits>
+  <children>
+    <element id="ef1bcbb8-2685-4e1c-b04b-6471c4e97b95" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Id</name>
+      <display>Id: guid</display>
+      <typeReference id="0850f6b9-b802-4db7-b155-42ca1650c6b8">
+        <typeId>6b649125-18ea-48fd-a6ba-0bfff0d8f488</typeId>
+        <typeName>guid</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>dd1409fe-32e5-4498-9fdc-285a114f4a28</parentFolderId>
+      <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+      <packageName>IdentityStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b99aac21-9ca4-467f-a3a6-046255a9eed6" name="Primary Key">
+          <definitionPackageName>Intent.Metadata.RDBMS</definitionPackageName>
+          <definitionPackageId>AF8F3810-745C-42A2-93C8-798860DC45B1</definitionPackageId>
+          <properties>
+            <property name="a7a5e921-18b9-43b4-8078-b4ac4e5dae6f" display="Data source" value="Default" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata>
+        <entry key="is-managed-key" value="true" />
+      </metadata>
+    </element>
+    <element id="dacd42b6-e47f-464c-9f37-3aadc29db9b0" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Title</name>
+      <display>Title: string</display>
+      <typeReference id="e3a65482-b697-4c07-9506-8f56aebd26f9">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>dd1409fe-32e5-4498-9fdc-285a114f4a28</parentFolderId>
+      <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+      <packageName>IdentityStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="80b780bf-3d41-4913-a562-c819864e0e9c" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>Content</name>
+      <display>Content: string</display>
+      <typeReference id="f5614070-d222-4cd2-bccf-815975feb88c">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>dd1409fe-32e5-4498-9fdc-285a114f4a28</parentFolderId>
+      <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+      <packageName>IdentityStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="c84c7f6a-0eb5-45a2-bd9b-26f5fa60d6a8" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>OwnerEmail</name>
+      <display>OwnerEmail: string</display>
+      <typeReference id="82336e73-9d95-4c0d-9b31-ed6790195606">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>dd1409fe-32e5-4498-9fdc-285a114f4a28</parentFolderId>
+      <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+      <packageName>IdentityStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="13649b19-4dfe-43ec-967f-0b85a5801dd6" name="Text Limits">
+          <definitionPackageName>Intent.Metadata.Domain.Constraints</definitionPackageName>
+          <definitionPackageId>f852e12f-1a19-4c8d-8192-8393c6ce59da</definitionPackageId>
+          <properties>
+            <property name="97720240-6daf-4cdd-a498-c4e989427e44" display="Min Length" />
+            <property name="e1a84061-6203-4843-b21e-eef5db195803" display="Max Length" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="19c1d578-e44b-4b55-a876-6eadbfa8bb5f" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>CreatedAt</name>
+      <display>CreatedAt: datetime</display>
+      <typeReference id="56b8f637-fad4-49f8-a347-60a946d86cef">
+        <typeId>a4107c29-7851-4121-9416-cf1236908f1e</typeId>
+        <typeName>datetime</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>dd1409fe-32e5-4498-9fdc-285a114f4a28</parentFolderId>
+      <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+      <packageName>IdentityStore.Api.Domain</packageName>
+    </element>
+  </children>
+</class>

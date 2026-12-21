@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="785853b3-d1aa-43f0-abbc-557325589e7e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+  <name>Intent.Angular.Core.TypescriptConfigAppJsonFileTemplate</name>
+  <display>Intent.Angular.Core.TypescriptConfigAppJsonFileTemplate</display>
+  <externalReference>Intent.Angular</externalReference>
+  <parentFolderId>15a6d032-4d33-463e-a48a-fedcb9693300</parentFolderId>
+  <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+  <packageName>IdentityStore.Web</packageName>
+  <metadata>
+    <entry key="status" value="assigned" />
+  </metadata>
+</class>

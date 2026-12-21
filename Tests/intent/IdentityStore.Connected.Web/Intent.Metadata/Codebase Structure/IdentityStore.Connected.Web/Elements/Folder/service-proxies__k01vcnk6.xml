@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="43da00f6-a4a4-4a2c-b5cd-ca847e8f40bc" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>service-proxies</name>
+  <display>service-proxies</display>
+  <parentFolderId>a44cb7cb-5ae8-41c7-a61b-ba499d0d6230</parentFolderId>
+  <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+  <packageName>IdentityStore.Connected.Web</packageName>
+  <children>
+    <element id="1818d87a-0ad2-4bc5-94ad-02c5b489094c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.HttpClients.HttpServiceProxy</name>
+      <display>Intent.Angular.HttpClients.HttpServiceProxy</display>
+      <externalReference>Intent.Angular.HttpClients</externalReference>
+      <parentFolderId>43da00f6-a4a4-4a2c-b5cd-ca847e8f40bc</parentFolderId>
+      <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+      <packageName>IdentityStore.Connected.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

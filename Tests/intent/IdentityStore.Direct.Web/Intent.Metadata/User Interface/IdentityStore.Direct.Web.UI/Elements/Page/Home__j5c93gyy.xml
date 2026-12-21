@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="b99502ea-a6f1-4aa7-8a34-a4eaa2e79be9" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Public landing page. Shows the server's UTC time from GetServerTimeQuery, an unsecured endpoint, so it works signed out; signed in, it also greets the user.</comment>
+  <name>Home</name>
+  <display>Home</display>
+  <externalReference>a584c83e-6d75-4809-abd0-fa51fad5d802</externalReference>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>46ae67a8-16c2-4e01-8b4c-9a281c441542</parentFolderId>
+  <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+  <packageName>IdentityStore.Direct.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Home" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="e6cdd0b0-573d-497b-a232-af77f94a2d78" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <externalReference>01c6dba9-653a-4a85-8d9a-5df9d55783a3</externalReference>
+      <typeReference id="3ac3258e-af66-4e8b-8a56-004890f3f413" />
+      <parentFolderId>b99502ea-a6f1-4aa7-8a34-a4eaa2e79be9</parentFolderId>
+      <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+      <packageName>IdentityStore.Direct.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="eacf281a-b6a8-4776-8f4a-18ddce4afb6b" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Loads the server's UTC time from GetServerTimeQuery (unsecured) for display.</comment>
+      <name>loadServerTime</name>
+      <display>loadServerTime(): void</display>
+      <typeReference id="2123443d-5886-4898-a067-7048963c2687" />
+      <parentFolderId>b99502ea-a6f1-4aa7-8a34-a4eaa2e79be9</parentFolderId>
+      <packageId>63e9ee63-919e-43ec-ac60-e8e271264843</packageId>
+      <packageName>IdentityStore.Direct.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="715f7b07-d010-4647-a6db-eafe849bf7b3">
+          <sourceEnd id="b8c9f85b-6284-4d78-b169-0778948ad20d" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadServerTime</display>
+            <typeReference id="85b6d9df-2963-4bff-b69d-a292da94a312">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="715f7b07-d010-4647-a6db-eafe849bf7b3" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetServerTimeQuery</name>
+            <display>[call] Notes.GetServerTimeQuery: datetime</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="adc310b0-1181-4f39-a5d9-f8b1f43b5038">
+              <typeId>6716f65e-f289-45d3-8f2c-ac11bd7c3554</typeId>
+              <typeName>GetServerTimeQuery</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

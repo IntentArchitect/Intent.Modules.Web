@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="82abd18c-642a-41b6-b6fe-7f0fc5500cb4" type="Proxy" typeId="5da54fe1-4fcc-4103-b44b-9ec78b5115c7">
+  <name>AuthApi</name>
+  <display>AuthApi</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>7125c6a9-2d31-4db4-804f-4f92281155e3</parentFolderId>
+  <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+  <packageName>IdentityStore.Connected.Web.UI</packageName>
+  <traits>
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="1a8ec31e-4d33-40ce-a7d4-e459f2121932" name="[Usable]" />
+  </traits>
+  <metadata>
+    <entry key="angular-auth-proxy-id" value="identity-api" />
+  </metadata>
+  <children>
+    <element id="acd3d3d7-dd9d-45ee-9828-dd05e6e9f06f" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ConfirmEmail</name>
+      <display>ConfirmEmail(userId: string, code: string, changedEmail: string?): string</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="d2b88ed8-196e-464c-b7c6-7534e648c26b">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>82abd18c-642a-41b6-b6fe-7f0fc5500cb4</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="confirm-email" />
+      </metadata>
+      <children>
+        <element id="714feda8-f2f3-4c9f-a3cd-00a39df7c8c8" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>userId</name>
+          <display>in : userId: string</display>
+          <typeReference id="73b768c3-71ee-47c7-83a6-e1abaa60b988">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>acd3d3d7-dd9d-45ee-9828-dd05e6e9f06f</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <element id="6b45117d-4078-492e-b6d8-1546d78e473f" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>code</name>
+          <display>in : code: string</display>
+          <typeReference id="8f8f6e5e-ca53-4a2c-bf14-aa618a052fd1">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>acd3d3d7-dd9d-45ee-9828-dd05e6e9f06f</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <element id="e1f21440-a197-4a7d-a18b-b738159573c1" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>changedEmail</name>
+          <display>in : changedEmail: string?</display>
+          <typeReference id="2adf9861-ea0d-4514-b7ac-c3d0e6d8dbec">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>acd3d3d7-dd9d-45ee-9828-dd05e6e9f06f</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="ad29098b-9e04-4268-8896-608faa6e5099">
+          <sourceEnd id="97325d61-305f-40b3-b10e-59c7c782cfbe" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: ConfirmEmail</display>
+            <typeReference id="94561fb9-30ca-41ae-bfea-9633a49c1979">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="ad29098b-9e04-4268-8896-608faa6e5099" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ConfirmEmail</name>
+            <display>[call] IdentityService.ConfirmEmail(userId: string, code: string, changedEmail: string?): string</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="2a728a33-b7b9-458f-85ac-7da6e9c820e2">
+              <typeId>ba9066d2-84df-441d-9fb7-f9d7be74d597</typeId>
+              <typeName>ConfirmEmail</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="69022a3c-413b-490b-b002-03fdaa4917a4" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ForgotPassword</name>
+      <display>ForgotPassword(resetRequest: ForgotPasswordRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="3df71640-b80a-4b7c-921d-24c02c2dc1a5" />
+      <parentFolderId>82abd18c-642a-41b6-b6fe-7f0fc5500cb4</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="forgot-password" />
+      </metadata>
+      <children>
+        <element id="b80ecbcf-f235-4088-baaa-d0bd75636f69" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resetRequest</name>
+          <display>in : resetRequest: ForgotPasswordRequestDto</display>
+          <typeReference id="1268dc50-48bc-4d62-93b5-eae28a06257b">
+            <typeId>555da44d-aaa4-4471-8004-a558e30c2d41</typeId>
+            <typeName>ForgotPasswordRequestDto</typeName>
+            <typePackageName>IdentityStore.Connected.Web.UI</typePackageName>
+            <typePackageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</typePackageId>
+          </typeReference>
+          <parentFolderId>69022a3c-413b-490b-b002-03fdaa4917a4</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="0393fb39-cb42-48ea-a5da-b5bbc4eaf632">
+          <sourceEnd id="063cf06f-2f25-4ce8-b1c5-64079274a036" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: ForgotPassword</display>
+            <typeReference id="83802ac7-2ec4-49cf-9bf3-55100c53a8ca">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="0393fb39-cb42-48ea-a5da-b5bbc4eaf632" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ForgotPassword</name>
+            <display>[call] IdentityService.ForgotPassword(resetRequest: ForgotPasswordRequestDto): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="8b8b755f-0a8d-4480-ad16-fe9abbb228ed">
+              <typeId>c3914b3f-122c-477d-9770-3f0c33cababc</typeId>
+              <typeName>ForgotPassword</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="7dbfcf37-8026-4bf7-9c1e-cae59d048097" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>Login</name>
+      <display>Login(login: LoginRequestDto, useCookies: bool?, useSessionCookies: bool?): AccessTokenResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="8f6cb7b5-73e3-4f23-89f1-4d47b16436b1">
+        <typeId>b2fd28a2-57a3-45f4-a181-178fad3a9fbb</typeId>
+        <typeName>AccessTokenResponseDto</typeName>
+        <typePackageName>IdentityStore.Connected.Web.UI</typePackageName>
+        <typePackageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</typePackageId>
+      </typeReference>
+      <parentFolderId>82abd18c-642a-41b6-b6fe-7f0fc5500cb4</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="login" />
+      </metadata>
+      <children>
+        <element id="8a956303-eb09-4590-a030-5f1b923ba19a" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>login</name>
+          <display>in : login: LoginRequestDto</display>
+          <typeReference id="baad14f6-c6c6-4f62-a9f9-03ae7cb17e26">
+            <typeId>2a83a7a8-1c70-4fda-bb63-0f71966f4fef</typeId>
+            <typeName>LoginRequestDto</typeName>
+            <typePackageName>IdentityStore.Connected.Web.UI</typePackageName>
+            <typePackageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</typePackageId>
+          </typeReference>
+          <parentFolderId>7dbfcf37-8026-4bf7-9c1e-cae59d048097</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <element id="b9e21950-e4d4-42ea-8765-0c3cb2fa11a1" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>useCookies</name>
+          <display>in : useCookies: bool?</display>
+          <typeReference id="49ff29eb-1668-4f9a-86b8-8b1925f00766">
+            <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+            <typeName>bool</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>7dbfcf37-8026-4bf7-9c1e-cae59d048097</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <element id="dfa0a8d1-bb50-47e6-948b-707efa193b3a" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>useSessionCookies</name>
+          <display>in : useSessionCookies: bool?</display>
+          <typeReference id="b0ee6edd-327e-496b-b054-bbef8a8d229b">
+            <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+            <typeName>bool</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>7dbfcf37-8026-4bf7-9c1e-cae59d048097</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="37bb3d69-7ec6-419f-89fc-789071a9fba3">
+          <sourceEnd id="7f5ddb2d-439c-4a5b-a396-c40fae98c896" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: Login</display>
+            <typeReference id="81aebbc5-4f69-4431-817f-4f6e69446974">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="37bb3d69-7ec6-419f-89fc-789071a9fba3" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>Login</name>
+            <display>[call] IdentityService.Login(login: LoginRequestDto, useCookies: bool?, useSessionCookies: bool?): AccessTokenResponseDto</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="83776303-ab07-4457-b1b7-da203d39a637">
+              <typeId>49c17c36-09e5-4813-adcb-1daf1162d1ad</typeId>
+              <typeName>Login</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="795dbc55-b1a2-4b39-85ff-973e9cf428de" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>Register</name>
+      <display>Register(register: RegisterRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="39af07f0-4b41-4d8a-b669-fb410ada5691" />
+      <parentFolderId>82abd18c-642a-41b6-b6fe-7f0fc5500cb4</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="register" />
+      </metadata>
+      <children>
+        <element id="14b00635-d188-4cff-81cd-0171efdf475c" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>register</name>
+          <display>in : register: RegisterRequestDto</display>
+          <typeReference id="a11bff63-f289-439d-90e1-b92ede0e6029">
+            <typeId>6632c7b2-dc82-4875-98e7-e0c974e70ab0</typeId>
+            <typeName>RegisterRequestDto</typeName>
+            <typePackageName>IdentityStore.Connected.Web.UI</typePackageName>
+            <typePackageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</typePackageId>
+          </typeReference>
+          <parentFolderId>795dbc55-b1a2-4b39-85ff-973e9cf428de</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="efb08e7a-816c-4495-a964-125733177ad5">
+          <sourceEnd id="a2852604-ccb9-43bb-baf8-6c2ffbd7e555" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: Register</display>
+            <typeReference id="073e7f7e-270b-4179-83da-108348d555ab">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="efb08e7a-816c-4495-a964-125733177ad5" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>Register</name>
+            <display>[call] IdentityService.Register(register: RegisterRequestDto): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="d5ef8e58-04a1-407b-8f1a-9b5498d4305e">
+              <typeId>9fe6d518-ec52-45a3-bdf7-a825230f2d93</typeId>
+              <typeName>Register</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="6a792dfa-54eb-4601-b7b7-5c15ccd88de5" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>RenewToken</name>
+      <display>RenewToken(refreshRequest: RefreshRequestDto): AccessTokenResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="7bc0cf7b-1187-448f-860f-73fc9992e0d9">
+        <typeId>b2fd28a2-57a3-45f4-a181-178fad3a9fbb</typeId>
+        <typeName>AccessTokenResponseDto</typeName>
+        <typePackageName>IdentityStore.Connected.Web.UI</typePackageName>
+        <typePackageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</typePackageId>
+      </typeReference>
+      <parentFolderId>82abd18c-642a-41b6-b6fe-7f0fc5500cb4</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="refresh" />
+      </metadata>
+      <children>
+        <element id="9dcb1e47-ee52-4bdd-b73b-3d5133003a0c" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>refreshRequest</name>
+          <display>in : refreshRequest: RefreshRequestDto</display>
+          <typeReference id="21ade6f0-856d-480a-8758-68c0b6f69db6">
+            <typeId>4a6152a2-32eb-40fb-8303-dd09e1010262</typeId>
+            <typeName>RefreshRequestDto</typeName>
+            <typePackageName>IdentityStore.Connected.Web.UI</typePackageName>
+            <typePackageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</typePackageId>
+          </typeReference>
+          <parentFolderId>6a792dfa-54eb-4601-b7b7-5c15ccd88de5</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="32137768-2edd-4a48-97d9-010188d31efe">
+          <sourceEnd id="9fc6fdac-dd26-4a7d-80f1-4002ef8bf824" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: RenewToken</display>
+            <typeReference id="190e80ca-45e4-4e69-89b4-2eac095c264d">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="32137768-2edd-4a48-97d9-010188d31efe" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>Refresh</name>
+            <display>[call] IdentityService.Refresh(refreshRequest: RefreshRequestDto): AccessTokenResponseDto</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="bce44853-b255-4278-8b90-235f135b2385">
+              <typeId>397962cb-618b-448c-90a8-f51600003979</typeId>
+              <typeName>Refresh</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="d090f27b-e112-48fd-9fa3-e1fd992c237c" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ResendConfirmationEmail</name>
+      <display>ResendConfirmationEmail(resendRequest: ResendConfirmationEmailRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="79c0aed9-9bcc-4dcd-85b5-fd3bf8a6c419" />
+      <parentFolderId>82abd18c-642a-41b6-b6fe-7f0fc5500cb4</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="resend-confirmation-email" />
+      </metadata>
+      <children>
+        <element id="658a421f-0872-49b5-854a-7d47d4ac9857" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resendRequest</name>
+          <display>in : resendRequest: ResendConfirmationEmailRequestDto</display>
+          <typeReference id="d46b2d68-e9a0-4850-b866-7f52979ded3a">
+            <typeId>c8432996-d9f5-4a20-8903-b205bd402b32</typeId>
+            <typeName>ResendConfirmationEmailRequestDto</typeName>
+            <typePackageName>IdentityStore.Connected.Web.UI</typePackageName>
+            <typePackageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</typePackageId>
+          </typeReference>
+          <parentFolderId>d090f27b-e112-48fd-9fa3-e1fd992c237c</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="fb8762a9-0022-448d-95af-804b787e26af">
+          <sourceEnd id="4110ce44-060d-4b5d-bf92-1867700f3b48" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: ResendConfirmationEmail</display>
+            <typeReference id="2bb47443-9266-4593-8374-2082016a891c">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="fb8762a9-0022-448d-95af-804b787e26af" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ResendConfirmationEmail</name>
+            <display>[call] IdentityService.ResendConfirmationEmail(resendRequest: ResendConfirmationEmailRequestDto): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="7589a4c0-3a47-4848-a79f-27d86e56fbd6">
+              <typeId>84ba1b7c-bdc2-4225-8319-c1f2f1103fe6</typeId>
+              <typeName>ResendConfirmationEmail</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+    <element id="59dd7ebf-36aa-400e-a7cc-a806c1bcb28c" type="Proxy Operation" typeId="240c07ea-70a8-4479-b5ee-b2f5476212d3">
+      <name>ResetPassword</name>
+      <display>ResetPassword(resetRequest: ResetPasswordRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="66b17e1c-6a81-429a-b87d-e008951c2556" />
+      <parentFolderId>82abd18c-642a-41b6-b6fe-7f0fc5500cb4</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+      <traits>
+        <trait id="12bec4f8-487a-40f8-a6d2-c519d995eb38" name="[Invokable Service Operation]" />
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <metadata>
+        <entry key="angular-auth-operation-id" value="reset-password" />
+      </metadata>
+      <children>
+        <element id="df79f9a7-eccd-4094-8ee9-68bff3f6169e" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>resetRequest</name>
+          <display>in : resetRequest: ResetPasswordRequestDto</display>
+          <typeReference id="c6cfb192-8cf2-4227-896a-f0c29a787c56">
+            <typeId>bdbeb76a-b65f-485a-b45c-81cef4a6f8f7</typeId>
+            <typeName>ResetPasswordRequestDto</typeName>
+            <typePackageName>IdentityStore.Connected.Web.UI</typePackageName>
+            <typePackageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</typePackageId>
+          </typeReference>
+          <parentFolderId>59dd7ebf-36aa-400e-a7cc-a806c1bcb28c</parentFolderId>
+          <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+          <packageName>IdentityStore.Connected.Web.UI</packageName>
+        </element>
+        <association id="d09a4c07-c303-4ce8-8b65-925a074d9770">
+          <sourceEnd id="b7a38d1a-cd24-438c-98ab-edf872da22d1" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: ResetPassword</display>
+            <typeReference id="7d3deb34-9e9e-474e-b893-aff011d41eca">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="d09a4c07-c303-4ce8-8b65-925a074d9770" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>ResetPassword</name>
+            <display>[call] IdentityService.ResetPassword(resetRequest: ResetPasswordRequestDto): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="510e8377-b770-47b9-b235-c756b571a26e">
+              <typeId>5d647d13-fa90-4c4e-bc57-36924addafa6</typeId>
+              <typeName>ResetPassword</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

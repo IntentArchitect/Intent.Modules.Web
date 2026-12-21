@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="8985808c-611c-4d17-915e-fe5364ffb315" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>RegisterRequestDto</name>
+  <display>RegisterRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>5ec176b6-d4c2-4655-96b6-7ba08d3c461e</parentFolderId>
+  <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+  <packageName>AngularMaterialApp.Jwt.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="register-request" />
+  </metadata>
+  <children>
+    <element id="355af5ac-dbd7-4427-8767-3b85434ea6db" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>email</name>
+      <display>email: string</display>
+      <typeReference id="65bf4063-d32e-48ce-aa5e-4145e10601a1">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>8985808c-611c-4d17-915e-fe5364ffb315</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+    </element>
+    <element id="e4987809-ca1f-4ce3-acbd-73bdf43d9c1c" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>password</name>
+      <display>password: string</display>
+      <typeReference id="90769e82-05d9-4407-b1bf-a2d580c37350">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>8985808c-611c-4d17-915e-fe5364ffb315</parentFolderId>
+      <packageId>ec4de101-6e56-4e68-a811-46a1d123cb21</packageId>
+      <packageName>AngularMaterialApp.Jwt.UI</packageName>
+    </element>
+  </children>
+</class>

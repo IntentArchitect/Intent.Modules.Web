@@ -1,0 +1,19 @@
+<mat-card class="account-page">
+  <mat-card-header>
+    <mat-card-title>Confirm email</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if (successMessage) {
+      <p class="account-success" role="status">{{ successMessage }}</p>
+    }
+    @if (errorMessage) {
+      <p class="account-error" role="alert">{{ errorMessage }}</p>
+    }
+    @if (!successMessage && !errorMessage) {
+      <p>Confirming your email...</p>
+    }
+  </mat-card-content>
+  <mat-card-actions class="account-links">
+    <a mat-button routerLink="/account/login">Sign in</a>
+  </mat-card-actions>
+</mat-card>

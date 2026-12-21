@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c1f8be22-e5c9-4bea-a01f-e083887921ed" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>ResendEmailConfirmation</name>
+  <display>ResendEmailConfirmation</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>b458f4bb-a9a1-4593-98cc-227953b820d7</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/account/resend-email-confirmation" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Resend email confirmation" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <metadata>
+    <entry key="angular-auth-page-id" value="jwt-resend-email-confirmation" />
+  </metadata>
+  <children>
+    <association id="a3db3c74-4fda-4155-9c6b-101f6d5adc9e">
+      <sourceEnd id="fd8c762f-7d52-4e7d-aff8-0aa19cb7f032" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: ResendEmailConfirmation</display>
+        <typeReference id="2c1ff081-5eed-49d0-90ef-8908b759eac7">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="a3db3c74-4fda-4155-9c6b-101f6d5adc9e" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>ResendConfirmationEmail</name>
+        <display>[call] IdentityApi.ResendConfirmationEmail(resendRequest: ResendConfirmationEmailRequestDto): void</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="8c45fd8d-e60f-490a-befe-599e2b133e08">
+          <typeId>60885030-8f82-4d62-8232-b419bfb2e5b4</typeId>
+          <typeName>ResendConfirmationEmail</typeName>
+          <typePackageName>IdentityStore.Web.UI</typePackageName>
+          <typePackageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
+    <element id="40e81823-e6b1-4d29-b981-00422f0a139f" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="924d4726-c660-4393-82fe-d9424d3278ae" />
+      <parentFolderId>c1f8be22-e5c9-4bea-a01f-e083887921ed</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+  </children>
+</class>

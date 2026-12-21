@@ -64,24 +64,6 @@
   <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" />
   <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
   <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="DotNetBackEndService.Application/DotNetBackEndService.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="e5bb6239-d7c9-4c3e-a4cf-006ddad1c3c6" />
-  <file path="DotNetBackEndService.Application/Mappings/Products/ProductDtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="23627eb6-569c-4767-be6c-1976f8beab5f" />
-  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="0ca0689c-3009-4e48-b4f5-e81ddbb6dd7c" />
-  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="0ca0689c-3009-4e48-b4f5-e81ddbb6dd7c" />
-  <file path="DotNetBackEndService.Application/Products/CreateProduct/CreateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="0ca0689c-3009-4e48-b4f5-e81ddbb6dd7c" />
-  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b245d86c-62e7-410b-a066-ecfd3646b041" />
-  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b245d86c-62e7-410b-a066-ecfd3646b041" />
-  <file path="DotNetBackEndService.Application/Products/DeleteProduct/DeleteProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b245d86c-62e7-410b-a066-ecfd3646b041" />
-  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9" />
-  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9" />
-  <file path="DotNetBackEndService.Application/Products/GetProductById/GetProductByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="b3ede351-b295-4f5d-a6ca-10d0fb1dc8d9" />
-  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="f94c172b-7042-4cf5-a12f-cc24348e5bef" />
-  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="f94c172b-7042-4cf5-a12f-cc24348e5bef" />
-  <file path="DotNetBackEndService.Application/Products/GetProducts/GetProductsQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="f94c172b-7042-4cf5-a12f-cc24348e5bef" />
-  <file path="DotNetBackEndService.Application/Products/ProductDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="23627eb6-569c-4767-be6c-1976f8beab5f" />
-  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommand.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="369fef90-b3c8-43d0-aa05-e504832b0acb" />
-  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="369fef90-b3c8-43d0-aa05-e504832b0acb" />
-  <file path="DotNetBackEndService.Application/Products/UpdateProduct/UpdateProductCommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="369fef90-b3c8-43d0-aa05-e504832b0acb" />
   <file path="DotNetBackEndService.Application/Security/Permissions.cs" templateId="Intent.AspNetCore.Permissions" />
   <file path="DotNetBackEndService.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="DotNetBackEndService.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />

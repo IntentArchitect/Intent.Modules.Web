@@ -1,0 +1,23 @@
+<div class="quick-sign-in-page">
+  <h1 class="page-title">Quick sign-in</h1>
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="sign-in-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" data-testid="quick-email" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" data-testid="quick-password" />
+        </mat-form-field>
+        <div class="button-row">
+          <button mat-flat-button color="primary" type="submit" [disabled]="isLoading" data-testid="quick-submit">Sign in</button>
+        </div>
+      </form>
+      @if (serviceErrors.signInError) {
+        <p class="error-message" data-testid="quick-error">{{ serviceErrors.signInError }}</p>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

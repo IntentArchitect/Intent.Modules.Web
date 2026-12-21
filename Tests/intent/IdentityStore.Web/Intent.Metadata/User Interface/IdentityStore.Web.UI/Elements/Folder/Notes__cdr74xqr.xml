@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="df7f1ca5-fdfd-4c76-a9c3-d283c9e2b172" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Notes</name>
+  <display>Notes</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+</class>

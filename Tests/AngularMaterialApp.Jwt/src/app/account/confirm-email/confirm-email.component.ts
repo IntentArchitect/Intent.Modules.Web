@@ -3,8 +3,8 @@ import { inject, Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink, Router, ActivatedRoute } from '@angular/router';
-import { AuthService } from './../../auth/auth.service';
 import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/intent.decorators';
+import { IdentityApi } from './../../service-proxies/account/identity-api/identity-api';
 
 @IntentMerge()
 @Component({
@@ -15,7 +15,7 @@ import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/inte
   styleUrls: ['confirm-email.component.scss'],
 })
 export class ConfirmEmailComponent implements OnInit {
-  private readonly auth: AuthService = inject(AuthService);
+  private readonly identityApi: IdentityApi = inject(IdentityApi);
   private readonly accountRouter: Router = inject(Router);
   private readonly accountRoute: ActivatedRoute = inject(ActivatedRoute);
   errorMessage: string | null = null;
@@ -33,7 +33,7 @@ export class ConfirmEmailComponent implements OnInit {
       this.errorMessage = 'The confirmation link is incomplete.';
       return;
     }
-    this.auth.confirmEmail(userId, code, this.accountRoute.snapshot.queryParamMap.get('changedEmail'))
+    this.identityApi.confirmEmail(userId, code, this.accountRoute.snapshot.queryParamMap.get('changedEmail'))
       .subscribe({
         next: () => this.successMessage = 'Thank you for confirming your email.',
         error: () => this.errorMessage = 'Your email could not be confirmed. The link may have expired.'

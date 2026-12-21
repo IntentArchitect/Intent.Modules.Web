@@ -1,0 +1,27 @@
+<div class="tools-page">
+  <h1 class="page-title">Account tools</h1>
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" [formControl]="email" data-testid="tools-email" />
+        @if (email.hasError('email')) {
+          <mat-error>Enter a valid email</mat-error>
+        }
+      </mat-form-field>
+      <div class="button-row">
+        <button mat-flat-button color="primary" [disabled]="isLoading" (click)="submit('resend')" data-testid="tools-resend">Resend confirmation</button>
+        <button mat-stroked-button [disabled]="isLoading" (click)="submit('reset')" data-testid="tools-reset">Send reset code</button>
+      </div>
+      @if (message) {
+        <p data-testid="tools-message">{{ message }}</p>
+      }
+      @if (serviceErrors.resendConfirmationError) {
+        <p class="error-message">{{ serviceErrors.resendConfirmationError }}</p>
+      }
+      @if (serviceErrors.sendResetCodeError) {
+        <p class="error-message">{{ serviceErrors.sendResetCodeError }}</p>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="5da353fc-b0b1-4545-a92d-5d0133e6308c" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>environments</name>
+  <display>environments</display>
+  <parentFolderId>c71d3910-2281-4ddf-83b0-f6abd763ca51</parentFolderId>
+  <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+  <packageName>IdentityStore.Upgrade.Web</packageName>
+  <children>
+    <element id="238d0092-9558-46be-8c9d-bd8fdd573769" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.Environment</name>
+      <display>Intent.Angular.Environment.Environment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>5da353fc-b0b1-4545-a92d-5d0133e6308c</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="31a4a22b-ff09-4893-99eb-d1b6480c0688" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentDotDevelopment</name>
+      <display>Intent.Angular.Environment.EnvironmentDotDevelopment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>5da353fc-b0b1-4545-a92d-5d0133e6308c</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="80872cfc-ef11-4823-9fe7-db122d133896" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentTypes</name>
+      <display>Intent.Angular.Environment.EnvironmentTypes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>5da353fc-b0b1-4545-a92d-5d0133e6308c</parentFolderId>
+      <packageId>685cb419-1d97-4457-87b1-3fcc67e5f44b</packageId>
+      <packageName>IdentityStore.Upgrade.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

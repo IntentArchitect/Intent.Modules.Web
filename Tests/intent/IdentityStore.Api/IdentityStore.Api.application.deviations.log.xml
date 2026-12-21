@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<deviationsLog>
+  <files>
+    <file>
+      <correlationId>Intent.AspNetCore.Program#1cd01e57-f34b-4489-9b82-ad25c3d6e489</correlationId>
+      <path>IdentityStore.Api.Api/Program.cs</path>
+      <count>2</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-18T19:07:12.4888686Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.6987055Z</approvedAt>
+      <deviationsHash>86ED21B07646FB3F2069C9059DEE3887E61AB85E289EDBD572E03B8F01BC9362</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#dc685817-c13c-4cc2-ace1-6ef98b028b04</correlationId>
+      <path>IdentityStore.Api.Application/Notes/CreateNote/CreateNoteCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-18T19:07:12.4889389Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.7149231Z</approvedAt>
+      <deviationsHash>2C67B56149A3A7F9D9609BF08E5D279874DE98157B6D0E09DD96BD7F8FA011EF</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.CommandHandler#025b3bed-93cb-49f9-aaf9-7270a93d11d9</correlationId>
+      <path>IdentityStore.Api.Application/Notes/DeleteNote/DeleteNoteCommandHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-18T19:07:12.4889434Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.7306382Z</approvedAt>
+      <deviationsHash>DCE521D14C2E0714C7A1F97660A4E026773E9AFA2ACAA57C79A509A1049BC853</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.QueryHandler#38791e2d-5237-4ad3-a9a2-fb8fb3b0ee5f</correlationId>
+      <path>IdentityStore.Api.Application/Notes/GetAllNotes/GetAllNotesQueryHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-18T19:07:12.4889612Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.744711Z</approvedAt>
+      <deviationsHash>237CB41F5FE9C070490923D9AF2C5ED350A6B02BD02F82822D2A107AF394FD79</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.QueryHandler#b3654dd0-d66b-41dd-ade2-a6e8aafce26d</correlationId>
+      <path>IdentityStore.Api.Application/Notes/GetMyNotes/GetMyNotesQueryHandler.cs</path>
+      <count>3</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-18T19:07:12.4889667Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.7566841Z</approvedAt>
+      <deviationsHash>AAD1E3B486823E71B881489916921CC90458B75DDE0085A278AC73FF458EA2B7</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.Application.MediatR.QueryHandler#6716f65e-f289-45d3-8f2c-ac11bd7c3554</correlationId>
+      <path>IdentityStore.Api.Application/Notes/GetServerTime/GetServerTimeQueryHandler.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-12-18T19:07:12.4889705Z</updatedAt>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.7720849Z</approvedAt>
+      <deviationsHash>7998DA232E90CBE4C14477850DE0679224EF8B4688AC58BCD5BE2358002ABAE6</deviationsHash>
+    </file>
+  </files>
+  <customFiles>
+    <customFile>
+      <path>Tests/IdentityStore.Api/IdentityStore.Api.Api/appsettings.Development.json</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.6814588Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Tests/IdentityStore.Api/IdentityStore.Api.Api/Services/DevelopmentSeeder.cs</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.651697Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Tests/IdentityStore.Api/tools/e2e/identity-e2e.mjs</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.7885621Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Tests/IdentityStore.Api/tools/e2e/package-lock.json</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.8064413Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Tests/IdentityStore.Api/tools/e2e/package.json</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.822705Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Tests/IdentityStore.Api/tools/README.md</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.8441203Z</approvedAt>
+    </customFile>
+    <customFile>
+      <path>Tests/IdentityStore.Api/tools/smtp-sink.mjs</path>
+      <approvedByAccountName>jp.seini@intentarchitect.com</approvedByAccountName>
+      <approvedByDisplayName>JP Seini</approvedByDisplayName>
+      <approvedAt>2026-12-21T10:33:11.8536487Z</approvedAt>
+    </customFile>
+  </customFiles>
+</deviationsLog>

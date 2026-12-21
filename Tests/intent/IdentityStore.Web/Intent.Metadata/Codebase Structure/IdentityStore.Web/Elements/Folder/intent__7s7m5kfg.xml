@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="b7c39970-e644-4ce3-a0f6-267bb0eff366" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>intent</name>
+  <display>intent</display>
+  <parentFolderId>9737bb76-2e47-42d4-95ff-e6cd6655a8b7</parentFolderId>
+  <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+  <packageName>IdentityStore.Web</packageName>
+  <children>
+    <element id="8e4ec5e7-7ad3-43d2-88c6-6db6b26de991" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Shared.IntentDecorators</name>
+      <display>Intent.Angular.Shared.IntentDecorators</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>b7c39970-e644-4ce3-a0f6-267bb0eff366</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

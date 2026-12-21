@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="67f94eb0-9703-4aae-a077-b3500daaed3d" type="Layout" typeId="776a9393-6b23-4a8c-8937-fd7e833fa0ef">
+  <comment>The application shell. The Header shows the app name, theme toggle and the Profile region's user menu; the Sider lists the main menu entries (one per Navigation from this Layout); pages render in the router outlet.</comment>
+  <name>MainLayout</name>
+  <display>MainLayout</display>
+  <externalReference>c1c2682d-7a09-446d-8a19-d24d63cc99e4</externalReference>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>73b5ff9d-904f-4b51-a5be-8c311d06a01f</parentFolderId>
+  <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+  <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <association id="d93be5dd-3b19-4757-be4a-9d44c413b883">
+      <sourceEnd id="3353107a-5cf7-4f3d-8311-156ded28f1fe" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="95cddeb9-f201-414b-afb5-e535be7bdc5a">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="d93be5dd-3b19-4757-be4a-9d44c413b883" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToExamplePage</name>
+        <display>[navigate] ExamplePage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="283eaf4f-68e2-45fc-9bc2-c5383bef548e">
+          <typeId>75a4ed41-50bf-49af-bd01-6627af5af7e2</typeId>
+          <typeName>ExamplePage</typeName>
+          <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+          <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+        </typeReference>
+        <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+    </association>
+    <association id="3af198fa-ead4-4519-9079-04bba20cda2e">
+      <sourceEnd id="ecba9577-f266-4185-a4a6-a5519034bea2" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="724699bf-8d48-4cec-a855-8fa252d561c3">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="3af198fa-ead4-4519-9079-04bba20cda2e" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToHome</name>
+        <display>[navigate] Home</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="3166d8f5-5e76-41e3-b1c9-cd1f249a13fa">
+          <typeId>b4538b9d-8a9b-43a6-a296-a3dcb878835a</typeId>
+          <typeName>Home</typeName>
+          <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+          <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+        </typeReference>
+        <externalReference>46777793-99fe-4560-b9b7-6dd8527b0c12</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>46777793-99fe-4560-b9b7-6dd8527b0c12</externalReference>
+    </association>
+    <association id="52263d73-438f-4db5-9f73-3ed77fbec2d5">
+      <comment>Side menu entry 'My notes'.</comment>
+      <sourceEnd id="a4250ee6-3fdc-4bd1-bd88-10937a02643b" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="ace69de0-1fb6-43aa-8079-e95f0b0e233d">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="52263d73-438f-4db5-9f73-3ed77fbec2d5" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Side menu entry 'My notes'.</comment>
+        <name>NavigateToNotesPage</name>
+        <display>[navigate] NotesPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="4a564aa3-19d3-490d-9c29-f6b8fc508844">
+          <typeId>56079103-d784-4efa-95f4-f3b6ecbd8c56</typeId>
+          <typeName>NotesPage</typeName>
+          <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+          <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="065375eb-cbb3-43d3-b840-dabc0b0c3317">
+      <comment>Side menu entry 'All notes', for Admins.</comment>
+      <sourceEnd id="8f4ff903-91d0-4b23-8a8f-9313804d483c" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="6a73fcfe-51e9-47f6-a230-60b51d8f8fa6">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="065375eb-cbb3-43d3-b840-dabc0b0c3317" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Side menu entry 'All notes', for Admins.</comment>
+        <name>NavigateToAdminNotesPage</name>
+        <display>[navigate] AdminNotesPage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="f2287da0-cda7-46cf-a2e1-a8e40e1281b6">
+          <typeId>de3e1906-fe91-4eff-a357-45edd319182e</typeId>
+          <typeName>AdminNotesPage</typeName>
+          <typePackageName>IdentityStore.Upgrade.Web.UI</typePackageName>
+          <typePackageId>a2cca222-b550-4747-941f-1498a8f29a53</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
+</class>

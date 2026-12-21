@@ -34,6 +34,29 @@
     <entry key="angular-auth-page-id" value="jwt-register" />
   </metadata>
   <children>
+    <association id="2c16dc84-301b-4aed-80b8-ed2b55b30583">
+      <sourceEnd id="547a76a5-1bec-4134-a4f1-4c9f9cbea3ce" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: Register</display>
+        <typeReference id="3c2a12a3-fa8a-4808-b3a2-4bfeaf5b38d6">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="2c16dc84-301b-4aed-80b8-ed2b55b30583" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>Register</name>
+        <display>[call] IdentityApi.Register(register: RegisterRequestDto): void</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="a5948046-b834-490e-a4e8-e1ad9a34c51d">
+          <typeId>1e96bf37-8bfe-438a-893a-436c19c6adf6</typeId>
+          <typeName>Register</typeName>
+          <typePackageName>AngularMaterialApp.Jwt.UI</typePackageName>
+          <typePackageId>ec4de101-6e56-4e68-a811-46a1d123cb21</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
     <element id="cf01c797-fc13-40ba-a92b-f1e7762f43d8" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
       <name>ngOnInit</name>
       <display>ngOnInit(): void</display>

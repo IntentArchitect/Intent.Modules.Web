@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="ea111047-6000-46d8-b84f-f486fd01fb55" type="Class" typeId="04e12b51-ed12-42a3-9667-a6aa81bb6d10">
+  <name>ApplicationIdentityUser</name>
+  <display>ApplicationIdentityUser</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>31523e08-4e2a-4981-8c61-a97aeba724f4</parentFolderId>
+  <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+  <packageName>IdentityStore.Api.Domain</packageName>
+  <traits>
+    <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="dd205b32-b48b-4c77-98f5-faefb2c047ce" name="Table">
+      <definitionPackageName>Intent.Metadata.RDBMS</definitionPackageName>
+      <definitionPackageId>AF8F3810-745C-42A2-93C8-798860DC45B1</definitionPackageId>
+      <properties>
+        <property name="2b3a9df7-65e1-4800-b919-bef1a6b8f5a9" display="Name" />
+        <property name="13e6101f-0e37-4eda-a6ae-ec48cd9f8f4b" display="Schema" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <association id="dbb7a749-e316-49a3-b20c-e06d806a861c">
+      <sourceEnd id="bd6984d3-05c5-4b97-91ee-aced5156e6b4" type="Generalization Source End" typeId="8190bf43-222c-4b53-8a44-14626efe3574">
+        <display>: ApplicationIdentityUser</display>
+        <typeReference id="0e4df83b-0282-42d4-9d97-3706aa502c36">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="dbb7a749-e316-49a3-b20c-e06d806a861c" type="Generalization Target End" typeId="4686cc1d-b4d8-4b99-b45b-f77bd5496946">
+        <name>base</name>
+        <display>extends IdentityUser&lt;string&gt;</display>
+        <typeReference id="24922e10-c56e-4ee5-9a5f-e4de13fb4f7a">
+          <typeId>f6505b15-dced-4beb-9a58-e7b5447a7c73</typeId>
+          <typeName>IdentityUser</typeName>
+          <typePackageName>Intent.AspNetCore.Identity.Domain</typePackageName>
+          <typePackageId>d1f3cf7b-cd9a-431f-af26-a86aec1ace6f</typePackageId>
+          <genericTypeParameters>
+            <genericTypeParameter id="2ddf3415-d80d-4456-95f5-d99071a943b4">
+              <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+              <typeName>string</typeName>
+              <genericTypeId>d618eff4-adab-4f6d-a758-6ecad2eb8429</genericTypeId>
+              <typePackageName>Intent.Common.Types</typePackageName>
+              <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+            </genericTypeParameter>
+          </genericTypeParameters>
+        </typeReference>
+      </targetEnd>
+      <associationType>Generalization</associationType>
+      <associationTypeId>5de35973-3ac7-4e65-b48c-385605aec561</associationTypeId>
+    </association>
+    <element id="8356b6de-fb1f-4176-b84a-3a33b14eb22f" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>RefreshToken</name>
+      <display>RefreshToken: string?</display>
+      <typeReference id="cfc01fd8-c556-4f9d-966d-947a7a82b6fa">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>ea111047-6000-46d8-b84f-f486fd01fb55</parentFolderId>
+      <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+      <packageName>IdentityStore.Api.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="6347286E-A637-44D6-A5D7-D9BE5789CA7A" name="Text Constraints">
+          <definitionPackageName>Intent.Metadata.RDBMS</definitionPackageName>
+          <definitionPackageId>AF8F3810-745C-42A2-93C8-798860DC45B1</definitionPackageId>
+          <properties>
+            <property name="1288cfcd-ee51-437e-9713-73b80118f026" display="SQL Data Type" value="DEFAULT" />
+            <property name="A04CC24D-81FB-4EA2-A34A-B3C58E04DCFD" display="MaxLength" />
+            <property name="67EC4CF4-7706-4B39-BC7C-DF539EE2B0AF" display="IsUnicode" value="false" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="62955332-097a-422d-92ff-04758f723420" type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
+      <name>RefreshTokenExpired</name>
+      <display>RefreshTokenExpired: datetime?</display>
+      <typeReference id="6577096c-ee95-4aab-a737-aba2656724b7">
+        <typeId>a4107c29-7851-4121-9416-cf1236908f1e</typeId>
+        <typeName>datetime</typeName>
+        <isNullable>true</isNullable>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>ea111047-6000-46d8-b84f-f486fd01fb55</parentFolderId>
+      <packageId>31523e08-4e2a-4981-8c61-a97aeba724f4</packageId>
+      <packageName>IdentityStore.Api.Domain</packageName>
+    </element>
+  </children>
+</class>

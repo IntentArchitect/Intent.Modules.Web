@@ -17,7 +17,7 @@ export class MainProfileComponent {
   private readonly router: Router = inject(Router);
 
   login(): void {
-    this.auth.login(this.router.url);
+    this.auth.redirectToLogin(this.router.url);
   }
 
   logout(): void {

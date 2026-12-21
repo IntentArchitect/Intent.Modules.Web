@@ -1,0 +1,3 @@
+tools/mail/
+tools/e2e/node_modules/
+tools/e2e/results-*.json

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="1444f3c5-cf09-4595-8ab8-effcae219cfd" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Migrations</name>
+  <display>Migrations</display>
+  <parentFolderId>bf96866b-386d-4b3c-b161-97389c89a272</parentFolderId>
+  <packageId>ac1a09d2-0083-4fa1-a1d5-fde80632101f</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="63f20315-4f48-41c4-9246-2975e84f541c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.EntityFrameworkCore.DbMigrationsReadMe</name>
+      <display>Intent.EntityFrameworkCore.DbMigrationsReadMe</display>
+      <externalReference>Intent.EntityFrameworkCore</externalReference>
+      <parentFolderId>1444f3c5-cf09-4595-8ab8-effcae219cfd</parentFolderId>
+      <packageId>ac1a09d2-0083-4fa1-a1d5-fde80632101f</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

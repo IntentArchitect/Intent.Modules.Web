@@ -1,0 +1,11 @@
+{
+  "name": "identitystore-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node identity-e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

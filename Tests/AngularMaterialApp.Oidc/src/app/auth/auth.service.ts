@@ -51,9 +51,9 @@ function readString(claims: Record<string, unknown> | null | undefined, ...keys:
 const RETURN_URL_KEY = 'auth.returnUrl';
 
 /**
- * Signs users in at an OpenID Connect provider with the Authorization Code flow and PKCE (angular-auth-oidc-client,
- * configured in auth.config.ts from environment.auth). The provider returns to the app root, which then navigates
- * back to the page the user started from. Roles come from the user info and, when it is a JWT, the access token.
+ * The signed-in user's session, for the Authentication chosen on the User Interface package's Security stereotype:
+ * Bearer Token (JWT) or Single Sign-On (OpenID Connect). The Intent.Angular.Authentication README describes how each
+ * signs in, renews and keeps the session.
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -91,13 +91,13 @@ export class AuthService {
   }
 
   /** Redirects to the provider's sign-in page, returning to `returnUrl` afterwards. */
-  login(returnUrl?: string): void {
+  redirectToLogin(returnUrl?: string): void {
     sessionStorage.setItem(RETURN_URL_KEY, returnUrl || '/');
     this.oidc.authorize();
   }
 
   /** Renews the session (refresh token or silent renew). Emits false when the provider wants the user to sign in again. */
-  refresh(): Observable<boolean> {
+  refreshSession(): Observable<boolean> {
     return this.oidc.forceRefreshSession().pipe(
       map(result => {
         this.user.set(result.isAuthenticated ? this.toUser(result.userData, result.accessToken) : null);

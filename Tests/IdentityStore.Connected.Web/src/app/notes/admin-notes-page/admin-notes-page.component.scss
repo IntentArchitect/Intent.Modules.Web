@@ -1,0 +1,17 @@
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: auto;
+}
+
+.admin-notes-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $spacing-lg;
+}
+
+table {
+  width: 100%;
+}

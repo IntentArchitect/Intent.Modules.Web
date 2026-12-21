@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="d5ae6e70-b590-406e-8140-a43e463da143" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Hand-modelled registration form (email, password) calling IdentityApi.Register, then shows a message to check the inbox.</comment>
+  <name>SignUpPage</name>
+  <display>SignUpPage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>bd665463-c8ad-4a3a-967b-5aaefc47aee6</parentFolderId>
+  <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+  <packageName>IdentityStore.Custom.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/sign-up" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Sign up" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="ae2baa78-59f4-4cac-ba2d-61763e00c727" name="Unsecured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="e2f40153-e0f0-49c8-af1d-6efb08a086a5" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="f520ac41-341b-4420-9e5a-9bbd15612bc8" />
+      <parentFolderId>d5ae6e70-b590-406e-8140-a43e463da143</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="029fe5a9-fac8-49cb-a71a-b5c99f8360bc" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Registers through IdentityApi.Register.</comment>
+      <name>signUp</name>
+      <display>signUp(email: string, password: string): void</display>
+      <sort-children>manually</sort-children>
+      <typeReference id="69f92b03-919a-4bde-95ad-074d5ff77fa5" />
+      <parentFolderId>d5ae6e70-b590-406e-8140-a43e463da143</parentFolderId>
+      <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+      <packageName>IdentityStore.Custom.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <element id="351b0082-be57-411a-9407-cc06cf597fb6" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>email</name>
+          <display>in : email: string</display>
+          <typeReference id="3c693c13-f276-48ff-a1a2-3fc7972cd07d">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>029fe5a9-fac8-49cb-a71a-b5c99f8360bc</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <element id="203594f8-3f4b-4836-a532-9c8804d3f2d2" type="Parameter" typeId="c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b">
+          <name>password</name>
+          <display>in : password: string</display>
+          <typeReference id="78ceb921-0d6d-4b37-9c5e-18f8cf8cab2c">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>029fe5a9-fac8-49cb-a71a-b5c99f8360bc</parentFolderId>
+          <packageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</packageId>
+          <packageName>IdentityStore.Custom.Web.UI</packageName>
+        </element>
+        <association id="8af81014-ce8b-4303-ad70-9a4eddebdd85">
+          <sourceEnd id="21793c27-00cf-40a7-b9dc-0179b1ea4153" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: signUp</display>
+            <typeReference id="a9ec2338-04ec-47b6-8164-3925aaf9b355">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="8af81014-ce8b-4303-ad70-9a4eddebdd85" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>Register</name>
+            <display>[call] IdentityApi.Register(register: RegisterRequestDto): void</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="bba78806-e39a-45b0-81a4-8e265349fcb8">
+              <typeId>7a779064-03f8-403b-bfdc-05a931cf6322</typeId>
+              <typeName>Register</typeName>
+              <typePackageName>IdentityStore.Custom.Web.UI</typePackageName>
+              <typePackageId>d329fbd2-b123-4666-aae2-e7eb1fd322ca</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

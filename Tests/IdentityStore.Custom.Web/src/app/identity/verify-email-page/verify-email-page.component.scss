@@ -1,0 +1,19 @@
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: auto;
+}
+
+.identity-page {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-lg;
+}
+
+.identity-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}

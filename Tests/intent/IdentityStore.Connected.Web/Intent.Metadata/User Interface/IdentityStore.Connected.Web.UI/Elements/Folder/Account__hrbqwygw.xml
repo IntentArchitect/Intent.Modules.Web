@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="bb1cefe3-1e83-4c69-b3b2-2c4970b0649c" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Account</name>
+  <display>Account</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</parentFolderId>
+  <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+  <packageName>IdentityStore.Connected.Web.UI</packageName>
+</class>

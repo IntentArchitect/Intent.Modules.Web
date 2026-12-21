@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<associationVisual id="dbb7a749-e316-49a3-b20c-e06d806a861c" zIndex="14">
+  <name>ApplicationIdentityUser_to_base</name>
+  <sourceId>ea111047-6000-46d8-b84f-f486fd01fb55</sourceId>
+  <targetId>f6505b15-dced-4beb-9a58-e7b5447a7c73</targetId>
+  <targetPrefPoint x="100" y="310" />
+</associationVisual>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4b82fe67-de3b-4d41-a7e5-02644620dce7" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <comment>Shows the signed-in user's email and whether it is confirmed, from the backend's IdentityService.GetInfo (a secured endpoint) called directly rather than through the IdentityApi Proxy.</comment>
+  <name>ProfilePage</name>
+  <display>ProfilePage</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>4cfd0dd4-3073-43cd-bd01-494d3edb32e6</parentFolderId>
+  <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+  <packageName>IdentityStore.Web.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/profile" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Profile" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="012f5173-6419-4006-a9a8-ab5c20b8a42e" name="Secured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" />
+        <property name="f7079953-a05f-4ca6-b51a-40f160460003" display="Policy" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="fa7bb780-7cc4-4643-8892-7bdf12efa343" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="29b288cf-9445-45c1-82fa-814c16f90280" />
+      <parentFolderId>4b82fe67-de3b-4d41-a7e5-02644620dce7</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+    <element id="4703ef63-33f6-4e24-8f80-c452e3731295" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <comment>Loads the user's email and confirmation state from IdentityService.GetInfo.</comment>
+      <name>loadProfile</name>
+      <display>loadProfile(): void</display>
+      <typeReference id="300af22c-589d-44e3-bacf-05ccb067848b" />
+      <parentFolderId>4b82fe67-de3b-4d41-a7e5-02644620dce7</parentFolderId>
+      <packageId>d69b6981-e663-4bfd-b4b6-33afe5327bfc</packageId>
+      <packageName>IdentityStore.Web.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+      <children>
+        <association id="c9cd7193-4a5e-4318-9bc5-9158f0152757">
+          <sourceEnd id="e29daca9-6065-4dd3-9863-0723b620ea99" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+            <display>: loadProfile</display>
+            <typeReference id="acf44667-3cc1-4692-a789-bdae626e34a6">
+              <isNavigable>false</isNavigable>
+            </typeReference>
+          </sourceEnd>
+          <targetEnd id="c9cd7193-4a5e-4318-9bc5-9158f0152757" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+            <name>GetInfo</name>
+            <display>[call] IdentityService.GetInfo(): InfoResponseDto</display>
+            <traits>
+              <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+            </traits>
+            <typeReference id="30383b51-1087-4969-9651-e4ab74d361fd">
+              <typeId>d9daaebf-3a1e-40fb-8eee-b154293d91b6</typeId>
+              <typeName>GetInfo</typeName>
+              <typePackageName>IdentityStore.Api.Services</typePackageName>
+              <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+            </typeReference>
+          </targetEnd>
+          <associationType>Call Service Operation Action</associationType>
+          <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+        </association>
+      </children>
+    </element>
+  </children>
+</class>

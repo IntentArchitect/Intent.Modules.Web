@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="94718eca-620c-4a5f-af22-db99c03e04af" type="Service" typeId="b16578a5-27b1-4047-a8df-f0b783d706bd">
+  <name>IdentityService</name>
+  <display>IdentityService</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>1952b656-f578-4af6-9d25-08efc685f337</parentFolderId>
+  <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+  <packageName>IdentityStore.Api.Services</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="c29224ec-d473-4b95-ad4a-ec55c676c4fd" name="Http Service Settings">
+      <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+      <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+      <properties>
+        <property name="1e223bd0-7a72-435a-8741-a612d88e4a12" display="Route" value="" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+      <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+      <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="ba9066d2-84df-441d-9fb7-f9d7be74d597" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ConfirmEmail</name>
+      <display>ConfirmEmail(userId: string, code: string, changedEmail: string?): string</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="10ae3ee8-e4cc-49e2-bf75-d6d1e300c063">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="GET" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="confirmEmail" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="ed0c79a6-2098-4409-bfae-be305770583d" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>userId</name>
+          <display>in : userId: string</display>
+          <typeReference id="cff4dd5a-d4f6-48dd-b277-e8ce38526dde">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>ba9066d2-84df-441d-9fb7-f9d7be74d597</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Query" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="878b663d-f96f-4c9f-be02-d12f62555e2b" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>code</name>
+          <display>in : code: string</display>
+          <typeReference id="350d9e6d-f5c6-4f71-958c-f54dea8a90c7">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>ba9066d2-84df-441d-9fb7-f9d7be74d597</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Query" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="280d819d-f7a3-4adc-accb-51741fa91133" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>changedEmail</name>
+          <display>in : changedEmail: string?</display>
+          <typeReference id="44fdaf4a-25d5-4af5-b50c-9524a6f43e67">
+            <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+            <typeName>string</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>ba9066d2-84df-441d-9fb7-f9d7be74d597</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Query" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+    <element id="c3914b3f-122c-477d-9770-3f0c33cababc" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ForgotPassword</name>
+      <display>ForgotPassword(resetRequest: ForgotPasswordRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="906444de-8e97-4116-b18a-0035f1c96f52" />
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="POST" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="forgotPassword" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" value="200 (Ok)" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="32fa2dc2-0ad2-4b8c-95ff-409d5e0adc1f" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>resetRequest</name>
+          <display>in : resetRequest: ForgotPasswordRequestDto</display>
+          <typeReference id="14e36620-9162-43ef-9dd4-d33a02523a86">
+            <typeId>0fb483ce-b561-46e8-b9b5-6d07082792e6</typeId>
+            <typeName>ForgotPasswordRequestDto</typeName>
+            <typePackageName>IdentityStore.Api.Services</typePackageName>
+            <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+          </typeReference>
+          <parentFolderId>c3914b3f-122c-477d-9770-3f0c33cababc</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Body" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" isActive="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+    <element id="d9daaebf-3a1e-40fb-8eee-b154293d91b6" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>GetInfo</name>
+      <display>GetInfo(): InfoResponseDto</display>
+      <typeReference id="2f69909f-2bf4-4e87-8efb-fa148ab8861b">
+        <typeId>8b6cbf88-5100-4505-b6ce-4a880dd55e2c</typeId>
+        <typeName>InfoResponseDto</typeName>
+        <typePackageName>IdentityStore.Api.Services</typePackageName>
+        <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+      </typeReference>
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="GET" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="manage/info" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="a9eade71-1d56-4be7-a80c-81046c0c978b" name="Secured">
+          <definitionPackageName>Intent.Metadata.Security</definitionPackageName>
+          <definitionPackageId>a6fa1088-0064-43e3-a7fc-36c97b2b9285</definitionPackageId>
+          <properties>
+            <property name="2b39acef-6079-48c9-b85e-2b0981f9de70" display="Roles" isActive="false" />
+            <property name="ae5251ff-40a1-4e46-be66-6b176f329f98" display="Policy" isActive="false" />
+            <property name="28bbe8bb-8d31-44c7-b642-ff0e279ab85f" display="Security Roles" />
+            <property name="68cbcd05-cd5c-49f3-a982-8ee9caf554bb" display="Security Policies" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="49c17c36-09e5-4813-adcb-1daf1162d1ad" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>Login</name>
+      <display>Login(login: LoginRequestDto, useCookies: bool?, useSessionCookies: bool?): AccessTokenResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="93080530-0f49-471a-b027-99fd231233d9">
+        <typeId>879d744a-00eb-4b55-be8e-2dddfab7c6fd</typeId>
+        <typeName>AccessTokenResponseDto</typeName>
+        <typePackageName>IdentityStore.Api.Services</typePackageName>
+        <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+      </typeReference>
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="POST" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="login" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" value="200 (Ok)" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="76ff925b-35a3-4139-9bbf-8203192b9724" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>login</name>
+          <display>in : login: LoginRequestDto</display>
+          <typeReference id="35cd52ba-8218-4dd6-9683-32be7da71eaf">
+            <typeId>3775e275-50c9-4fc9-b450-03d0386cdf91</typeId>
+            <typeName>LoginRequestDto</typeName>
+            <typePackageName>IdentityStore.Api.Services</typePackageName>
+            <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+          </typeReference>
+          <parentFolderId>49c17c36-09e5-4813-adcb-1daf1162d1ad</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Body" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" isActive="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="e774e4e5-ca0d-4f76-ab70-4f20c0cef590" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>useCookies</name>
+          <display>in : useCookies: bool?</display>
+          <typeReference id="b1fcf3be-048c-4e03-b9d7-3dd1c7e2f392">
+            <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+            <typeName>bool</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>49c17c36-09e5-4813-adcb-1daf1162d1ad</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Query" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="0e19ab24-9d55-4771-b5e1-e9a64b521b97" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>useSessionCookies</name>
+          <display>in : useSessionCookies: bool?</display>
+          <typeReference id="a6bb25f3-d0d5-457b-b64a-100ff8665a89">
+            <typeId>e6f92b09-b2c5-4536-8270-a4d9e5bbd930</typeId>
+            <typeName>bool</typeName>
+            <isNullable>true</isNullable>
+            <typePackageName>Intent.Common.Types</typePackageName>
+            <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+          </typeReference>
+          <parentFolderId>49c17c36-09e5-4813-adcb-1daf1162d1ad</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Query" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+    <element id="397962cb-618b-448c-90a8-f51600003979" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>Refresh</name>
+      <display>Refresh(refreshRequest: RefreshRequestDto): AccessTokenResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="0713b24f-9831-4f11-acd7-996d42209f5c">
+        <typeId>879d744a-00eb-4b55-be8e-2dddfab7c6fd</typeId>
+        <typeName>AccessTokenResponseDto</typeName>
+        <typePackageName>IdentityStore.Api.Services</typePackageName>
+        <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+      </typeReference>
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="POST" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="refresh" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" value="200 (Ok)" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="65cb4600-f298-4b1f-9975-d63dce769099" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>refreshRequest</name>
+          <display>in : refreshRequest: RefreshRequestDto</display>
+          <typeReference id="bc2460d2-c6ca-4167-be86-9e3623e95a6b">
+            <typeId>e68ed718-58c2-4fb9-953a-aa250d459321</typeId>
+            <typeName>RefreshRequestDto</typeName>
+            <typePackageName>IdentityStore.Api.Services</typePackageName>
+            <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+          </typeReference>
+          <parentFolderId>397962cb-618b-448c-90a8-f51600003979</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Body" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" isActive="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+    <element id="9fe6d518-ec52-45a3-bdf7-a825230f2d93" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>Register</name>
+      <display>Register(register: RegisterRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="0bbfa91d-e817-43c4-9c1c-e572de062633" />
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="POST" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="register" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" value="200 (Ok)" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="5886dcf4-163e-4d26-bf5f-04ef8e37aebf" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>register</name>
+          <display>in : register: RegisterRequestDto</display>
+          <typeReference id="92c3375f-667b-4436-8dba-25c5190003f3">
+            <typeId>34c256c7-379a-4d09-abe4-cced74dc1b83</typeId>
+            <typeName>RegisterRequestDto</typeName>
+            <typePackageName>IdentityStore.Api.Services</typePackageName>
+            <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+          </typeReference>
+          <parentFolderId>9fe6d518-ec52-45a3-bdf7-a825230f2d93</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Body" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" isActive="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+    <element id="84ba1b7c-bdc2-4225-8319-c1f2f1103fe6" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ResendConfirmationEmail</name>
+      <display>ResendConfirmationEmail(resendRequest: ResendConfirmationEmailRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="2e3403e5-f9b4-433e-8d69-3afed279c4b1" />
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="POST" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="resendConfirmationEmail" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" value="200 (Ok)" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="1c301a9f-5214-4411-87e7-f8069c8718e3" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>resendRequest</name>
+          <display>in : resendRequest: ResendConfirmationEmailRequestDto</display>
+          <typeReference id="8697fb0d-2d1d-4529-a03c-e828d6b33cf0">
+            <typeId>83019f86-e9da-4a3b-8cf3-8489cfd88a9e</typeId>
+            <typeName>ResendConfirmationEmailRequestDto</typeName>
+            <typePackageName>IdentityStore.Api.Services</typePackageName>
+            <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+          </typeReference>
+          <parentFolderId>84ba1b7c-bdc2-4225-8319-c1f2f1103fe6</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Body" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" isActive="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+    <element id="5d647d13-fa90-4c4e-bc57-36924addafa6" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ResetPassword</name>
+      <display>ResetPassword(resetRequest: ResetPasswordRequestDto): void</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="64b03993-163b-4fe8-b493-88a1e5bb209c" />
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="POST" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="resetPassword" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" value="200 (Ok)" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="5fcc1ce0-aa13-4a22-a5d8-8f9b035f6c9a" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>resetRequest</name>
+          <display>in : resetRequest: ResetPasswordRequestDto</display>
+          <typeReference id="75987982-3cd6-4515-bcf4-45556f5ed6a7">
+            <typeId>379bada3-e556-4918-983e-b0d67a68260f</typeId>
+            <typeName>ResetPasswordRequestDto</typeName>
+            <typePackageName>IdentityStore.Api.Services</typePackageName>
+            <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+          </typeReference>
+          <parentFolderId>5d647d13-fa90-4c4e-bc57-36924addafa6</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Body" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" isActive="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+    <element id="7bc1dd7d-aed6-42d4-9f30-0b6e36d45baf" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>UpdateInfo</name>
+      <display>UpdateInfo(infoRequest: InfoRequestDto): InfoResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="d4fb4e8b-d311-4960-85a8-69b6eff7f755">
+        <typeId>8b6cbf88-5100-4505-b6ce-4a880dd55e2c</typeId>
+        <typeName>InfoResponseDto</typeName>
+        <typePackageName>IdentityStore.Api.Services</typePackageName>
+        <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+      </typeReference>
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="POST" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="manage/info" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" value="200 (Ok)" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="a9eade71-1d56-4be7-a80c-81046c0c978b" name="Secured">
+          <definitionPackageName>Intent.Metadata.Security</definitionPackageName>
+          <definitionPackageId>a6fa1088-0064-43e3-a7fc-36c97b2b9285</definitionPackageId>
+          <properties>
+            <property name="2b39acef-6079-48c9-b85e-2b0981f9de70" display="Roles" isActive="false" />
+            <property name="ae5251ff-40a1-4e46-be66-6b176f329f98" display="Policy" isActive="false" />
+            <property name="28bbe8bb-8d31-44c7-b642-ff0e279ab85f" display="Security Roles" />
+            <property name="68cbcd05-cd5c-49f3-a982-8ee9caf554bb" display="Security Policies" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="11c76da8-bfe6-4f2e-bda2-95e4a8abfe9f" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>infoRequest</name>
+          <display>in : infoRequest: InfoRequestDto</display>
+          <typeReference id="444b0425-d1eb-462a-a4cb-c72ba4b7fa27">
+            <typeId>d57d393c-507b-4c50-8eaf-6a5005787c08</typeId>
+            <typeName>InfoRequestDto</typeName>
+            <typePackageName>IdentityStore.Api.Services</typePackageName>
+            <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+          </typeReference>
+          <parentFolderId>7bc1dd7d-aed6-42d4-9f30-0b6e36d45baf</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Body" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" isActive="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+    <element id="4b5075e0-7027-4008-9194-61c56f62aa1a" type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>UpdateTwoFactor</name>
+      <display>UpdateTwoFactor(tfaRequest: TwoFactorRequestDto): TwoFactorResponseDto</display>
+      <sort-children>by-type-then-manually</sort-children>
+      <typeReference id="70a6b0a6-42b1-4608-a711-1a5ae8e286ad">
+        <typeId>d26e5694-d249-43c8-95c9-2621a85b6ca4</typeId>
+        <typeName>TwoFactorResponseDto</typeName>
+        <typePackageName>IdentityStore.Api.Services</typePackageName>
+        <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+      </typeReference>
+      <parentFolderId>94718eca-620c-4a5f-af22-db99c03e04af</parentFolderId>
+      <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+      <packageName>IdentityStore.Api.Services</packageName>
+      <traits>
+        <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
+        <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
+      </traits>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="b4581ed2-42ec-4ae2-83dd-dcdd5f0837b6" name="Http Settings">
+          <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+          <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+          <properties>
+            <property name="801c3e61-4431-4d81-93fa-7e57d33cb3fa" display="Verb" value="POST" />
+            <property name="5dd3e07d-76eb-45d4-9956-4325fb068acc" display="Route" value="manage/2fa" />
+            <property name="4490e212-1e99-43ce-b3dd-048ed2a6bae8" display="Return Type Mediatype" value="Default" />
+            <property name="e3870725-34b3-4684-85f2-ec4a667207fb" display="Success Response Code" value="200 (Ok)" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="8ef84001-167a-4cbb-8950-e519937e7981" name="Identity Service Handler">
+          <definitionPackageName>Intent.AspNetCore.IdentityService</definitionPackageName>
+          <definitionPackageId>a1a75470-3437-43b1-be57-f2187693929b</definitionPackageId>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="a9eade71-1d56-4be7-a80c-81046c0c978b" name="Secured">
+          <definitionPackageName>Intent.Metadata.Security</definitionPackageName>
+          <definitionPackageId>a6fa1088-0064-43e3-a7fc-36c97b2b9285</definitionPackageId>
+          <properties>
+            <property name="2b39acef-6079-48c9-b85e-2b0981f9de70" display="Roles" isActive="false" />
+            <property name="ae5251ff-40a1-4e46-be66-6b176f329f98" display="Policy" isActive="false" />
+            <property name="28bbe8bb-8d31-44c7-b642-ff0e279ab85f" display="Security Roles" />
+            <property name="68cbcd05-cd5c-49f3-a982-8ee9caf554bb" display="Security Policies" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <children>
+        <element id="b0c351c7-f37d-426f-9a89-22dba386c4db" type="Parameter" typeId="00208d20-469d-41cb-8501-768fd5eb796b">
+          <name>tfaRequest</name>
+          <display>in : tfaRequest: TwoFactorRequestDto</display>
+          <typeReference id="e7a7566b-a1d0-49bc-a140-ce45f89b1417">
+            <typeId>4bc3ad74-244d-405e-9aa0-3d1c6b9b7e94</typeId>
+            <typeName>TwoFactorRequestDto</typeName>
+            <typePackageName>IdentityStore.Api.Services</typePackageName>
+            <typePackageId>1952b656-f578-4af6-9d25-08efc685f337</typePackageId>
+          </typeReference>
+          <parentFolderId>4b5075e0-7027-4008-9194-61c56f62aa1a</parentFolderId>
+          <packageId>1952b656-f578-4af6-9d25-08efc685f337</packageId>
+          <packageName>IdentityStore.Api.Services</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="d01df110-1208-4af8-a913-92a49d219552" name="Parameter Settings">
+              <definitionPackageName>Intent.Metadata.WebApi</definitionPackageName>
+              <definitionPackageId>0011387a-b122-45d7-9cdb-8e21b315ab9f</definitionPackageId>
+              <properties>
+                <property name="d2630e0f-f930-404f-b453-1e8052a712f5" display="Source" value="From Body" />
+                <property name="7a331e9b-f13c-4b33-9013-bd59b4a4999c" display="Header Name" isActive="false" />
+                <property name="c8caa58e-972a-42f2-983e-652ceee762b2" display="Query String Name" isActive="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+  </children>
+</class>

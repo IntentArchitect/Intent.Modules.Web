@@ -23,9 +23,9 @@ export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   return auth.whenReady().pipe(map(isAuthenticated => {
     if (!isAuthenticated) {
-    // The provider's sign-in page returns to the app, which then navigates back to state.url.
-    auth.login(state.url);
-    return false;
+      // The provider's sign-in page returns to the app, which then navigates back to state.url.
+      auth.redirectToLogin(state.url);
+      return false;
     }
     const unmet = requirementsOf(route.data?.['roles']).some(anyOf => !auth.hasRole(...anyOf));
     return unmet ? router.createUrlTree(['/account/access-denied']) : true;

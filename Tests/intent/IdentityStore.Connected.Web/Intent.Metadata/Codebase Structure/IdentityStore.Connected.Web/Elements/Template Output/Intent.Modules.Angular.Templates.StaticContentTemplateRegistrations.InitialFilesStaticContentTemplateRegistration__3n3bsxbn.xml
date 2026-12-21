@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="d6f3ca34-55bb-48fe-a798-17c49672ce96" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+  <name>Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration</name>
+  <display>Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration</display>
+  <externalReference>Intent.Angular</externalReference>
+  <parentFolderId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</parentFolderId>
+  <packageId>8d922687-ddf2-4dba-b68d-67b3b23abb4e</packageId>
+  <packageName>IdentityStore.Connected.Web</packageName>
+  <metadata>
+    <entry key="status" value="assigned" />
+  </metadata>
+</class>

@@ -1,0 +1,7 @@
+<nav class="layout-sider">
+  <ul>
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+    <li *appHasRole="''"><a routerLink="/notes" routerLinkActive="active">My notes</a></li>
+    <li *appHasRole="'Admin'"><a routerLink="/admin/notes" routerLinkActive="active">All notes</a></li>
+  </ul>
+</nav>

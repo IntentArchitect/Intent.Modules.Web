@@ -1,0 +1,19 @@
+@use '../../../theme' as *;
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: auto;
+}
+
+.notes-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: $spacing-lg;
+}
+
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}

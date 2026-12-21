@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="09141e5b-fa5b-44c1-87f8-0746590a4a3e" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <comment>The user/account menu, shown inside the Header. With Intent.Angular.Authentication installed it shows Sign in (and Register) when signed out, and the user's name with Sign out when signed in.</comment>
+  <name>Profile</name>
+  <display>Profile</display>
+  <externalReference>8f07aee5-b386-4d24-a324-1abf6f719290</externalReference>
+  <order>2</order>
+  <parentFolderId>67f94eb0-9703-4aae-a077-b3500daaed3d</parentFolderId>
+  <packageId>a2cca222-b550-4747-941f-1498a8f29a53</packageId>
+  <packageName>IdentityStore.Upgrade.Web.UI</packageName>
+</class>

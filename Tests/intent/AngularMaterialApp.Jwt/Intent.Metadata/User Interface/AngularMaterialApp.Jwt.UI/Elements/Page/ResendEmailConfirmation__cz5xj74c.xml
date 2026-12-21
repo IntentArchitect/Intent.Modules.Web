@@ -34,6 +34,29 @@
     <entry key="angular-auth-page-id" value="jwt-resend-email-confirmation" />
   </metadata>
   <children>
+    <association id="a7710e58-2d79-4dc7-a56e-3862a5caaa68">
+      <sourceEnd id="a4c883b9-efe1-4755-885b-534cef14f9eb" type="Call Service Operation Action Source End" typeId="936e090c-8408-429d-b2f6-2eb8deecc428">
+        <display>: ResendEmailConfirmation</display>
+        <typeReference id="e4d540b9-bacb-4356-b867-e0ebabd3aced">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="a7710e58-2d79-4dc7-a56e-3862a5caaa68" type="Call Service Operation Action Target End" typeId="475f0810-2b4a-40da-8eb8-697cb62f7dbe">
+        <name>ResendConfirmationEmail</name>
+        <display>[call] IdentityApi.ResendConfirmationEmail(resendRequest: ResendConfirmationEmailRequestDto): void</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="853a14f1-53dc-4b64-b909-5b4de603afb6">
+          <typeId>a2777ce8-328c-4bde-99cf-9b2cb7057f24</typeId>
+          <typeName>ResendConfirmationEmail</typeName>
+          <typePackageName>AngularMaterialApp.Jwt.UI</typePackageName>
+          <typePackageId>ec4de101-6e56-4e68-a811-46a1d123cb21</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Call Service Operation Action</associationType>
+      <associationTypeId>fe5a5cd8-aabd-472f-8d42-f5c233e658dc</associationTypeId>
+    </association>
     <element id="8d648db7-ed61-47ea-be08-221a765948ae" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
       <name>ngOnInit</name>
       <display>ngOnInit(): void</display>

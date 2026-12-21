@@ -1,8 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Observable, catchError, finalize, map, of, shareReplay } from 'rxjs';
-import { environment } from './../../environments/environment';
+import { Observable, of } from 'rxjs';
+import { catchError, finalize, map, shareReplay, tap } from 'rxjs/operators';
+import { IdentityApi } from './../service-proxies/account/identity-api/identity-api';
 import { JwtTokenStore } from './jwt-token-store';
 
 export interface AuthUser {
@@ -50,35 +50,35 @@ function readString(claims: Record<string, unknown> | null | undefined, ...keys:
   return null;
 }
 
-/** ASP.NET Core Identity API (MapIdentityApi) token response. */
-interface AccessTokenResponse {
-  tokenType?: string;
+/** The tokens the Identity API's login and refresh return. */
+export interface AuthTokens {
   accessToken: string;
-  expiresIn: number;
   refreshToken: string;
+  expiresIn: number;
 }
 
 /**
- * Signs users in against an ASP.NET Core Identity API (/login, /refresh, /register, ...) at environment.auth.apiBaseUrl.
- * The access token is kept in memory and the refresh token in sessionStorage (see JwtTokenStore), so a reload
- * signs back in with the refresh token. Roles are read from the access token when it is a JWT.
+ * The signed-in user's session, for the Authentication chosen on the User Interface package's Security stereotype:
+ * Bearer Token (JWT) or Single Sign-On (OpenID Connect). The Intent.Angular.Authentication README describes how each
+ * signs in, renews and keeps the session.
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly http = inject(HttpClient);
+  private readonly identityApi = inject(IdentityApi);
   private readonly router = inject(Router);
   private readonly tokenStore = inject(JwtTokenStore);
-  private readonly apiBaseUrl = environment.auth.apiBaseUrl.replace(/\/+$/, '');
-  private refresh$: Observable<boolean> | null = null;
+  private refreshing$: Observable<boolean> | null = null;
   private readonly ready$: Observable<boolean>;
 
-  readonly user = signal<AuthUser | null>(this.tokenStore.user);
+  readonly user = signal<AuthUser | null>(null);
   readonly isAuthenticated = computed(() => this.user() !== null);
   readonly roles = computed(() => this.user()?.roles ?? []);
 
   constructor() {
-    // Restores the session from the refresh token; without one, any user left in storage is cleared.
-    this.ready$ = this.refresh().pipe(shareReplay(1));
+    // Shows the stored user straight away, then restores the session from the refresh token; without one, the
+    // stored user is cleared. (The signal starts as null in every mode so that switching modes merges.)
+    this.user.set(this.tokenStore.user);
+    this.ready$ = this.refreshSession().pipe(shareReplay(1));
   }
 
   /** Emits once the session restored on start-up (if any) is known. */
@@ -92,63 +92,47 @@ export class AuthService {
   }
 
   /** Sends the user to the login page, returning to `returnUrl` afterwards. */
-  login(returnUrl?: string): void {
+  redirectToLogin(returnUrl?: string): void {
     this.router.navigate(['/account/login'], { queryParams: returnUrl ? { returnUrl } : {} });
   }
 
-  signIn(email: string, password: string): Observable<void> {
-    return this.http.post<AccessTokenResponse>(`${this.apiBaseUrl}/login`, { email, password })
-      .pipe(map(response => this.store(response, email)));
-  }
-
-  register(email: string, password: string): Observable<void> {
-    return this.http.post<void>(`${this.apiBaseUrl}/register`, { email, password });
-  }
-
-  forgotPassword(email: string): Observable<void> {
-    return this.http.post<void>(`${this.apiBaseUrl}/forgotPassword`, { email });
-  }
-
-  resetPassword(email: string, resetCode: string, newPassword: string): Observable<void> {
-    return this.http.post<void>(`${this.apiBaseUrl}/resetPassword`, { email, resetCode, newPassword });
-  }
-
-  confirmEmail(userId: string, code: string, changedEmail?: string | null): Observable<void> {
-    let params = new HttpParams().set('userId', userId).set('code', code);
-    if (changedEmail) {
-      params = params.set('changedEmail', changedEmail);
-    }
-    return this.http.get<void>(`${this.apiBaseUrl}/confirmEmail`, { params });
-  }
-
-  resendConfirmationEmail(email: string): Observable<void> {
-    return this.http.post<void>(`${this.apiBaseUrl}/resendConfirmationEmail`, { email });
+  /**
+   * Signs the user in with the tokens the Identity API's login returned. `email` names the user when the access
+   * token isn't a JWT (ASP.NET Core Identity's bearer tokens are opaque).
+   */
+  startSession(tokens: AuthTokens, email: string | null): void {
+    const claims = decodeJwt(tokens.accessToken);
+    const user: AuthUser = {
+      name: readString(claims, 'name', 'unique_name', 'preferred_username', 'email') ?? email ?? 'User',
+      email: readString(claims, 'email') ?? email,
+      roles: readRoles(claims)
+    };
+    this.tokenStore.store(tokens.accessToken, tokens.refreshToken, tokens.expiresIn, user);
+    this.user.set(user);
   }
 
   /**
-  * Exchanges the refresh token for new tokens. Concurrent callers share one request. When there is no refresh
-  * token, or the exchange fails, the user is signed out.
-  */
-  refresh(): Observable<boolean> {
+   * Exchanges the refresh token for new tokens. Concurrent callers share one request. When there is no refresh
+   * token, or the exchange fails, the user is signed out.
+   */
+  refreshSession(): Observable<boolean> {
     const refreshToken = this.tokenStore.refreshToken;
     if (!refreshToken) {
-      this.clear();
+      this.clearSession();
       return of(false);
     }
-    if (!this.refresh$) {
-      this.refresh$ = this.http.post<AccessTokenResponse>(`${this.apiBaseUrl}/refresh`, { refreshToken }).pipe(
-        map(response => {
-          this.store(response, this.user()?.email ?? null);
-          return true;
-        }),
+    if (!this.refreshing$) {
+      this.refreshing$ = this.identityApi.refresh({ refreshToken }).pipe(
+        tap(tokens => this.startSession(tokens, this.user()?.email ?? null)),
+        map(() => true),
         catchError(() => {
-          this.clear();
+          this.clearSession();
           return of(false);
         }),
-        finalize(() => this.refresh$ = null),
+        finalize(() => this.refreshing$ = null),
         shareReplay(1));
     }
-    return this.refresh$;
+    return this.refreshing$;
   }
 
   /** True when the user is signed in and has any of `roles`, or any role is enough when none are given. */
@@ -161,22 +145,11 @@ export class AuthService {
   }
 
   logout(): void {
-    this.clear();
+    this.clearSession();
     this.router.navigateByUrl('/');
   }
 
-  private store(response: AccessTokenResponse, email: string | null): void {
-    const claims = decodeJwt(response.accessToken);
-    const user: AuthUser = {
-      name: readString(claims, 'name', 'unique_name', 'preferred_username', 'email') ?? email ?? 'User',
-      email: readString(claims, 'email') ?? email,
-      roles: readRoles(claims)
-    };
-    this.tokenStore.store(response.accessToken, response.refreshToken, response.expiresIn, user);
-    this.user.set(user);
-  }
-
-  private clear(): void {
+  private clearSession(): void {
     this.tokenStore.clear();
     this.user.set(null);
   }

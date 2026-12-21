@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="bacb27fa-cbc6-47e1-b30f-814e3c1f56fb" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Identity</name>
+  <display>Identity</display>
+  <parentFolderId>7f356973-8615-40d0-ae92-024b4f5d9f61</parentFolderId>
+  <packageId>ac1a09d2-0083-4fa1-a1d5-fde80632101f</packageId>
+  <packageName>root</packageName>
+  <children>
+    <element id="96c6afe6-2212-493e-9c04-b5217db8119a" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.AspNetCore.IdentityService.IdentityEmailSender</name>
+      <display>Intent.AspNetCore.IdentityService.IdentityEmailSender</display>
+      <externalReference>Intent.AspNetCore.IdentityService</externalReference>
+      <parentFolderId>bacb27fa-cbc6-47e1-b30f-814e3c1f56fb</parentFolderId>
+      <packageId>ac1a09d2-0083-4fa1-a1d5-fde80632101f</packageId>
+      <packageName>root</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

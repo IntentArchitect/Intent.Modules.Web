@@ -9,6 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { RouterLink, Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from './../../auth/auth.service';
 import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/intent.decorators';
+import { IdentityApi } from './../../service-proxies/account/identity-api/identity-api';
 
 @IntentMerge()
 @Component({
@@ -19,9 +20,10 @@ import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/inte
   styleUrls: ['login.component.scss'],
 })
 export class LoginComponent implements OnInit {
+  private readonly identityApi: IdentityApi = inject(IdentityApi);
+  private readonly auth: AuthService = inject(AuthService);
   private readonly accountRouter: Router = inject(Router);
   private readonly accountRoute: ActivatedRoute = inject(ActivatedRoute);
-  private readonly auth: AuthService = inject(AuthService);
   errorMessage: string | null = null;
   form: FormGroup<{ email: FormControl<string>; password: FormControl<string> }> = new FormGroup({
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
@@ -58,10 +60,13 @@ export class LoginComponent implements OnInit {
     this.isSubmitting = true;
     this.errorMessage = null;
     const { email, password } = this.form.getRawValue();
-    this.auth.signIn(email, password)
+    this.identityApi.login({ email, password, twoFactorCode: null, twoFactorRecoveryCode: null }, null, null)
       .pipe(finalize(() => this.isSubmitting = false))
       .subscribe({
-        next: () => this.accountRouter.navigateByUrl(this.accountRoute.snapshot.queryParamMap.get('returnUrl') || '/'),
+        next: response => {
+          this.auth.startSession(response, email);
+          this.accountRouter.navigateByUrl(this.accountRoute.snapshot.queryParamMap.get('returnUrl') || '/');
+        },
         error: () => this.errorMessage = 'Invalid email or password.'
       });
   }

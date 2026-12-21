@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="c8432996-d9f5-4a20-8903-b205bd402b32" type="Contract" typeId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101">
+  <name>ResendConfirmationEmailRequestDto</name>
+  <display>ResendConfirmationEmailRequestDto</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>7125c6a9-2d31-4db4-804f-4f92281155e3</parentFolderId>
+  <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+  <packageName>IdentityStore.Connected.Web.UI</packageName>
+  <metadata>
+    <entry key="angular-auth-contract-id" value="resend-confirmation-email-request" />
+  </metadata>
+  <children>
+    <element id="f6e3afb9-7ddd-44be-8b00-4f5b7eeb872b" type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
+      <name>email</name>
+      <display>email: string</display>
+      <typeReference id="3f4bbea0-b7f8-4b1b-ace0-ea2459ac4845">
+        <typeId>d384db9c-a279-45e1-801e-e4e8099625f2</typeId>
+        <typeName>string</typeName>
+        <typePackageName>Intent.Common.Types</typePackageName>
+        <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+      </typeReference>
+      <parentFolderId>c8432996-d9f5-4a20-8903-b205bd402b32</parentFolderId>
+      <packageId>3de7a155-7db9-4ac9-92da-4cd53d579e6a</packageId>
+      <packageName>IdentityStore.Connected.Web.UI</packageName>
+    </element>
+  </children>
+</class>
