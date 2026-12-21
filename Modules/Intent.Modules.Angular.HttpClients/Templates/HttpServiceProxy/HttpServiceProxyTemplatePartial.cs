@@ -147,7 +147,26 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
                             url = AddEncodeURIComponent(url);
 
                             method.AddStatement($"const url = `${{this.baseUrl}}{url}`;");
-                            method.AddStatements(GetPreDataServiceCallStatements(endpoint, objectParam ? parameterName : ""));
+                            // An empty entry marks a blank line: separate the next statement rather than adding an
+                            // indented empty one, which the Software Factory's formatting would strip on a clean run.
+                            var separateNext = false;
+                            foreach (var statement in GetPreDataServiceCallStatements(endpoint, objectParam ? parameterName : ""))
+                            {
+                                if (statement.Length == 0)
+                                {
+                                    separateNext = true;
+                                    continue;
+                                }
+
+                                method.AddStatement(statement, s =>
+                                {
+                                    if (separateNext)
+                                    {
+                                        s.SeparatedFromPrevious();
+                                    }
+                                });
+                                separateNext = false;
+                            }
                             method.AddStatement(BuildReturnStatement(endpoint));
                         });
                     }
@@ -503,7 +522,7 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
                 foreach (var queryParam in queryParams.Where(p => p.TypeReference.IsNullable))
                 {
                     statements.Add("");
-                    statements.Add($"if({parameterName}{queryParam.Name.ToCamelCase(true)} != null) {{");
+                    statements.Add($"if ({parameterName}{queryParam.Name.ToCamelCase(true)} != null) {{");
 
                     var value = queryParam.TypeReference.Element.Name == "date" || queryParam.TypeReference.Element.Name == "datetime"
                         ? $"{parameterName}{queryParam.Name.ToCamelCase(true)}.toISOString()"

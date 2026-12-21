@@ -29,8 +29,8 @@ export class IdentityApi {
     let httpParams = new HttpParams()
       .set("userId", userId)
       .set("code", code);
-    
-    if(changedEmail != null) {
+
+    if (changedEmail != null) {
       httpParams = httpParams.set("changedEmail", changedEmail);
     }
     return this.httpClient.get(url, { params: httpParams, responseType: 'text' })
@@ -57,12 +57,12 @@ export class IdentityApi {
   public login(login: LoginRequestDto, useCookies: boolean | null, useSessionCookies: boolean | null): Observable<AccessTokenResponseDto> {
     const url = `${this.baseUrl}login`;
     let httpParams = new HttpParams();
-    
-    if(useCookies != null) {
+
+    if (useCookies != null) {
       httpParams = httpParams.set("useCookies", useCookies);
     }
-    
-    if(useSessionCookies != null) {
+
+    if (useSessionCookies != null) {
       httpParams = httpParams.set("useSessionCookies", useSessionCookies);
     }
     return this.httpClient.post<AccessTokenResponseDto>(url, login, { params: httpParams })
