@@ -1,0 +1,4 @@
+<header class="layout-header">
+  <span class="app-name">AngularAreasApp · Partner area</span>
+  <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">{{ theme.isDark() ? '☀' : '☾' }}</button>
+</header>

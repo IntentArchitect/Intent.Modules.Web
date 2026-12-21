@@ -7,6 +7,8 @@ using Intent.Modules.Angular.Templates.Contract.Contract;
 using Intent.Modules.Angular.Templates.Core.AppComponent;
 using Intent.Modules.Angular.Templates.Core.AppConfig;
 using Intent.Modules.Angular.Templates.Core.AppRoutes;
+using Intent.Modules.Angular.Templates.Core.AreaProviders;
+using Intent.Modules.Angular.Templates.Core.AreaRoutes;
 using Intent.Modules.Angular.Templates.Core.Main;
 using Intent.Modules.Angular.Templates.Core.ThemeService;
 using Intent.Modules.Angular.Templates.Environment.Environment;
@@ -78,6 +80,26 @@ namespace Intent.Modules.Angular.Templates
         public static string GetAppRoutesTemplateName(this IIntentTemplate template)
         {
             return template.GetTypeName(AppRoutesTemplate.TemplateId);
+        }
+
+        public static string GetAreaProvidersTemplateName<T>(this IIntentTemplate<T> template) where T : LayoutModel
+        {
+            return template.GetTypeName(AreaProvidersTemplate.TemplateId, template.Model);
+        }
+
+        public static string GetAreaProvidersTemplateName(this IIntentTemplate template, LayoutModel model)
+        {
+            return template.GetTypeName(AreaProvidersTemplate.TemplateId, model);
+        }
+
+        public static string GetAreaRoutesTemplateName<T>(this IIntentTemplate<T> template) where T : LayoutModel
+        {
+            return template.GetTypeName(AreaRoutesTemplate.TemplateId, template.Model);
+        }
+
+        public static string GetAreaRoutesTemplateName(this IIntentTemplate template, LayoutModel model)
+        {
+            return template.GetTypeName(AreaRoutesTemplate.TemplateId, model);
         }
 
         public static string GetMainTemplateName(this IIntentTemplate template)

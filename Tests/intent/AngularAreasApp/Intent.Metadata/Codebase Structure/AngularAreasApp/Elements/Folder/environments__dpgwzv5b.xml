@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="bae2a7b7-49ad-494f-abcf-46704b981ebf" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>environments</name>
+  <display>environments</display>
+  <parentFolderId>f9b00801-bb24-414d-9797-409ecd99fc34</parentFolderId>
+  <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+  <packageName>AngularAreasApp</packageName>
+  <children>
+    <element id="7998f820-4841-4272-8434-d37a18bb1a68" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.Environment</name>
+      <display>Intent.Angular.Environment.Environment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>bae2a7b7-49ad-494f-abcf-46704b981ebf</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="3422aaa7-7d73-4040-bab0-214c599b7cab" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentDotDevelopment</name>
+      <display>Intent.Angular.Environment.EnvironmentDotDevelopment</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>bae2a7b7-49ad-494f-abcf-46704b981ebf</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="69ecd4b7-1169-4007-aa90-0217c5563d3b" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Environment.EnvironmentTypes</name>
+      <display>Intent.Angular.Environment.EnvironmentTypes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>bae2a7b7-49ad-494f-abcf-46704b981ebf</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

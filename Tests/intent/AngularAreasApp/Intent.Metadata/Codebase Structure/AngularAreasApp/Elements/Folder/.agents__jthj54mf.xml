@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="4b9f68f3-b761-48e8-ac41-cd01504b8b77" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>.agents</name>
+  <display>.agents</display>
+  <externalReference>e5089b3e-8e60-4260-932c-341c4fcceede</externalReference>
+  <parentFolderId>229b6412-a23c-4282-9afb-c35a48f0715d</parentFolderId>
+  <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+  <packageName>AngularAreasApp</packageName>
+  <children>
+    <element id="55106d7b-bc60-43fa-a54f-adec7df44a27" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+      <name>instructions</name>
+      <display>instructions</display>
+      <externalReference>c9762015-339b-4a98-b578-9c565a48990b</externalReference>
+      <parentFolderId>4b9f68f3-b761-48e8-ac41-cd01504b8b77</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <children>
+        <element id="07e10887-d02a-4240-ba70-9493ec262add" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+          <name>AI.Context.Instructions</name>
+          <display>AI.Context.Instructions</display>
+          <externalReference>16f687a7-9f74-4a1e-8259-cfd6d521f613</externalReference>
+          <parentFolderId>55106d7b-bc60-43fa-a54f-adec7df44a27</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="2fbae963-20e8-4bd5-80a3-ac393ae81ee4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.GeneralAngularComponentInstructionsTemplate</name>
+          <display>Intent.Angular.AI.GeneralAngularComponentInstructionsTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>55106d7b-bc60-43fa-a54f-adec7df44a27</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="9a0c0481-1299-4040-b27d-7d620e6fb314" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.UIModellingInstructionsTemplate</name>
+          <display>Intent.Angular.AI.UIModellingInstructionsTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>55106d7b-bc60-43fa-a54f-adec7df44a27</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+      </children>
+    </element>
+    <element id="279b4bce-1860-481f-ba66-6e35511ceb6f" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+      <name>skills</name>
+      <display>skills</display>
+      <externalReference>2347fdce-844a-4e14-a8ec-0a28f6a7fd53</externalReference>
+      <parentFolderId>4b9f68f3-b761-48e8-ac41-cd01504b8b77</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <children>
+        <element id="6046b9fa-16fa-4ee3-95ce-86d0dd1d9791" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+          <name>AI.Context.Skills</name>
+          <display>AI.Context.Skills</display>
+          <externalReference>15fb1de0-5ef5-411b-924f-766752942760</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+              <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+              <properties>
+                <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+        <element id="95c9cd16-a6cf-422f-94da-8fe955d65ec7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.DialogAddEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.DialogAddEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="6807a715-256f-4fb0-86d2-3702cbbb3e22" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.DialogEditEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.DialogEditEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="56783fa0-62be-4223-a85d-ad8f5d6040e5" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.LayoutShellSkillTemplate</name>
+          <display>Intent.Angular.AI.LayoutShellSkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="f88cc69a-0c81-4bfc-90bf-2543c240753c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.PageAddEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.PageAddEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="1c377300-1ae9-41eb-b00b-a3d7cea250b4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.PageEditEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.PageEditEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="3c98453f-74cd-4a79-a9e9-b0c5c9118bca" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.PageSearchEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.PageSearchEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="3002a017-afb1-4bfe-bc65-d15b5283e2a6" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.PageViewEntitySkillTemplate</name>
+          <display>Intent.Angular.AI.PageViewEntitySkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="ba47f3ba-a295-44bc-9120-7c5cc5139038" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration</name>
+          <display>Intent.Modules.Angular.Templates.AI.StaticContentTemplateRegistrations.AIAgentSkillsStaticContentTemplateRegistration</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="7da8b8fe-3ddb-4d99-be27-ced5a1c21ec4" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.AppMenuSkillTemplate</name>
+          <display>Intent.Angular.AI.AppMenuSkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="b446633d-73f2-4773-b8b9-657093859e6c" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.UpdatingStylingSkillTemplate</name>
+          <display>Intent.Angular.AI.UpdatingStylingSkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+        <element id="e568f2ba-6424-41ee-b766-f2d0e129e2c0" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+          <name>Intent.Angular.AI.UxThemeSyncSkillTemplate</name>
+          <display>Intent.Angular.AI.UxThemeSyncSkillTemplate</display>
+          <externalReference>Intent.Angular</externalReference>
+          <parentFolderId>279b4bce-1860-481f-ba66-6e35511ceb6f</parentFolderId>
+          <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+          <packageName>AngularAreasApp</packageName>
+          <metadata>
+            <entry key="status" value="assigned" />
+          </metadata>
+        </element>
+      </children>
+    </element>
+    <element id="030709eb-695c-434d-87ff-b89d165b2dc7" type="Output Anchor" typeId="025e933b-b602-4b6d-95ab-0ec36ae940da">
+      <name>AI.Context</name>
+      <display>AI.Context</display>
+      <externalReference>48ccf977-d257-4e75-bea4-79d6992918d4</externalReference>
+      <parentFolderId>4b9f68f3-b761-48e8-ac41-cd01504b8b77</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a23c7901-31a5-4cbf-b8bf-1be128977e6d" name="Output Anchor Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
+          <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
+          <properties>
+            <property name="8d79a350-96f1-4d50-bb0a-f65a5c53ec62" display="Create Sub-Folders" value="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="84111d53-593e-45f0-85d1-d0789b4442cd" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.AI.DefaultDesignMdTemplate</name>
+      <display>Intent.Angular.AI.DefaultDesignMdTemplate</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>4b9f68f3-b761-48e8-ac41-cd01504b8b77</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

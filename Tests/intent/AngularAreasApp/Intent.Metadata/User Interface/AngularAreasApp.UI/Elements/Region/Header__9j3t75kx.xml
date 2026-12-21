@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="8a67bf89-eede-4fb5-8a62-4cb75fef4ffc" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Header</name>
+  <display>Header</display>
+  <order>0</order>
+  <parentFolderId>a63d8473-5f7f-4e14-a037-e698bd595ffa</parentFolderId>
+  <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+  <packageName>AngularAreasApp.UI</packageName>
+</class>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="1f96ffb4-71e4-4022-9c0d-6ed0922fe01a" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+  <name>Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration</name>
+  <display>Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration</display>
+  <externalReference>Intent.Angular</externalReference>
+  <parentFolderId>229b6412-a23c-4282-9afb-c35a48f0715d</parentFolderId>
+  <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+  <packageName>AngularAreasApp</packageName>
+  <metadata>
+    <entry key="status" value="assigned" />
+  </metadata>
+</class>

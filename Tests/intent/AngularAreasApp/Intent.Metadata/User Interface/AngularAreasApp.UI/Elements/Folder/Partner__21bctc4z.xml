@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f6b38f1d-5242-4ce4-9193-d31ce34e70b4" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Partner</name>
+  <display>Partner</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</parentFolderId>
+  <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+  <packageName>AngularAreasApp.UI</packageName>
+</class>

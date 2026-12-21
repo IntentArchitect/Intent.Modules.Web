@@ -1,5 +1,6 @@
 ### Version 6.1.0
 
+- New Feature: A Layout wraps the Pages in its own folder and the folders below it. Each Layout's Pages are lazy-loaded from `routes/<layout>.routes.ts` as the children of a route that renders the Layout, at the path their Routes share, with providers from `routes/<layout>.providers.ts`. Two Pages with the same Route are then an error, since they would sit in different files where Angular can't tell they clash. Applications where no Layout shares a folder with a Page generate as before.
 - New Feature: `app.config.ts` accepts providers and `provideHttpClient` features from other modules, with their interceptors merged into one `withInterceptors([...])`.
 - New Feature: Other modules can add route guards and route data to a Page's route.
 - New Feature: An operation that only navigates to a Page gets a generated `router.navigate` body, which fills the route and query parameters by name from the operation's parameters or the component's fields and leaves off null query parameters.

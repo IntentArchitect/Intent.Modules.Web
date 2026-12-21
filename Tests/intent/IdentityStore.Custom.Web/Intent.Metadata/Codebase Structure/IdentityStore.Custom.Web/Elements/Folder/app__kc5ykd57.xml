@@ -171,5 +171,27 @@
         <entry key="status" value="assigned" />
       </metadata>
     </element>
+    <element id="c4636686-c764-4acb-a8a5-d3cd685191c2" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AreaProviders</name>
+      <display>Intent.Angular.Core.AreaProviders</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>540633fb-9fd2-4744-8ad9-d03630f631bd</parentFolderId>
+      <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+      <packageName>IdentityStore.Custom.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="0369706a-4205-4919-a20c-b0ae0b6e38f6" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AreaRoutes</name>
+      <display>Intent.Angular.Core.AreaRoutes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>540633fb-9fd2-4744-8ad9-d03630f631bd</parentFolderId>
+      <packageId>fd617a15-5c5e-4947-92fb-6464df7cd0b9</packageId>
+      <packageName>IdentityStore.Custom.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
   </children>
 </class>

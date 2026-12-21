@@ -337,5 +337,27 @@
         <entry key="status" value="assigned" />
       </metadata>
     </element>
+    <element id="12d8f897-cd9c-439d-a76b-233c91a3329d" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AreaProviders</name>
+      <display>Intent.Angular.Core.AreaProviders</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>27f83ab1-a3f9-402c-88e1-05f4d4dfe35a</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="cefe2270-ff8e-4618-93dc-762efe161867" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AreaRoutes</name>
+      <display>Intent.Angular.Core.AreaRoutes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>27f83ab1-a3f9-402c-88e1-05f4d4dfe35a</parentFolderId>
+      <packageId>df58ef42-d316-44ac-87e0-2b930bef3a36</packageId>
+      <packageName>ProductStore.Default.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
   </children>
 </class>

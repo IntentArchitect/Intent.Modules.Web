@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="17219a60-dcd9-4b16-9712-4bd4f4ee1147" type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
+  <name>Carriers</name>
+  <display>Carriers</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>f6b38f1d-5242-4ce4-9193-d31ce34e70b4</parentFolderId>
+  <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+  <packageName>AngularAreasApp.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" name="[Placeable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="ea4adc09-8978-4ede-ba5f-265debb2b60c" name="Page">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="9dff9df1-a993-4bf6-9aa7-c16811142228" display="Route" value="/partner/carriers" />
+        <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Carriers" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="596acc2c-f0ed-40b0-9cde-f5d4324657b6" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
+      <name>ngOnInit</name>
+      <display>ngOnInit(): void</display>
+      <typeReference id="0a99ee63-369f-4d6f-86f6-5b9db4ccd8c7" />
+      <parentFolderId>17219a60-dcd9-4b16-9712-4bd4f4ee1147</parentFolderId>
+      <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+      <packageName>AngularAreasApp.UI</packageName>
+      <traits>
+        <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+      </traits>
+    </element>
+  </children>
+</class>
