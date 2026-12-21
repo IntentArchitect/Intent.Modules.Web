@@ -60,7 +60,7 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
 
             if (routesTemplate.GetTemplate<ITemplate>(AuthGuardTemplate.TemplateId, new TemplateDiscoveryOptions { TrackDependency = false, ThrowIfNotFound = false }) is { } guardTemplate)
             {
-                routesTemplate.TypescriptFile.AddImport("authGuard", routesTemplate.GetRelativePath(guardTemplate));
+                routesTemplate.AddImportForRoute(page, "authGuard", guardTemplate);
             }
 
             route.AddField("canActivate", "[authGuard]");

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="78ac3654-f605-4eaa-be86-efb78a8f0c25" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>auth</name>
+  <display>auth</display>
+  <parentFolderId>c0afed19-4fea-4a93-96d2-6f1ff7d0f4bf</parentFolderId>
+  <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+  <packageName>AngularAreasApp</packageName>
+  <children>
+    <element id="674c82ac-d5a0-4edf-b909-9cd1cca76667" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthConfig</name>
+      <display>Intent.Angular.Authentication.AuthConfig</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>78ac3654-f605-4eaa-be86-efb78a8f0c25</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="38a0d935-95d2-4637-b365-988758f879de" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthGuard</name>
+      <display>Intent.Angular.Authentication.AuthGuard</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>78ac3654-f605-4eaa-be86-efb78a8f0c25</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="c58199a0-5309-48a1-9e0e-4cbd75265913" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthInterceptor</name>
+      <display>Intent.Angular.Authentication.AuthInterceptor</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>78ac3654-f605-4eaa-be86-efb78a8f0c25</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="ffbdd298-6345-4e9d-a56e-7c3adff46399" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.AuthService</name>
+      <display>Intent.Angular.Authentication.AuthService</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>78ac3654-f605-4eaa-be86-efb78a8f0c25</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="6826de45-031a-4cc7-a399-a3134c484d58" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.HasRoleDirective</name>
+      <display>Intent.Angular.Authentication.HasRoleDirective</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>78ac3654-f605-4eaa-be86-efb78a8f0c25</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="925f8888-c9ec-4336-a8dc-013a61599043" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Authentication.JwtTokenStore</name>
+      <display>Intent.Angular.Authentication.JwtTokenStore</display>
+      <externalReference>Intent.Angular.Authentication</externalReference>
+      <parentFolderId>78ac3654-f605-4eaa-be86-efb78a8f0c25</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

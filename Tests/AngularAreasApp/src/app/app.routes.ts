@@ -5,8 +5,10 @@ import { ExamplePageComponent } from './pages/example-page/example-page.componen
 import { adminAreaProviders } from './routes/admin.providers';
 import { partnerAreaProviders } from './routes/partner.providers';
 import { publicAreaProviders } from './routes/public.providers';
+import { AccessDeniedComponent } from './account/access-denied/access-denied.component';
 
 export const routes: Routes = [
+  { path: 'account/access-denied', component: AccessDeniedComponent },
   { path: 'account/register', component: RegisterComponent },
   { path: 'account/sign-in', component: SignInComponent },
   { path: 'example-page/:title', component: ExamplePageComponent },

@@ -25,6 +25,14 @@
         <property name="0a8627ba-ec45-4023-9c36-b0999f43e982" display="Title" value="Tenants" />
       </properties>
     </stereotype>
+    <stereotype stereotypeDefinitionId="012f5173-6419-4006-a9a8-ab5c20b8a42e" name="Secured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" />
+        <property name="f7079953-a05f-4ca6-b51a-40f160460003" display="Policy" />
+      </properties>
+    </stereotype>
   </stereotypes>
   <children>
     <element id="be6961ba-cc90-4098-b850-59e38e3d887f" type="Component Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">

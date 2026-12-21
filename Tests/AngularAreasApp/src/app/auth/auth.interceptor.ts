@@ -1,0 +1,55 @@
+import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, switchMap, throwError } from 'rxjs';
+import { AuthService } from './auth.service';
+
+/**
+ * The base URLs whose requests carry the bearer token: those of service proxies that call secured endpoints.
+ * Requests to any other URL (other APIs, the identity provider) are sent without it.
+ */
+const authorizedBaseUrls: string[] = [
+  // No service proxy calls a secured endpoint.
+];
+
+/**
+ * The Identity API's anonymous calls (sign-in, refresh, registration and the like). They never carry the token or
+ * trigger a refresh: a 401 from sign-in is a wrong password, and a failed refresh must not refresh again.
+ */
+const identityUrls: string[] = [];
+
+function isAuthorized(url: string): boolean {
+  return !identityUrls.includes(url.split('?')[0]) && authorizedBaseUrls.some(baseUrl => url.startsWith(baseUrl));
+}
+
+function withToken(request: HttpRequest<unknown>, token: string | null): HttpRequest<unknown> {
+  return token ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : request;
+}
+
+/**
+ * Adds the bearer token to requests for the authorized base URLs. On a 401 it renews the session once and retries;
+ * when the session can't be renewed it sends the user to sign in.
+ */
+export const authInterceptor: HttpInterceptorFn = (request, next) => {
+  if (!isAuthorized(request.url)) {
+    return next(request);
+  }
+
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  return auth.getAccessToken().pipe(
+    switchMap(token => next(withToken(request, token))),
+    catchError((error: unknown) => {
+      if (!(error instanceof HttpErrorResponse) || error.status !== 401) {
+        return throwError(() => error);
+      }
+      return auth.refreshSession().pipe(
+        switchMap(refreshed => {
+          if (!refreshed) {
+            auth.redirectToLogin(router.url);
+            return throwError(() => error);
+          }
+          return auth.getAccessToken().pipe(switchMap(token => next(withToken(request, token))));
+        }));
+    }));
+};

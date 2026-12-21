@@ -45,6 +45,9 @@
   <file path="angular.json" templateId="Intent.Angular.Core.AngularDotJsonFileTemplate" />
   <file path="package.json" templateId="Intent.Npm.PackageJsonFile" />
   <file path="public/favicon.ico" templateId="Intent.Modules.Angular.Templates.StaticContentTemplateRegistrations.InitialFilesStaticContentTemplateRegistration" />
+  <file path="src/app/account/access-denied/access-denied.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="94fa7b95-9d73-4211-b469-547b2ede5bf9" />
+  <file path="src/app/account/access-denied/access-denied.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="94fa7b95-9d73-4211-b469-547b2ede5bf9" />
+  <file path="src/app/account/access-denied/access-denied.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="94fa7b95-9d73-4211-b469-547b2ede5bf9" />
   <file path="src/app/account/register/register.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="f9ada224-6f0d-4b3a-95c2-215cb1933664" />
   <file path="src/app/account/register/register.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="f9ada224-6f0d-4b3a-95c2-215cb1933664" />
   <file path="src/app/account/register/register.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="f9ada224-6f0d-4b3a-95c2-215cb1933664" />
@@ -77,6 +80,11 @@
   <file path="src/app/app.component.ts" templateId="Intent.Angular.Core.AppComponent" />
   <file path="src/app/app.config.ts" templateId="Intent.Angular.Core.AppConfig" />
   <file path="src/app/app.routes.ts" templateId="Intent.Angular.Core.AppRoutes" />
+  <file path="src/app/auth/auth.config.ts" templateId="Intent.Angular.Authentication.AuthConfig" />
+  <file path="src/app/auth/auth.guard.ts" templateId="Intent.Angular.Authentication.AuthGuard" />
+  <file path="src/app/auth/auth.interceptor.ts" templateId="Intent.Angular.Authentication.AuthInterceptor" />
+  <file path="src/app/auth/auth.service.ts" templateId="Intent.Angular.Authentication.AuthService" />
+  <file path="src/app/auth/has-role.directive.ts" templateId="Intent.Angular.Authentication.HasRoleDirective" />
   <file path="src/app/intent/intent.decorators.ts" templateId="Intent.Angular.Shared.IntentDecorators" />
   <file path="src/app/layout/main/main.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" elementId="564cdf46-e70a-436d-b6aa-93c07c8aae7d" />
   <file path="src/app/layout/main/main.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" elementId="564cdf46-e70a-436d-b6aa-93c07c8aae7d" />
@@ -117,6 +125,9 @@
   <file path="src/app/routes/partner.routes.ts" templateId="Intent.Angular.Core.AreaRoutes" elementId="2ee73d43-17a5-4ddd-812d-4110ea76ec4c" />
   <file path="src/app/routes/public.providers.ts" templateId="Intent.Angular.Core.AreaProviders" elementId="a63d8473-5f7f-4e14-a037-e698bd595ffa" />
   <file path="src/app/routes/public.routes.ts" templateId="Intent.Angular.Core.AreaRoutes" elementId="a63d8473-5f7f-4e14-a037-e698bd595ffa" />
+  <file path="src/app/service-proxies/models/api-request-error.ts" templateId="Intent.Angular.HttpClients.ApiRequestError" />
+  <file path="src/app/service-proxies/models/file-download.ts" templateId="Intent.Angular.HttpClients.FileDownload" />
+  <file path="src/app/service-proxies/models/paged-result.ts" templateId="Intent.Angular.HttpClients.PagedResult" />
   <file path="src/app/theme/theme.service.ts" templateId="Intent.Angular.Core.ThemeService" />
   <file path="src/environments/environment-types.ts" templateId="Intent.Angular.Environment.EnvironmentTypes" />
   <file path="src/environments/environment.development.ts" templateId="Intent.Angular.Environment.EnvironmentDotDevelopment" />

@@ -163,8 +163,8 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
         /// <summary>
         /// Runs <paramref name="decorator"/> on every Page's route object, those already built and those built later,
         /// so a factory extension can add fields such as <c>canActivate</c> and <c>data</c> whatever the order
-        /// templates are built in. Imports the added fields need go on this template's <see cref="TypescriptFile"/>,
-        /// except for a Page a Layout wraps, whose route is in its area's routes file.
+        /// templates are built in. Import what the added fields need with <see cref="AddImportForRoute"/>: a Page a
+        /// Layout wraps has its route in its area's routes file.
         /// </summary>
         public void AddRouteDecorator(Action<PageModel, TypescriptVariableObject> decorator)
         {
@@ -173,6 +173,22 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
             {
                 decorator(page, route);
             }
+        }
+
+        /// <summary>
+        /// Imports <paramref name="name"/> from <paramref name="source"/> into the file that holds
+        /// <paramref name="page"/>'s route: <c>app.routes.ts</c>, or its area's routes file.
+        /// </summary>
+        public void AddImportForRoute(PageModel page, string name, ITemplate source)
+        {
+            if (_areaByPageId.TryGetValue(page.Id, out var area))
+            {
+                var areaRoutes = GetAreaRoutesTemplate(area);
+                areaRoutes.TypescriptFile.AddImport(name, areaRoutes.GetRelativePath(source));
+                return;
+            }
+
+            TypescriptFile.AddImport(name, this.GetRelativePath(source));
         }
 
         [IntentManaged(Mode.Fully)]
@@ -190,7 +206,8 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
         public override string TransformText()
         {
-            // With no Layout wrapping a Page the routes stay in the order the Pages were generated, as they always have.
+            // With no Layout wrapping a Page the routes stay in the order the Pages were generated, as they always have:
+            // ADO-2605 tracks putting the catch-all last there too.
             if (_areas.Count > 0)
             {
                 // Angular takes the first route that matches: Pages with no Layout (their empty path after the rest),
