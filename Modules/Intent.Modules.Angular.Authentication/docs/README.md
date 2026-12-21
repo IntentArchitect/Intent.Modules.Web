@@ -20,12 +20,16 @@ The names and values match Intent.Blazor.Authentication's, so the model reads th
 
 Choosing an Authentication adds the account Pages it needs to an `Account` folder, routed under `/account/`, and marks them **Unsecured**. Choosing another removes the Pages of the previous one.
 
-- **Bearer Token (JWT)** adds Login, Register, Forgot Password, Reset Password, Confirm Email, Resend Email Confirmation and Access Denied, with the Navigations between them.
+- **Bearer Token (JWT)** adds Login, Register, Forgot Password, Reset Password, Confirm Email, Resend Email Confirmation and Access Denied, with the Navigations between them. It also adds the Identity API they call (see below), and a Call Service Operation from each Page to its operation.
 - **Single Sign-On (OpenID Connect)** adds only Access Denied. Signing in happens at the provider, which returns the user to the application's root.
 
 The switch never asks for confirmation. It is logged, and one Ctrl+Z reverts it.
 
+When you switch between Bearer Token (JWT) and Single Sign-On (OpenID Connect), remove the previous one's environment entry from `src/environments` (`identityApiConfig` for JWT, `auth` for OpenID Connect). Environment entries are written once and kept, so it stays after its type is gone, and the build fails until you remove it. Code of your own that uses `AuthService` or `*appHasRole`, and the Profile menu, keep working across the switch; switching to None removes them, so remove their uses too.
+
 You can rename or re-route the account Pages. The guard finds the Login and Access Denied Pages in the model, so it follows your routes.
+
+You can also replace them with your own Pages. If you delete the Login Page, signed-out users are sent to the Page that calls the `IdentityApi` Proxy's Login operation, or Intent.AspNetCore.IdentityService's Login operation (from the Page or one of its Component Operations). If you delete the Access Denied Page, users without a required role are sent to a Page routed at `/account/access-denied`, or else to the application's root. The Software Factory warns when either Page is missing.
 
 Each account Page, and the user menu in a Layout's **Profile** region, is scaffolded once. The Profile region renders inside the **Header** region, so the Layout needs both; a new application's `MainLayout` has them, and the Software Factory warns when no Layout does. With Intent.Angular.Components.Material installed it uses Angular Material markup, otherwise plain HTML. After that the markup is yours. The code-behind members are still generated, with `@IntentIgnoreBody()` bodies that you can change.
 
@@ -35,20 +39,28 @@ In `src/app/auth`:
 
 | File                   | Purpose                                                                                                                                                                |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `auth.service.ts`      | `AuthService`: the `user`, `isAuthenticated` and `roles` signals, and `whenReady`, `getAccessToken`, `login(returnUrl)`, `logout`, `refresh` and `hasRole`.            |
+| `auth.service.ts`      | `AuthService`: the `user`, `isAuthenticated` and `roles` signals, and `whenReady`, `getAccessToken`, `redirectToLogin(returnUrl)`, `refreshSession`, `logout` and `hasRole`. With JWT also `startSession(tokens, email)`. |
 | `auth.interceptor.ts`  | `authInterceptor`: adds the bearer token to calls to your secured APIs. On a 401 it refreshes the token once and retries, otherwise it sends the user to sign in.       |
 | `auth.guard.ts`        | `authGuard`: sends a signed-out user to the Login Page (JWT) or the provider (OpenID Connect), and a user without a required role to the Access Denied Page.            |
 | `has-role.directive.ts`| `*appHasRole`: shows its content only to users with one of the given roles.                                                                                            |
 | `jwt-token-store.ts`   | JWT only. Keeps the tokens and the user.                                                                                                                               |
 | `auth.config.ts`       | OpenID Connect only. `authConfig`, the `angular-auth-oidc-client` configuration read from the environment.                                                             |
 
-With JWT, `AuthService` also has `signIn`, `register`, `forgotPassword`, `resetPassword`, `confirmEmail` and `resendConfirmationEmail`.
-
 It also changes files that Intent.Angular generates:
 
 - **`app.config.ts`** adds the interceptor to `provideHttpClient(withInterceptors([...]))`. With OpenID Connect it adds `provideAuth(authConfig)` and installs `angular-auth-oidc-client` at the version that matches your Angular version (19, 20 or 21).
-- **The environment files** get an `auth` section, written once so your values are kept. With JWT it holds `apiBaseUrl`. With OpenID Connect it holds `authority`, `clientId`, `scope` and an optional `redirectUrl`.
+- **The environment files** get, with OpenID Connect, an `auth` section holding `authority`, `clientId`, `scope` and an optional `redirectUrl`, written once so your values are kept. With JWT the Identity API's address is the `identityApiConfig` section Intent.Angular.HttpClients adds for the `IdentityApi` Proxy.
 - **The routes** of secured Pages get `canActivate: [authGuard]` and `data: { roles: [...] }`.
+
+## The Identity API (JWT)
+
+With JWT, the Identity API is modelled for you in `Account/IdentityApi`: an **`IdentityApi` Proxy** whose Proxy Operations (Login, Refresh, Register, ForgotPassword, ResetPassword, ConfirmEmail, ResendConfirmationEmail) call the `MapIdentityApi` routes, and the **Contracts** they use (`LoginRequestDto`, `AccessTokenResponseDto` and the rest). Intent.Angular.HttpClients generates its service, `IdentityApi`, like any other Proxy's, with an `identityApiConfig` entry in the environment files. Their names and shapes are those of the operations and DTOs Intent.AspNetCore.IdentityService models.
+
+The account Pages call `IdentityApi`. The Login Page passes the tokens its `login` returns to `auth.startSession(...)`, and `AuthService` calls the Refresh operation to renew the session.
+
+The Proxy is yours to change. Keep the Refresh operation: `AuthService` calls it with `{ refreshToken }` and expects `accessToken`, `refreshToken` and `expiresIn` back.
+
+If you rename the Proxy after the Software Factory has run, the code merge updates the class name in type annotations and imports but not in `inject(...)` calls. Change `inject(IdentityApi)` to the new name in each account Page, and delete `src/app/auth/auth.service.ts` so that it is regenerated.
 
 ## Securing Pages
 
@@ -66,12 +78,20 @@ Hiding markup isn't security. Your API must still check every call.
 
 ## Calling secured APIs
 
-The interceptor adds the bearer token only to calls to the base URLs of proxies that call secured endpoints. Intent.Angular.HttpClients records which proxies those are. Without it, no call gets the token.
+The interceptor adds the bearer token only to calls to the base URLs of proxies that call secured endpoints. Intent.Angular.HttpClients records which proxies those are. Without it, no call gets the token. The Identity API's own calls (sign-in, refresh, registration and the like) never carry the token or trigger a refresh, even under a secured base URL. That includes Intent.AspNetCore.IdentityService's anonymous operations when your Pages call them directly.
 
 ## Your backend
 
-- **Bearer Token (JWT)** needs an ASP.NET Core Identity API that maps `MapIdentityApi`, which provides `/login`, `/refresh`, `/register`, `/forgotPassword`, `/resetPassword`, `/confirmEmail` and `/resendConfirmationEmail`. Set `environment.auth.apiBaseUrl` to its address.
+- **Bearer Token (JWT)** needs an ASP.NET Core Identity API that maps `MapIdentityApi`, which provides `/login`, `/refresh`, `/register`, `/forgotPassword`, `/resetPassword`, `/confirmEmail` and `/resendConfirmationEmail`. Set `environment.identityApiConfig.baseUrl` to its address (the `IdentityApi` Proxy's Base URL is the default).
+
 - **Single Sign-On (OpenID Connect)** needs a public client registered at your provider, with PKCE, and CORS that allows the application's origin. Set `authority`, `clientId` and `scope` in `environment.auth`.
+
+### When the Identity API is modelled in Intent
+
+If your backend is modelled in Intent (for example with Intent.AspNetCore.IdentityService), choose one client for it:
+
+- **Keep the `IdentityApi` Proxy and connect it to the backend** (recommended). For each Proxy Operation, remove its HTTP Request and add a Call Service Operation to the matching backend operation (Login to `IdentityService.Login`, and so on). Do them all, because a Proxy can't mix the two. The Pages keep calling `IdentityApi`, and its address now comes from the backend's environment entry. The Proxy now uses the backend's DTOs, so you can delete its Base URL and the Contracts in `Account/IdentityApi`.
+- **Or delete the Proxy and call the backend directly.** Point each Page's Call Service Operation at the backend operation. The account Pages then use the service Intent.Angular.HttpClients generates for the backend's `IdentityService`, whose methods have the same names. To let `AuthService` renew the session, also add a Call Service Operation to the backend's `IdentityService.Refresh` (for example from the Login Page): `AuthService` then calls it through the same service. Without it, a signed-in user is signed out when the access token expires and on every page reload, and the Software Factory warns.
 
 ## Roles and tokens
 

@@ -3,7 +3,13 @@
   <comment>Adds the auth interceptor to provideHttpClient(withInterceptors([...])), and for OpenID Connect provideAuth(authConfig) and the angular-auth-oidc-client package.</comment>
   <name>AuthAppConfigExtension</name>
   <display>AuthAppConfigExtension</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <isMapped>false</isMapped>
   <parentFolderId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</parentFolderId>
   <packageId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</packageId>
   <packageName>Intent.Angular.Authentication</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
 </class>

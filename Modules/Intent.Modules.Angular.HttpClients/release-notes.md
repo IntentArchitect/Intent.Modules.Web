@@ -6,6 +6,8 @@
 - Fixed: A file upload endpoint generated a `postWithFormData` call that didn't compile.
 - Fixed: An optional date query parameter generated unbalanced braces.
 - Fixed: A Command or Query with one field passed that field with the wrong casing.
+- Fixed: An endpoint returning a number, boolean or date generated a call that didn't compile. The response is now converted to that type.
+- Fixed: A nullable parameter of a service operation (a route, query or header value) is typed `T | null`, so a caller can pass `null`. A null query parameter was already left out of the request.
 
 ### Version 2.0.0
 

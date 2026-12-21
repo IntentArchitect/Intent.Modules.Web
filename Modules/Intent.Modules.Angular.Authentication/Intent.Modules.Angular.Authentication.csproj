@@ -8,16 +8,17 @@
     <PackageReference Include="Intent.Modules.Common" Version="3.11.7" />
     <PackageReference Include="Intent.Modules.Common.TypeScript" Version="4.1.6" />
     <PackageReference Include="Intent.Modules.Modelers.UI" Version="2.0.0" />
-    <PackageReference Include="Intent.Packager" Version="3.6.2-pre.0">
-      <PrivateAssets>all</PrivateAssets>
+	<PackageReference Include="Intent.Packager" Version="3.6.2-pre.0">
+	  <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
+	</PackageReference>
     <PackageReference Include="Intent.RoslynWeaver.Attributes" Version="3.0.0" />
     <PackageReference Include="Intent.SoftwareFactory.SDK" Version="3.14.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Intent.Modules.Angular\Intent.Modules.Angular.csproj" />
+    <ProjectReference Include="..\Intent.Modules.Angular.HttpClients\Intent.Modules.Angular.HttpClients.csproj" />
   </ItemGroup>
 
 </Project>

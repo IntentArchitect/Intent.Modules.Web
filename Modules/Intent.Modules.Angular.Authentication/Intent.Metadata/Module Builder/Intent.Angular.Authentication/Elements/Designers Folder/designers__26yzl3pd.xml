@@ -2,8 +2,14 @@
 <class id="beb43020-f084-4c6f-8c2f-9ec2140bbf1b" type="Designers Folder" typeId="dbb71aa5-0db2-4a2a-97a9-501950f36f99">
   <name>designers</name>
   <display>designers</display>
+  <isAbstract>false</isAbstract>
   <sort-children>by-type-then-by-name</sort-children>
+  <genericTypes />
+  <isMapped>false</isMapped>
   <parentFolderId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</parentFolderId>
   <packageId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</packageId>
   <packageName>Intent.Angular.Authentication</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
 </class>

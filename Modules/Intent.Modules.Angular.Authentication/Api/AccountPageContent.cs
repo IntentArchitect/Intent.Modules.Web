@@ -30,8 +30,17 @@ namespace Intent.Modules.Angular.Authentication.Api
         public List<(string Name, string ModuleSpecifier)> CodeImports { get; } = [];
         public bool UsesAuthService { get; private set; }
 
-        public static AccountPageContent For(string pageId, AuthenticationMode mode, Func<string, string> routeOf)
+        /// <summary>The code-behind injects the IdentityApi Proxy's service (<see cref="IdentityApi"/>) as <c>identityApi</c>.</summary>
+        public bool UsesIdentityApi { get; private set; }
+
+        /// <param name="pageId">The account page id.</param>
+        /// <param name="mode">The Authentication mode.</param>
+        /// <param name="routeOf">The route of an account page, by its page id, or null when it isn't modelled.</param>
+        /// <param name="identityApi">The IdentityApi Proxy's service class name and, by operation id, its method names
+        /// (Intent.Angular.HttpClients names a method after its Proxy Operation).</param>
+        public static AccountPageContent For(string pageId, AuthenticationMode mode, Func<string, string> routeOf, IdentityApiNames identityApi)
         {
+            string Call(string operationId) => $"this.identityApi.{identityApi.MethodOf(operationId)}";
             var login = routeOf(AngularAuthentication.JwtLoginPageId);
             var register = routeOf(AngularAuthentication.JwtRegisterPageId);
             var forgot = routeOf(AngularAuthentication.JwtForgotPasswordPageId);
@@ -55,7 +64,9 @@ namespace Intent.Modules.Angular.Authentication.Api
                         }
                         .WithForm(withSuccess: false)
                         .WithRouting()
-                        .WithSubmit("""
+                        .WithAuthService()
+                        .WithIdentityApi(identityApi.ClassName)
+                        .WithSubmit($$"""
                             if (this.form.invalid) {
                               this.form.markAllAsTouched();
                               return;
@@ -63,10 +74,13 @@ namespace Intent.Modules.Angular.Authentication.Api
                             this.isSubmitting = true;
                             this.errorMessage = null;
                             const { email, password } = this.form.getRawValue();
-                            this.auth.signIn(email, password)
+                            {{Call(IdentityApi.Login)}}({ email, password, twoFactorCode: null, twoFactorRecoveryCode: null }, null, null)
                               .pipe(finalize(() => this.isSubmitting = false))
                               .subscribe({
-                                next: () => this.accountRouter.navigateByUrl(this.accountRoute.snapshot.queryParamMap.get('returnUrl') || '/'),
+                                next: response => {
+                                  this.auth.startSession(response, email);
+                                  this.accountRouter.navigateByUrl(this.accountRoute.snapshot.queryParamMap.get('returnUrl') || '/');
+                                },
                                 error: () => this.errorMessage = 'Invalid email or password.'
                               });
                             """);
@@ -81,7 +95,8 @@ namespace Intent.Modules.Angular.Authentication.Api
                             _links = [Link(login, "Already have an account? Sign in")]
                         }
                         .WithForm(withSuccess: true)
-                        .WithSubmit(SubmitCall("this.auth.register(value.email, value.password)", "'Your account has been created. Check your email to confirm it, then sign in.'", "'Registration failed. The email may already be in use, or the password may not meet the requirements.'"));
+                        .WithIdentityApi(identityApi.ClassName)
+                        .WithSubmit(SubmitCall($$"""{{Call(IdentityApi.Register)}}({ email: value.email, password: value.password })""", "'Your account has been created. Check your email to confirm it, then sign in.'", "'Registration failed. The email may already be in use, or the password may not meet the requirements.'"));
 
                 case AngularAuthentication.JwtForgotPasswordPageId:
                     return new AccountPageContent
@@ -93,7 +108,8 @@ namespace Intent.Modules.Angular.Authentication.Api
                             _links = [Link(login, "Back to sign in")]
                         }
                         .WithForm(withSuccess: true)
-                        .WithSubmit(SubmitCall("this.auth.forgotPassword(value.email)", "'If that email has an account, a reset code is on its way.'", "'The reset code could not be sent. Try again.'"));
+                        .WithIdentityApi(identityApi.ClassName)
+                        .WithSubmit(SubmitCall($$"""{{Call(IdentityApi.ForgotPassword)}}({ email: value.email })""", "'If that email has an account, a reset code is on its way.'", "'The reset code could not be sent. Try again.'"));
 
                 case AngularAuthentication.JwtResetPasswordPageId:
                     return new AccountPageContent
@@ -111,7 +127,8 @@ namespace Intent.Modules.Angular.Authentication.Api
                         }
                         .WithRouting()
                         .WithForm(withSuccess: true)
-                        .WithSubmit(SubmitCall("this.auth.resetPassword(value.email, value.resetCode, value.password)", "'Your password has been reset. You can now sign in.'", "'The password could not be reset. The code may have expired.'"));
+                        .WithIdentityApi(identityApi.ClassName)
+                        .WithSubmit(SubmitCall($$"""{{Call(IdentityApi.ResetPassword)}}({ email: value.email, resetCode: value.resetCode, newPassword: value.password })""", "'Your password has been reset. You can now sign in.'", "'The password could not be reset. The code may have expired.'"));
 
                 case AngularAuthentication.JwtResendEmailConfirmationPageId:
                     return new AccountPageContent
@@ -123,7 +140,8 @@ namespace Intent.Modules.Angular.Authentication.Api
                             _links = [Link(login, "Back to sign in")]
                         }
                         .WithForm(withSuccess: true)
-                        .WithSubmit(SubmitCall("this.auth.resendConfirmationEmail(value.email)", "'If that email has an account, the confirmation link is on its way.'", "'The confirmation email could not be sent. Try again.'"));
+                        .WithIdentityApi(identityApi.ClassName)
+                        .WithSubmit(SubmitCall($$"""{{Call(IdentityApi.ResendConfirmationEmail)}}({ email: value.email })""", "'If that email has an account, the confirmation link is on its way.'", "'The confirmation email could not be sent. Try again.'"));
 
                 case AngularAuthentication.JwtConfirmEmailPageId:
                     return new AccountPageContent
@@ -134,14 +152,15 @@ namespace Intent.Modules.Angular.Authentication.Api
                         }
                         .WithRouting()
                         .WithMessages(withSuccess: true)
-                        .WithMethod("ngOnInit", """
+                        .WithIdentityApi(identityApi.ClassName)
+                        .WithMethod("ngOnInit", $$"""
                             const userId = this.accountRoute.snapshot.queryParamMap.get('userId');
                             const code = this.accountRoute.snapshot.queryParamMap.get('code');
                             if (!userId || !code) {
                               this.errorMessage = 'The confirmation link is incomplete.';
                               return;
                             }
-                            this.auth.confirmEmail(userId, code, this.accountRoute.snapshot.queryParamMap.get('changedEmail'))
+                            {{Call(IdentityApi.ConfirmEmail)}}(userId, code, this.accountRoute.snapshot.queryParamMap.get('changedEmail'))
                               .subscribe({
                                 next: () => this.successMessage = 'Thank you for confirming your email.',
                                 error: () => this.errorMessage = 'Your email could not be confirmed. The link may have expired.'
@@ -188,11 +207,26 @@ namespace Intent.Modules.Angular.Authentication.Api
             return this;
         }
 
-        private AccountPageContent WithMessages(bool withSuccess)
+        /// <summary>Injects AuthService as <c>auth</c>, for a page that starts the session.</summary>
+        private AccountPageContent WithAuthService()
         {
             UsesAuthService = true;
             CodeImports.Add(("inject", "@angular/core"));
             Members.Insert(0, AccountMember.Inject("auth", "AuthService"));
+            return this;
+        }
+
+        /// <summary>Injects the IdentityApi Proxy's service as <c>identityApi</c>, for a page that calls the Identity API.</summary>
+        private AccountPageContent WithIdentityApi(string className)
+        {
+            UsesIdentityApi = true;
+            CodeImports.Add(("inject", "@angular/core"));
+            Members.Insert(0, AccountMember.Inject("identityApi", className));
+            return this;
+        }
+
+        private AccountPageContent WithMessages(bool withSuccess)
+        {
             Members.Add(AccountMember.Field("errorMessage", "string | null", "null"));
             if (withSuccess)
             {

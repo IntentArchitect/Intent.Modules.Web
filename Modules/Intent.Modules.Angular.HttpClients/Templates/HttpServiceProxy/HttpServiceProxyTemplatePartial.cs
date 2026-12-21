@@ -100,7 +100,8 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
                                 foreach (var input in endpoint.Inputs)
                                 {
                                     parameterName = input.Name.ToCamelCase(true);
-                                    method.AddParameter(parameterName, GetTypeName(input.TypeReference));
+                                    // A nullable input is skipped when null (see GetPreDataServiceCallStatements), so the caller may pass null.
+                                    method.AddParameter(parameterName, $"{GetTypeName(input.TypeReference)}{(input.TypeReference?.IsNullable == true ? " | null" : "")}");
                                 }
 
                                 parameterName = null;
@@ -394,7 +395,7 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
       .pipe(
         timeout(this.timeoutMs),
         retry(this.retries),
-        {UseType("map", "rxjs/operators")}((response: {GetApiResponseType(endpoint)}) => {{
+        {UseType("map", "rxjs/operators")}((response: {(endpoint.ReturnType != null && ShouldReadAsRawText(endpoint) ? "string" : GetApiResponseType(endpoint))}) => {{
           {GetApiResponseExpression(endpoint)}
         }}),
         {CatchApiErrors()}
@@ -691,7 +692,16 @@ namespace Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy
 
             if (endpoint.ReturnType != null && ShouldReadAsRawText(endpoint))
             {
-                statements.Add(@"return response.replace(/^[""']|[""']$/g, """");");
+                // The body is read as text (a primitive is not always valid JSON, e.g. a bare string), so it is
+                // converted to the declared type here: a quoted value is unquoted first.
+                const string unquoted = @"response.replace(/^[""']|[""']$/g, """")";
+                statements.Add(GetTypeName(endpoint.ReturnType) switch
+                {
+                    "number" => $"return Number({unquoted});",
+                    "boolean" => $"return {unquoted}.trim() === 'true';",
+                    "Date" => $"return new Date({unquoted});",
+                    _ => $"return {unquoted};"
+                });
             }
             else if (endpoint.ReturnType != null && HasWrappedReturnType(endpoint))
             {

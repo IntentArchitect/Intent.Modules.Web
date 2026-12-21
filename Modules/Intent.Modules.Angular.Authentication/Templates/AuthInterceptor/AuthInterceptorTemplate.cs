@@ -16,7 +16,8 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthInterceptor
         public override string TransformText()
         {
             var urls = AuthorizedBaseUrlExpressions;
-            var environmentImport = urls.Count > 0
+            var identityUrls = IdentityUrlExpressions;
+            var environmentImport = urls.Count > 0 || identityUrls.Count > 0
                 ? $"{Environment.NewLine}import {{ environment }} from '{this.EnvironmentImportPath()}';"
                 : string.Empty;
             // An empty array literal is typed never[], which the filter's type predicate rejects, so the filter is only
@@ -24,6 +25,9 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthInterceptor
             var urlList = urls.Count > 0
                 ? $"[{Environment.NewLine}{string.Join("," + Environment.NewLine, urls.Select(url => $"  {url}"))}{Environment.NewLine}].filter((url): url is string => !!url)"
                 : $"[{Environment.NewLine}  // No service proxy calls a secured endpoint.{Environment.NewLine}]";
+            var identityUrlList = identityUrls.Count > 0
+                ? $"[{Environment.NewLine}{string.Join("," + Environment.NewLine, identityUrls.Select(url => $"  {url}"))}{Environment.NewLine}]"
+                : "[]";
 
             return $$"""
                 import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
@@ -38,8 +42,14 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthInterceptor
                  */
                 const authorizedBaseUrls: string[] = {{urlList}};
 
+                /**
+                 * The Identity API's anonymous calls (sign-in, refresh, registration and the like). They never carry the token or
+                 * trigger a refresh: a 401 from sign-in is a wrong password, and a failed refresh must not refresh again.
+                 */
+                const identityUrls: string[] = {{identityUrlList}};
+
                 function isAuthorized(url: string): boolean {
-                  return authorizedBaseUrls.some(baseUrl => url.startsWith(baseUrl));
+                  return !identityUrls.includes(url.split('?')[0]) && authorizedBaseUrls.some(baseUrl => url.startsWith(baseUrl));
                 }
 
                 function withToken(request: HttpRequest<unknown>, token: string | null): HttpRequest<unknown> {
@@ -63,10 +73,10 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthInterceptor
                       if (!(error instanceof HttpErrorResponse) || error.status !== 401) {
                         return throwError(() => error);
                       }
-                      return auth.refresh().pipe(
+                      return auth.refreshSession().pipe(
                         switchMap(refreshed => {
                           if (!refreshed) {
-                            auth.login(router.url);
+                            auth.redirectToLogin(router.url);
                             return throwError(() => error);
                           }
                           return auth.getAccessToken().pipe(switchMap(token => next(withToken(request, token))));

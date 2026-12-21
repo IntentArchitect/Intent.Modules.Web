@@ -12,7 +12,8 @@ using Intent.RoslynWeaver.Attributes;
 namespace Intent.Modules.Angular.Authentication.FactoryExtensions
 {
     /// <summary>
-    /// Adds <c>environment.auth</c>. Its value is written once, like every environment entry: the developer fills in
+    /// Adds <c>environment.auth</c> in Single Sign-On (OpenID Connect) mode. (Bearer Token (JWT) needs none: the
+    /// IdentityApi Proxy's address is Intent.Angular.HttpClients' environment entry for it.) Its value is written once, like every environment entry: the developer fills in
     /// the real URLs and client id, and later runs keep them.
     /// </summary>
     [IntentManaged(Mode.Merge)]
@@ -28,22 +29,6 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
         {
             switch (application.GetAuthenticationMode())
             {
-                case AuthenticationMode.Jwt:
-                    application.EventDispatcher.Publish(new EnvironmentRegistrationRequestEvent
-                    {
-                        EnvironmentName = "auth",
-                        TypeName = "AuthEnvironmentConfig",
-                        Comment = "sign-in against an ASP.NET Core Identity API (MapIdentityApi)",
-                        Kind = EnvironmentTypeKind.Interface,
-                        Fields =
-                        [
-                            new EnvironmentFieldDescriptor { Name = "apiBaseUrl", Type = "string", IsOptional = false }
-                        ],
-                        DefaultValue = @"{
-    apiBaseUrl: 'https://localhost:5001/'
-  }"
-                    });
-                    break;
                 case AuthenticationMode.Oidc:
                     application.EventDispatcher.Publish(new EnvironmentRegistrationRequestEvent
                     {

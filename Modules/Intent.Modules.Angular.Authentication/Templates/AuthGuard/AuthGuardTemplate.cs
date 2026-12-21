@@ -22,7 +22,7 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthGuard
                   """
                 : """
                       // The provider's sign-in page returns to the app, which then navigates back to state.url.
-                      auth.login(state.url);
+                      auth.redirectToLogin(state.url);
                       return false;
                   """;
 

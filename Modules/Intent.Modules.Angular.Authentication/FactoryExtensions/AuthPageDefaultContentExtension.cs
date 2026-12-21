@@ -7,6 +7,7 @@ using Intent.Modelers.UI.Api;
 using Intent.Modules.Angular.Api;
 using Intent.Modules.Angular.Authentication.Api;
 using Intent.Modules.Angular.Authentication.Templates.AuthService;
+using Intent.Modules.Angular.HttpClients.Templates.HttpServiceProxy;
 using Intent.Modules.Angular.Templates.Component.ComponentHtml;
 using Intent.Modules.Angular.Templates.Component.ComponentStyle;
 using Intent.Modules.Angular.Templates.Component.ComponentTypeScript;
@@ -77,10 +78,25 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
             var htmlTemplates = application.FindTemplateInstances<ComponentHtmlTemplate>(ComponentHtmlTemplate.TemplateId).ToList();
             var styleTemplates = application.FindTemplateInstances<ComponentStyleTemplate>(ComponentStyleTemplate.TemplateId).ToList();
             var tsTemplates = application.FindTemplateInstances<ComponentTypeScriptTemplate>(ComponentTypeScriptTemplate.TemplateId).ToList();
+            var identityApi = IdentityApi.Find(application);
+            var identityApiTemplate = identityApi?.GetTemplate(application);
+            var identityApiNames = identityApi?.GetNames(application) ?? IdentityApi.DefaultNames;
+            var proxyTemplates = application.FindTemplateInstances(HttpServiceProxyTemplate.TemplateId).OfType<HttpServiceProxyTemplate>().ToList();
+            var backendRefresh = proxyTemplates.Any(t => t.Model.Endpoints.Any(endpoint =>
+                endpoint.InternalElement.Name == "Refresh" && AngularAuthentication.IsIdentityServiceOperation(endpoint.InternalElement)));
+            if (mode == AuthenticationMode.Jwt && identityApiTemplate is null && !backendRefresh)
+            {
+                Logging.Log.Warning("Intent.Angular.Authentication: the IdentityApi Proxy that Bearer Token (JWT) models in the Account folder is missing, so AuthService can't renew the session: a signed-in user is signed out when the access token expires and on every page reload. Restore the Proxy (Intent.Angular.Authentication finds it by its angular-auth-proxy-id metadata), or, when your backend is Intent.AspNetCore.IdentityService, add a Call Service Operation to its Refresh operation (for example from the Login Page) so AuthService renews through its generated service.");
+            }
+
+            WarnWhenRedirectTargetsAreMissing(application, mode);
 
             foreach (var (pageId, page) in pages)
             {
-                var content = AccountPageContent.For(pageId, mode, RouteOf);
+                var (pageNames, pageClientTemplate) = identityApiTemplate is null
+                    ? BackendIdentityClient(page, proxyTemplates) ?? (identityApiNames, null)
+                    : (identityApiNames, (ITemplate)identityApiTemplate);
+                var content = AccountPageContent.For(pageId, mode, RouteOf, pageNames);
                 if (content is null)
                 {
                     continue;
@@ -92,12 +108,50 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
                 var tsTemplate = tsTemplates.FirstOrDefault(t => t.Model.Id == page.Id);
                 if (tsTemplate is not null)
                 {
-                    ConfigureCodeBehind(tsTemplate, content, material);
+                    ConfigureCodeBehind(tsTemplate, content, material, pageNames, pageClientTemplate);
                 }
             }
 
             WarnWhenUserMenuHasNowhereToRender(application);
             SeedProfileMenus(application, mode, material, RouteOf(AngularAuthentication.JwtRegisterPageId));
+        }
+
+        /// <summary>
+        /// Without the IdentityApi Proxy, an account Page that calls Intent.AspNetCore.IdentityService's operation
+        /// directly is seeded and typed against the service Intent.Angular.HttpClients generates for that backend Service.
+        /// Its methods have the names the Proxy's would (both are named after the same operations), so the seeded bodies
+        /// work unchanged. Null when the Page calls no such operation, or its service isn't generated.
+        /// </summary>
+        private static (IdentityApiNames Names, ITemplate Template)? BackendIdentityClient(PageModel page, IReadOnlyList<HttpServiceProxyTemplate> proxyTemplates)
+        {
+            var operationIds = page.GetCalledOperations()
+                .Where(AngularAuthentication.IsIdentityServiceOperation)
+                .Select(operation => operation.Id)
+                .ToHashSet();
+            if (operationIds.Count == 0)
+            {
+                return null;
+            }
+
+            var template = proxyTemplates.FirstOrDefault(t => t.Model.Endpoints.Any(endpoint => operationIds.Contains(endpoint.InternalElement.Id)));
+            return template is null ? null : (new IdentityApiNames(template.ClassName, IdentityApi.DefaultNames.MethodOf), template);
+        }
+
+        /// <summary>
+        /// The guard and AuthService redirect to the Login and AccessDenied Pages. When a developer deletes them, say where
+        /// users end up instead of letting the redirect silently target a route no Page has.
+        /// </summary>
+        private static void WarnWhenRedirectTargetsAreMissing(IApplication application, AuthenticationMode mode)
+        {
+            if (mode == AuthenticationMode.Jwt && application.FindLoginPage() is null)
+            {
+                Logging.Log.Warning("Intent.Angular.Authentication: no Page signs users in, so the guard sends signed-out users to /account/login, which no Page has. Keep the Login Page the Security stereotype created, or add a Call Service Operation from your own sign-in Page (or one of its Component Operations) to the IdentityApi Proxy's Login operation.");
+            }
+
+            if (application.FindAccessDeniedPage() is null)
+            {
+                Logging.Log.Warning("Intent.Angular.Authentication: there is no AccessDenied Page, so the guard returns users without a required role to the application's root. Keep the AccessDenied Page the Security stereotype created, or model your own Page at /account/access-denied.");
+            }
         }
 
         /// <summary>
@@ -121,7 +175,11 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
                 : $"Intent.Angular.Authentication: the sign-in / sign-out menu has nowhere to render. Add {missing} Region{(missing.Contains(" and ") ? "s" : string.Empty)} to {target} in the User Interface designer (the Profile region renders inside the Header). A Layout whose HTML was already generated doesn't place new region components by itself: the angular-app-menu skill wires them in.");
         }
 
-        private static void ConfigureCodeBehind(ComponentTypeScriptTemplate template, AccountPageContent content, bool material)
+        /// <summary>The template that generates AuthService, whether or not the Identity API is modelled.</summary>
+        private static ITemplate GetAuthServiceTemplate(IIntentTemplate template) =>
+            template.GetTemplate<ITemplate>(AuthServiceTemplate.TemplateId, NoTracking);
+
+        private static void ConfigureCodeBehind(ComponentTypeScriptTemplate template, AccountPageContent content, bool material, IdentityApiNames identityApiNames, ITemplate identityApiTemplate)
         {
             foreach (var (name, moduleSpecifier) in content.ComponentImports(material))
             {
@@ -136,9 +194,14 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
             template.TypescriptFile.AfterBuild(file =>
             {
                 var @class = file.Classes.First();
-                if (content.UsesAuthService && template.GetTemplate<ITemplate>(AuthServiceTemplate.TemplateId, NoTracking) is { } authService)
+                if (content.UsesAuthService && GetAuthServiceTemplate(template) is { } authService)
                 {
                     file.AddImport("AuthService", template.GetRelativePath(authService));
+                }
+
+                if (content.UsesIdentityApi && identityApiTemplate is not null)
+                {
+                    file.AddImport(identityApiNames.ClassName, template.GetRelativePath(identityApiTemplate));
                 }
 
                 foreach (var (name, moduleSpecifier) in content.CodeImports)
@@ -218,7 +281,7 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
                 ts.TypescriptFile.AfterBuild(file =>
                 {
                     var @class = file.Classes.First();
-                    if (ts.GetTemplate<ITemplate>(AuthServiceTemplate.TemplateId, NoTracking) is { } authService)
+                    if (GetAuthServiceTemplate(ts) is { } authService)
                     {
                         file.AddImport("AuthService", ts.GetRelativePath(authService));
                     }
@@ -231,7 +294,7 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
                         field.PrivateReadOnly();
                         field.WithValue("inject(Router)");
                     });
-                    @class.AddMethod("login", "void", method => method.AddStatement("this.auth.login(this.router.url);"));
+                    @class.AddMethod("login", "void", method => method.AddStatement("this.auth.redirectToLogin(this.router.url);"));
                     @class.AddMethod("logout", "void", method => method.AddStatement("this.auth.logout();"));
                 }, 2000);
             }

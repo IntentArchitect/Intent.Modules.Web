@@ -2,7 +2,10 @@
 <class id="a8936a49-115e-4aaa-a0a2-6c3fbfc923d0" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
   <name>Api</name>
   <display>Api</display>
+  <isAbstract>false</isAbstract>
   <sort-children>by-type-then-by-name</sort-children>
+  <genericTypes />
+  <isMapped>false</isMapped>
   <parentFolderId>01c76be4-a23a-4349-a8b2-a96f223478db</parentFolderId>
   <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
   <packageName>root</packageName>
@@ -12,15 +15,19 @@
       <definitionPackageName>Intent.Common.CSharp</definitionPackageName>
       <definitionPackageId>730e1275-0c32-44f7-991a-9619d07ca68d</definitionPackageId>
       <properties>
-        <property name="96df2fa6-7361-4e43-9acf-dbcea23b650a" display="Namespace Provider" value="true" />
+        <property name="96df2fa6-7361-4e43-9acf-dbcea23b650a" display="Namespace Provider" value="true" isActive="true" />
       </properties>
     </stereotype>
   </stereotypes>
-  <children>
-    <element id="2d62fee6-cc48-43e9-8805-c5b352d9d17a" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+  <metadata />
+  <childElements>
+    <childElement id="2d62fee6-cc48-43e9-8805-c5b352d9d17a" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiAssociationModel</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiAssociationModel</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -30,19 +37,23 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-    <element id="7bae00a1-dfb5-4d54-a381-fda234762e99" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <childElements />
+    </childElement>
+    <childElement id="7bae00a1-dfb5-4d54-a381-fda234762e99" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -52,19 +63,23 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-    <element id="e8656c36-91f8-47df-b933-f40ba2bf3e4f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <childElements />
+    </childElement>
+    <childElement id="e8656c36-91f8-47df-b933-f40ba2bf3e4f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -74,19 +89,23 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-    <element id="6cf64bc8-88be-45e6-b22a-480c829c3e20" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <childElements />
+    </childElement>
+    <childElement id="6cf64bc8-88be-45e6-b22a-480c829c3e20" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiElementModel</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiElementModel</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -96,19 +115,23 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-    <element id="3efbbb09-3199-422c-ab67-cfdc1ad8f4b2" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <childElements />
+    </childElement>
+    <childElement id="3efbbb09-3199-422c-ab67-cfdc1ad8f4b2" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -118,19 +141,23 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-    <element id="160c5b29-5469-4a28-99c0-c8acea298498" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <childElements />
+    </childElement>
+    <childElement id="160c5b29-5469-4a28-99c0-c8acea298498" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiElementModelPartial</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiElementModelPartial</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -140,19 +167,23 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-    <element id="2205baa5-9d52-4c62-b7d6-c159069afc67" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <childElements />
+    </childElement>
+    <childElement id="2205baa5-9d52-4c62-b7d6-c159069afc67" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -162,19 +193,23 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-    <element id="f9cefb3b-4b27-4b65-a7ff-4a21afac98c1" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <childElements />
+    </childElement>
+    <childElement id="f9cefb3b-4b27-4b65-a7ff-4a21afac98c1" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiPackageModel</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiPackageModel</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -184,19 +219,23 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-    <element id="a88a92bd-a0ba-43ec-a8b2-483975a6ce64" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <childElements />
+    </childElement>
+    <childElement id="a88a92bd-a0ba-43ec-a8b2-483975a6ce64" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
       <name>Intent.ModuleBuilder.Templates.Api.ApiTraitModel</name>
       <display>Intent.ModuleBuilder.Templates.Api.ApiTraitModel</display>
       <externalReference>Intent.ModuleBuilder</externalReference>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
       <parentFolderId>a8936a49-115e-4aaa-a0a2-6c3fbfc923d0</parentFolderId>
       <packageId>a7d8dbcd-31a3-45c6-9856-9ca93286e058</packageId>
       <packageName>root</packageName>
@@ -206,14 +245,15 @@
           <definitionPackageName>Intent.Modelers.CodebaseStructure</definitionPackageName>
           <definitionPackageId>525868ff-adc0-4ab6-a90e-352288da941f</definitionPackageId>
           <properties>
-            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" />
-            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" />
+            <property name="2ae1addc-b4dc-4cc8-94e1-56ef8a5420aa" display="Is Enabled" value="true" isActive="true" />
+            <property name="2d8e6d2c-785c-4708-9104-bd3e9781a86a" display="Registration Filter" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata>
         <entry key="status" value="assigned" />
       </metadata>
-    </element>
-  </children>
+      <childElements />
+    </childElement>
+  </childElements>
 </class>

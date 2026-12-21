@@ -3,7 +3,13 @@
   <comment>Adds canActivate: [authGuard] and data: { roles } to the route of each Secured Page.</comment>
   <name>RouteSecurityExtension</name>
   <display>RouteSecurityExtension</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <isMapped>false</isMapped>
   <parentFolderId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</parentFolderId>
   <packageId>b5b75c06-5dc5-4209-a33c-8b1b02e167b3</packageId>
   <packageName>Intent.Angular.Authentication</packageName>
+  <stereotypes />
+  <metadata />
+  <childElements />
 </class>
