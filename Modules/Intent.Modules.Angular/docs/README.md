@@ -61,9 +61,38 @@ A component's `.scss` file imports only `theme.scss`:
 
 Never `@use` `styles.scss` from a component. Doing so copies all the global styles, and with Angular Material the whole Material theme, into that component, and production builds then fail their budgets. Put new shared tokens and mixins in `theme.scss`. Put new global classes in `styles.scss`, and use them from templates by class name.
 
+## Layouts and areas
+
+A Layout wraps the Pages in its own folder and in every folder below it. To give an admin area and a public site each their own shell, put each group of Pages in a folder with its own Layout:
+
+```text
+Public/        PublicLayout, Home (/), About (/about)
+Admin/         AdminLayout, Dashboard (/admin), Users (/admin/users)
+Account/       SignIn (/account/sign-in): no Layout
+```
+
+For each Layout that wraps Pages, the Software Factory generates:
+
+- In `app.routes.ts`, one route that renders the Layout at the path its Pages' Routes start with (`admin`), and lazy-loads its Pages with `loadChildren`. Each area is its own chunk, loaded the first time one of its Pages is opened.
+- `routes/<layout>.routes.ts`, with the Pages' routes relative to that path. The Layout's router outlet renders them.
+- `routes/<layout>.providers.ts`, an empty list of providers for the area. It's created once, for your own providers.
+- The Layout's own files in its folder, for example `admin/admin/admin.component.ts`.
+
+`app.component.ts` then holds only a `<router-outlet>`. A Page with no Layout in its folder or a folder above it, such as a sign-in Page, renders with no Layout. Keep each Page's Route absolute: the Software Factory works out the area's path from the Routes.
+
+When no Page has the area's own path as its Route, that URL shows the Page not found, like any unknown URL. The Page not found can sit in any area.
+
+The designer reports an error for two Layouts in one folder, and for a Layout in a folder below another Layout's. When Layouts wrap Pages, the Software Factory also reports an error for two Pages with the same Route, since they would sit in different files where Angular can't tell they clash, and for two Layouts whose names give the same routes file (`Admin` and `AdminLayout` both give `admin.routes.ts`).
+
+Only a Layout in a folder wraps Pages, never one at the root of the package. While no Layout wraps a Page, the application generates as before: `app.routes.ts` lists every Page, and they all render inside the first Layout. Once one Layout wraps Pages, that's over for the whole application: a Layout that wraps no Pages is no longer shown, and the Software Factory warns about it. So when you add the first area, also move your existing Layout into the folder of the Pages it should wrap, or the other Pages lose their shell.
+
+### Moving a Layout or Page to another folder
+
+The Software Factory moves only the `.ts` file. A Layout's or Page's `.html` and `.scss`, and a Layout's Region components, are created once and never overwritten, so they stay in the old folder until a second Software Factory run creates them in the new one. Run the Software Factory twice, copy over any edits from the old files, then delete them. This is a gap in Intent Architect itself (ADO-2613).
+
 ## Extension Points
 
-Other modules can add to what this module generates without editing its templates. To add a provider to `app.config.ts`, such as `provideAuth(authConfig)`, publish a `ProviderRequestEvent`. To pass a feature to the application's one `provideHttpClient(...)` call, publish an `HttpClientFeatureRequestEvent`; interceptors requested with `HttpClientFeatureRequestEvent.ForInterceptor` are merged into a single `withInterceptors([...])` in their `Order`. Both take the `AngularImport`s the expression needs, from an npm package or from another template's file. To add route guards or route data to a Page's route in `app.routes.ts`, such as `canActivate` and `data`, call `AddRouteDecorator` on the `AppRoutesTemplate`. Intent.Angular.Authentication uses all three.
+Other modules can add to what this module generates without editing its templates. To add a provider to `app.config.ts`, such as `provideAuth(authConfig)`, publish a `ProviderRequestEvent`. To pass a feature to the application's one `provideHttpClient(...)` call, publish an `HttpClientFeatureRequestEvent`; interceptors requested with `HttpClientFeatureRequestEvent.ForInterceptor` are merged into a single `withInterceptors([...])` in their `Order`. Both take the `AngularImport`s the expression needs, from an npm package or from another template's file. To add route guards or route data to a Page's route, such as `canActivate` and `data`, call `AddRouteDecorator` on the `AppRoutesTemplate`; to add them to the route of a Layout that wraps Pages, call `AddAreaRouteDecorator`. Intent.Angular.Authentication uses all of these.
 
 ## Upgrading to 6.0
 

@@ -1,6 +1,6 @@
 ### Version 6.1.0
 
-- New Feature: A Layout wraps the Pages in its own folder and the folders below it. Each Layout's Pages are lazy-loaded from `routes/<layout>.routes.ts` as the children of a route that renders the Layout, at the path their Routes share, with providers from `routes/<layout>.providers.ts`. Two Pages with the same Route are then an error, since they would sit in different files where Angular can't tell they clash. When no Page has the shared path as its Route, that URL shows the Page not found, like any unknown URL. Applications where no Layout shares a folder with a Page generate as before.
+- New Feature: A Layout wraps the Pages in its own folder and the folders below it. Each Layout's Pages are lazy-loaded from `routes/<layout>.routes.ts` as the children of a route that renders the Layout, at the path their Routes share, with providers from `routes/<layout>.providers.ts`. Two Pages with the same Route are then an error, since they would sit in different files where Angular can't tell they clash. When no Page has the shared path as its Route, that URL shows the Page not found, like any unknown URL. Applications where no Layout wraps a Page generate as before. Once one does, a Layout that wraps no Pages is no longer shown, and the Software Factory warns about it.
 - New Feature: `app.config.ts` accepts providers and `provideHttpClient` features from other modules, with their interceptors merged into one `withInterceptors([...])`.
 - New Feature: Other modules can add route guards and route data to a Page's route, and to the route of a Layout that wraps Pages.
 - New Feature: An operation that only navigates to a Page gets a generated `router.navigate` body, which fills the route and query parameters by name from the operation's parameters or the component's fields and leaves off null query parameters.
@@ -9,6 +9,7 @@
 - New Feature: The `Use Custom Stylesheets` setting (off by default) stops `styles.scss` and `theme.scss` from being generated, for applications that bring their own.
 - New Feature: Added the `angular-app-menu`, `angular-updating-styling` and `angular-ux-theme-sync` AI skills, a default `design.md`, and UI modelling instructions.
 - Improvement: The layout and page AI skills now cover the authentication user menu, `*appHasRole`, and showing server validation errors next to their fields.
+- Improvement: The UI modelling instructions and the `angular-app-menu` and `angular-layout-application-shell` AI skills explain how Layouts wrap the Pages in their folder, and where each area's routes, guards and menus are.
 - Improvement: A new application's `MainLayout` has Header, Sider and Profile Regions and a menu entry for Home, so its shell, side menu and user menu are generated from the start.
 - Fixed: The error for an unresolved service call named Intent.Blazor.HttpClients instead of Intent.Angular.HttpClients.
 

@@ -15,6 +15,7 @@ using Intent.Modules.Common.TypeScript.Builder;
 using Intent.Modules.Common.TypeScript.Templates;
 using Intent.RoslynWeaver.Attributes;
 using Intent.Templates;
+using Intent.Utils;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
 [assembly: IntentTemplate("Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial", Version = "1.0")]
@@ -32,8 +33,18 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
         {
             ExecutionContext.EventDispatcher.Subscribe<ComponentCreatedEvent>(HandleComponenetCreatedEvent);
 
-            _areas = AngularAreas.GetAreas(ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id));
+            var userInterface = ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id);
+            _areas = AngularAreas.GetAreas(userInterface);
             _areaByPageId = _areas.SelectMany(area => area.Pages.Select(page => (page.Id, Area: area))).ToDictionary(x => x.Id, x => x.Area);
+
+            if (_areas.Count > 0)
+            {
+                // Before areas the first Layout wrapped every Page, so the first area quietly takes it off the others.
+                foreach (var layout in userInterface.GetLayoutModels().Where(layout => _areas.All(area => area.Layout.Id != layout.Id)))
+                {
+                    Logging.Log.Warning($"Intent.Angular: the Layout '{layout.Name}' wraps no Pages, so nothing renders inside it. Once a Layout wraps Pages, each Page renders in the Layout in its own folder or the nearest folder above it, and a Page with none renders with no Layout. Move '{layout.Name}' into the folder of the Pages it should wrap, or delete it.");
+                }
+            }
 
             TypescriptFile = new TypescriptFile(this.GetFolderPath(), this)
                 .AddImport("Routes", "@angular/router")

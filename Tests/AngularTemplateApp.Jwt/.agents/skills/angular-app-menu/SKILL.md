@@ -1,15 +1,19 @@
 ---
 name: angular-app-menu
-description: Keeps an Angular Layout's menus (its Header, Sider, Footer and Profile region components under src/app/layout/) in sync with the Pages the Layout navigates to in the UI model, or populates them from a natural-language description of the menu. Resolves each item's region from its Navigation's own Comment, gates items with *appHasRole only when the Authentication module is installed, and keeps the Layout's HTML referencing the region components that exist. Use when asked to add, change or regenerate navigation/menu items, sider links, header links or the profile/user menu, and whenever a Navigation from a Layout to a Page was added, changed or removed, or a Header/Sider/Footer/Profile Region was added to or removed from a Layout.
+description: Keeps an Angular Layout's menus (its Header, Sider, Footer and Profile region components, beside the Layout's own files) in sync with the Pages the Layout navigates to in the UI model, or populates them from a natural-language description of the menu. Resolves each item's region from its Navigation's own Comment, gates items with *appHasRole only when the Authentication module is installed, and keeps the Layout's HTML referencing the region components that exist. Use when asked to add, change or regenerate navigation/menu items, sider links, header links or the profile/user menu, and whenever a Navigation from a Layout to a Page was added, changed or removed, or a Header/Sider/Footer/Profile Region was added to or removed from a Layout.
 template-id: Intent.Angular.AI.AppMenuSkillTemplate
 paths:
   - "**/layout/**/*.component.html"
   - "**/layout/**/*.component.ts"
-contentHash: EF9E51846A736C5C0F7A1B8758477F1726E0F04993041FC3F7FF005E6C49C2DA
+  - "**/*-header.component.html"
+  - "**/*-sider.component.html"
+  - "**/*-footer.component.html"
+  - "**/*-profile.component.html"
+contentHash: 4D83A6974E95FBD52D0825C1155AC215FDA6F3CDF0A6C11F30D9482092014CBC
 ---
 # App menu
 
-A Layout (e.g. `MainLayout`, files `src/app/layout/main/main.component.*`) composes one standalone component per Region modelled on it, named after the Region: `main-header.component.*`, `main-sider.component.*`, `main-footer.component.*` and `main-profile.component.*`, in the Layout's folder. The Layout's HTML places the Header, Sider and Footer; the Profile is placed inside the Header, never in the Layout.
+A Layout (e.g. `MainLayout`, files `src/app/layout/main/main.component.*`, or beside the Pages it wraps; see section 1) composes one standalone component per Region modelled on it, named after the Region: `main-header.component.*`, `main-sider.component.*`, `main-footer.component.*` and `main-profile.component.*`, in the Layout's folder. The Layout's HTML places the Header, Sider and Footer; the Profile is placed inside the Header, never in the Layout.
 
 Each region component (`.ts`, `.html`, `.scss`) is created once by Intent and never overwritten. When the Sider is first created, Intent lists the Layout's Navigations in it; from then on, this skill owns the menu markup in every region. Menus are literal markup: never a shared nav-item array, a `@for` over a menu model, or a menu service.
 
@@ -19,6 +23,9 @@ If any of these can't be read, say which; a missing region file is normal.
 
 - The Layout's `.html` and `.ts`, and every region component (`.html` and `.ts`) beside it.
 - `src/app/app.routes.ts`: each page's path, and its `canActivate` and `data.roles`.
+- When `src/app/routes/` exists, Layouts wrap Pages: also read each `routes/<layout>.routes.ts`.
+
+**Layouts that wrap Pages.** A Layout in the same UI-designer folder as Pages wraps those Pages and the Pages in the folders below it. Its files are then in that folder's path (e.g. `src/app/admin/admin/admin.component.*`). Its Pages' routes are in `src/app/routes/<layout>.routes.ts`, as children of the Layout's route in `app.routes.ts`. A child's `path` is relative to the Layout's route: the page's full route is `/` followed by the Layout route's `path` and the child's `path`, joined with `/` and skipping either one when it is `''` (so a pathless Layout's `''` child is `/`). The Layout route's `canActivate` and `data.roles` apply to every Page it wraps, together with the child's own. Each Layout shows only its own Pages, so its menus list only the Pages it navigates to.
 
 Then detect the project shape from files, never from the project's name:
 
@@ -33,7 +40,7 @@ Items come only from the request, or from the Layout's Navigations in the UI mod
 | Field | Rule |
 |---|---|
 | Label | The Page's Title (its Page stereotype) when set; otherwise the page name in sentence case ("ProductList" → "Product list"). Ask if truly ambiguous |
-| Route | The page's path in `app.routes.ts`, with a leading `/` |
+| Route | The page's full path, with a leading `/`: its path in `app.routes.ts`, or, when a Layout wraps it, the Layout's route plus its path in `routes/<layout>.routes.ts` |
 | Icon | Only when described, following the icon markup the project already uses; otherwise none, never guessed |
 | Region | From the placement comment, below |
 | Gate | From the page's route, below |
@@ -53,13 +60,15 @@ An item renders only in its resolved region. The same route appears in two regio
 
 **Gate** (Auth projects only):
 
-| Page's route in `app.routes.ts`, or the context says | Markup |
+| Page's route (and, when a Layout wraps it, the Layout's route), or the context says | Markup |
 |---|---|
 | `canActivate: [authGuard]` with `data: { roles: ['A', 'B'] }`, or "requires roles A or B" | `*appHasRole="['A', 'B']"`; a single role is `*appHasRole="'A'"` |
 | `canActivate: [authGuard]` with no roles, or "signed-in users only" | `*appHasRole="''"` |
 | No guard, and nothing in the context | no directive |
 
-The directive goes on the item's outermost element (the `<li>` in the Sider, the `<a>` elsewhere), so the item simply disappears. It is cosmetic: the route guard is what protects the page. Routes, guards and `data.roles` come from the model's Secured stereotype: never add, change or remove them in `app.routes.ts` to make a menu work.
+When a Layout wraps the page, gate on the page route's own guard if it has one. Otherwise gate on the Layout route's guard, except in that same Layout's own menus, where everyone who can see them already passed it: there, no directive.
+
+The directive goes on the item's outermost element (the `<li>` in the Sider, the `<a>` elsewhere), so the item simply disappears. It is cosmetic: the route guard is what protects the page. Routes, guards and `data.roles` come from the model's Secured stereotype: never add, change or remove them in `app.routes.ts` or `routes/*.routes.ts` to make a menu work.
 
 In a NoAuth project, render gated items ungated and say so in your reply; never drop them, and never add `AuthService`, `*appHasRole` or guards to make gating work.
 
@@ -131,7 +140,7 @@ The Layout's `.html` is created once, from the Regions the Layout had then. Chan
 - [ ] No item for a page whose route has parameters
 - [ ] Labels are the Page's Title, else its name in sentence case
 - [ ] Gates are `*appHasRole="'A'"`, `*appHasRole="['A', 'B']"` or `*appHasRole="''"`, matching the route's guard; in a NoAuth project nothing is gated and the ungated items were reported
-- [ ] No route, guard or `data.roles` added or changed in `app.routes.ts`; no token handling added
+- [ ] No route, guard or `data.roles` added or changed in `app.routes.ts` or `routes/*.routes.ts`; no token handling added
 - [ ] Every region `.ts` imports what its HTML uses (`RouterLink`, `RouterLinkActive`, `HasRoleDirective`, Material modules)
 - [ ] Sider wrapper unchanged; home link has `[routerLinkActiveOptions]="{ exact: true }"`
 - [ ] Header chrome unchanged; theme toggle present only when `theme.service.ts` exists; Profile referenced last and unconditionally when it exists

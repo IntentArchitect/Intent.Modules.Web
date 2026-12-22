@@ -6,7 +6,7 @@ paths:
   - "**/*.component.ts"
   - "**/*.component.html"
   - "**/*.component.scss"
-contentHash: 640675C06BB1BC3C663F984EABCF01505F97B5C62AAA67A53A5B8C4B89C09924
+contentHash: 1A010E7440A6FBD5F6A4DD5B6C8EA1B79CAE09903CC8E3EB6482362F86528197
 ---
 ## Reference Examples
 
@@ -36,7 +36,7 @@ You MUST read all of the following skill asset files using the skill asset/file 
 
 ## 1. Purpose & Structure Requirements
 
-The main layout is the **root structural component** wrapping the entire application.
+The main layout is the **root structural component** wrapping the entire application. When Layouts wrap Pages (a Layout in the same UI-designer folder as Pages, with `src/app/routes/` generated), each Layout is instead the shell for its own Pages only, and `AppComponent` holds just the `<router-outlet>`: never put shell markup in `AppComponent`. A Layout that wraps no Pages is then never shown, so its markup does nothing: move it into the folder of the Pages it should wrap.
 
 ### Core structure (Angular Material sidenav pattern):
 

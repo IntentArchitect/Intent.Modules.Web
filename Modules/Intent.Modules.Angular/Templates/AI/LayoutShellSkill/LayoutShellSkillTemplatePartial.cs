@@ -63,7 +63,7 @@ You MUST read all of the following skill asset files using the skill asset/file 
 
 ## 1. Purpose & Structure Requirements
 
-The main layout is the **root structural component** wrapping the entire application.
+The main layout is the **root structural component** wrapping the entire application. When Layouts wrap Pages (a Layout in the same UI-designer folder as Pages, with `src/app/routes/` generated), each Layout is instead the shell for its own Pages only, and `AppComponent` holds just the `<router-outlet>`: never put shell markup in `AppComponent`. A Layout that wraps no Pages is then never shown, so its markup does nothing: move it into the folder of the Pages it should wrap.
 
 ### Core structure (Angular Material sidenav pattern):
 - **Header/Toolbar**: Fixed top bar with branding and navigation controls (`<mat-toolbar>`)

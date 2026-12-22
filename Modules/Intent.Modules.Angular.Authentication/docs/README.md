@@ -66,6 +66,10 @@ If you rename the Proxy after the Software Factory has run, the code merge updat
 
 A Page is secured by the security modelled in the User Interface designer, on the Page itself, its folders or the package. The nearest **Unsecured** stops the search. A secured Page requires a signed-in user and any roles modelled on it.
 
+When a Layout wraps Pages (see Intent.Angular's [Layouts and areas](https://docs.intentarchitect.com/articles/modules-web/intent-angular/intent-angular.html#layouts-and-areas)), secure the area once: put **Secured** on the Layout or on its folder. The guard then goes on the Layout's route, so it checks every Page in the area. A Page there gets a guard of its own only for the security modelled on it or on folders below the Layout's, for example **Secured** `SuperAdmin` on one Page in an `Admin` area. An **Unsecured** Page inside a secured area is a Software Factory error, because the area's guard would still check it: move the Page to a folder outside the area.
+
+The guard runs when the user enters the area, not on every move between its Pages.
+
 Policies can't be checked in the browser. A Page that requires a policy only requires a signed-in user, and the Software Factory warns about it. Your API must enforce the policy.
 
 Use `*appHasRole` to show markup only to some users:
