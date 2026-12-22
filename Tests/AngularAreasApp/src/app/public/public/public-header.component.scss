@@ -7,5 +7,16 @@
 }
 
 .app-name {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.layout-header a {
+  margin-right: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.layout-header a.active {
   font-weight: 600;
 }

@@ -14,4 +14,81 @@
     <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
     <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
   </traits>
+  <children>
+    <association id="d4d9502f-1752-4053-a670-7a51d1bfcc28">
+      <comment>Header</comment>
+      <sourceEnd id="5d310342-cb38-4af1-84b5-d7f479cf368f" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: PublicLayout</display>
+        <typeReference id="438504f6-6a36-4a4f-b59a-849df22c16dc">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="d4d9502f-1752-4053-a670-7a51d1bfcc28" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Header</comment>
+        <name>NavigateToHome</name>
+        <display>[navigate] Home</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="e7aa33ca-5c23-4f88-9d58-e07cc24be0bf">
+          <typeId>3cd1471e-6a13-4879-bcfd-3cbd2f72f19a</typeId>
+          <typeName>Home</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="5f9ef63e-84bf-4918-baec-a3403389fb7f">
+      <comment>Header</comment>
+      <sourceEnd id="0361907f-c8c9-4ed2-9f54-2473c93dd6b1" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: PublicLayout</display>
+        <typeReference id="9d0417ee-2f06-4dcf-9c37-5e1f3c0aae4e">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="5f9ef63e-84bf-4918-baec-a3403389fb7f" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Header</comment>
+        <name>NavigateToCarriers</name>
+        <display>[navigate] Carriers</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="baa761c2-cc0f-4855-9d30-f20bc3fdf9f2">
+          <typeId>17219a60-dcd9-4b16-9712-4bd4f4ee1147</typeId>
+          <typeName>Carriers</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="ebc62b07-c8c8-48ed-9f1f-48aa533cff87">
+      <comment>Header</comment>
+      <sourceEnd id="688508dc-a7ac-4aa6-b445-9aa6ba97f87f" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: PublicLayout</display>
+        <typeReference id="1f2f2769-660f-48a4-b168-867786bcd7be">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="ebc62b07-c8c8-48ed-9f1f-48aa533cff87" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Header</comment>
+        <name>NavigateToAdminDashboard</name>
+        <display>[navigate] AdminDashboard</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="7dd520d5-c706-4509-bda2-f4a67b488888">
+          <typeId>23d43a01-c40e-4ce2-a22b-c21cdac510f4</typeId>
+          <typeName>AdminDashboard</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
 </class>

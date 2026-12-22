@@ -1,5 +1,8 @@
 <header class="layout-header">
   <span class="app-name">AngularAreasApp · Public area</span>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <a *appHasRole="'CarrierUser'" routerLink="/partner/carriers" routerLinkActive="active">Carriers</a>
+  <a *appHasRole="'Admin'" routerLink="/admin" routerLinkActive="active">Admin dashboard</a>
   <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">{{ theme.isDark() ? '☀' : '☾' }}</button>
   <app-public-profile></app-public-profile>
 </header>

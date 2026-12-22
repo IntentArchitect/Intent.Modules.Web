@@ -14,4 +14,56 @@
     <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
     <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
   </traits>
+  <children>
+    <association id="42e95ba8-bd43-4b7b-8d49-68096d3088d7">
+      <comment>Header</comment>
+      <sourceEnd id="8227a77c-2615-444d-9349-29a64fdb0f9f" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: PartnerLayout</display>
+        <typeReference id="4cc611b4-0e58-4251-9f12-98b42fb1b1cb">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="42e95ba8-bd43-4b7b-8d49-68096d3088d7" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Header</comment>
+        <name>NavigateToHome</name>
+        <display>[navigate] Home</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="34870bac-a4cc-4557-b20b-322c703af88b">
+          <typeId>3cd1471e-6a13-4879-bcfd-3cbd2f72f19a</typeId>
+          <typeName>Home</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="954cda46-8eb7-4fb4-ae56-a0f08eafcd58">
+      <comment>Header</comment>
+      <sourceEnd id="3f4d7f3c-d1c8-4d77-812a-22d9dd83a1c9" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: PartnerLayout</display>
+        <typeReference id="f49903c1-c5de-4618-94f3-71c6cdb6b56f">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="954cda46-8eb7-4fb4-ae56-a0f08eafcd58" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Header</comment>
+        <name>NavigateToCarriers</name>
+        <display>[navigate] Carriers</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="7c008965-8e94-44a5-9f5a-08f5b3bf1774">
+          <typeId>17219a60-dcd9-4b16-9712-4bd4f4ee1147</typeId>
+          <typeName>Carriers</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
 </class>

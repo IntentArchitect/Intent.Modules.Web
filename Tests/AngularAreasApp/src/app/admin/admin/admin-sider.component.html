@@ -1,5 +1,9 @@
 <nav class="layout-sider">
   <ul>
     <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+    <li><a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Admin dashboard</a></li>
+    <li><a routerLink="/admin/reports/usage" routerLinkActive="active">Usage report</a></li>
+    <li *appHasRole="'SuperAdmin'"><a routerLink="/admin/tenants" routerLinkActive="active">Tenants</a></li>
+    <li><a routerLink="/admin/users" routerLinkActive="active">Users</a></li>
   </ul>
 </nav>
