@@ -142,6 +142,11 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
                 _sortKeyByRoute[route] = area.Prefix.Length > 0
                     ? (1, -area.PrefixSegmentCount)
                     : (2, area.Pages.Any(page => AngularAreas.GetAngularPath(page) == "**") ? 1 : 0);
+
+                foreach (var decorator in _areaRouteDecorators)
+                {
+                    decorator(area, route);
+                }
             }
         }
 
@@ -156,6 +161,7 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
         private readonly Dictionary<string, AreaModel> _areaByPageId;
         private readonly Dictionary<string, (PageModel Page, TypescriptVariableObject Route)> _routesByPageId = new();
         private readonly List<Action<PageModel, TypescriptVariableObject>> _routeDecorators = [];
+        private readonly List<Action<AreaModel, TypescriptVariableObject>> _areaRouteDecorators = [];
 
         // Where each route of app.routes.ts goes once Layouts wrap Pages: (group, order within the group).
         private readonly Dictionary<TypescriptVariableValue, (int Group, int Order)> _sortKeyByRoute = new();
@@ -181,6 +187,17 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
             {
                 decorator(page, route);
             }
+        }
+
+        /// <summary>
+        /// Runs <paramref name="decorator"/> on the route of every Layout that wraps Pages, in <c>app.routes.ts</c>, so a
+        /// factory extension can add fields such as <c>canActivate</c> that apply to all of the Layout's Pages. The
+        /// routes are built with the file, after every factory extension has registered. Import what the added fields
+        /// need into this template's <see cref="TypescriptFile"/>.
+        /// </summary>
+        public void AddAreaRouteDecorator(Action<AreaModel, TypescriptVariableObject> decorator)
+        {
+            _areaRouteDecorators.Add(decorator);
         }
 
         /// <summary>

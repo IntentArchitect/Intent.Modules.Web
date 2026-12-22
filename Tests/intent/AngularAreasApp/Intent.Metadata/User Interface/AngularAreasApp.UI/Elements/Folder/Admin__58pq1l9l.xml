@@ -6,4 +6,14 @@
   <parentFolderId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</parentFolderId>
   <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
   <packageName>AngularAreasApp.UI</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="012f5173-6419-4006-a9a8-ab5c20b8a42e" name="Secured">
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties>
+        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" value="Admin" />
+        <property name="f7079953-a05f-4ca6-b51a-40f160460003" display="Policy" />
+      </properties>
+    </stereotype>
+  </stereotypes>
 </class>

@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using Intent.Engine;
+using Intent.Exceptions;
+using Intent.Metadata.Models;
 using Intent.Modelers.UI.Api;
+using Intent.Modules.Angular.Api;
 using Intent.Modules.Angular.Authentication.Api;
 using Intent.Modules.Angular.Authentication.Templates.AuthGuard;
 using Intent.Modules.Angular.Templates.Core.AppRoutes;
@@ -22,8 +25,9 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
 {
     /// <summary>
     /// Guards the route of every Secured Page, using Modelers.UI's effective security (the Page, its folders and its
-    /// package; the first Unsecured stops the walk). A Secured Page gets <c>canActivate: [authGuard]</c>, and
-    /// <c>data: { roles }</c> when its requirements name roles. Unsecured and unspecified Pages are left open.
+    /// package; the first Unsecured stops the walk). A guarded route gets <c>canActivate: [authGuard]</c>, and
+    /// <c>data: { roles }</c> when its requirements name roles. Unsecured and unspecified Pages are left open. When a
+    /// Layout wraps Pages, its own effective security guards its area route and each Page's route checks the rest.
     /// </summary>
     [IntentManaged(Mode.Merge)]
     public class RouteSecurityExtension : FactoryExtensionBase
@@ -47,26 +51,71 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
                 return;
             }
 
-            routesTemplate.AddRouteDecorator((page, route) => Decorate(routesTemplate, page, route));
+            routesTemplate.AddRouteDecorator((page, route) => DecoratePage(routesTemplate, page, route));
+            routesTemplate.AddAreaRouteDecorator((area, route) => DecorateArea(routesTemplate, area, route));
         }
 
-        private static void Decorate(AppRoutesTemplate routesTemplate, PageModel page, TypescriptVariableObject route)
+        private static void DecoratePage(AppRoutesTemplate routesTemplate, PageModel page, TypescriptVariableObject route)
         {
             var security = page.InternalElement.GetSecurity();
+            var requirements = security.Requirements;
+
+            // The area route checks the Layout's requirements before any of its Pages, so a Page only checks the rest.
+            var layout = page.GetWrappingLayout();
+            if (layout is not null)
+            {
+                var areaSecurity = layout.InternalElement.GetSecurity();
+                if (areaSecurity.IsSecured && security.IsUnsecured)
+                {
+                    var unsecuredBy = security.UnsecuredAt == page.InternalElement
+                        ? "remove its Unsecured"
+                        : $"remove the Unsecured from '{(security.UnsecuredAt as IElement)?.Name ?? (security.UnsecuredAt as IPackage)?.Name}'";
+                    throw new ElementException(page.InternalElement,
+                        $"Page '{page.Name}' is Unsecured, but the Layout '{layout.Name}' that wraps it is Secured, and its route guards every Page it wraps. Move '{page.Name}' out of the folders '{layout.Name}' wraps, or {unsecuredBy}.");
+                }
+
+                var checkedByArea = areaSecurity.Requirements.Select(requirement => requirement.AppliedTo).ToHashSet();
+                requirements = requirements.Where(requirement => !checkedByArea.Contains(requirement.AppliedTo)).ToList();
+            }
+
+            if (requirements.Count == 0)
+            {
+                return;
+            }
+
+            if (GetGuardTemplate(routesTemplate) is { } guardTemplate)
+            {
+                routesTemplate.AddImportForRoute(page, "authGuard", guardTemplate);
+            }
+
+            Guard(route, requirements, $"Page '{page.Name}'");
+        }
+
+        private static void DecorateArea(AppRoutesTemplate routesTemplate, AreaModel area, TypescriptVariableObject route)
+        {
+            var security = area.Layout.InternalElement.GetSecurity();
             if (!security.IsSecured)
             {
                 return;
             }
 
-            if (routesTemplate.GetTemplate<ITemplate>(AuthGuardTemplate.TemplateId, new TemplateDiscoveryOptions { TrackDependency = false, ThrowIfNotFound = false }) is { } guardTemplate)
+            if (GetGuardTemplate(routesTemplate) is { } guardTemplate)
             {
-                routesTemplate.AddImportForRoute(page, "authGuard", guardTemplate);
+                routesTemplate.TypescriptFile.AddImport("authGuard", routesTemplate.GetRelativePath(guardTemplate));
             }
 
+            Guard(route, security.Requirements, $"Layout '{area.Layout.Name}'");
+        }
+
+        private static ITemplate GetGuardTemplate(AppRoutesTemplate routesTemplate) =>
+            routesTemplate.GetTemplate<ITemplate>(AuthGuardTemplate.TemplateId, new TemplateDiscoveryOptions { TrackDependency = false, ThrowIfNotFound = false });
+
+        private static void Guard(TypescriptVariableObject route, IReadOnlyList<UISecurityRequirement> requirements, string guarded)
+        {
             route.AddField("canActivate", "[authGuard]");
 
             // Each Secured stereotype is one requirement (any of its roles), and all of them must be met.
-            var roleRequirements = security.Requirements
+            var roleRequirements = requirements
                 .Where(requirement => requirement.Roles.Any())
                 .Select(requirement => $"[{string.Join(", ", requirement.Roles.Select(role => $"'{role.Replace("'", "\\'")}'"))}]")
                 .ToList();
@@ -80,9 +129,9 @@ namespace Intent.Modules.Angular.Authentication.FactoryExtensions
             }
 
             // A policy is evaluated by the server only: the browser has no policy definitions to check it against.
-            foreach (var requirement in security.Requirements.Where(requirement => !string.IsNullOrWhiteSpace(requirement.Policy)))
+            foreach (var requirement in requirements.Where(requirement => !string.IsNullOrWhiteSpace(requirement.Policy)))
             {
-                Logging.Log.Warning($"Page '{page.Name}' requires the policy '{requirement.Policy}'. Angular route guards can't evaluate policies, so its route only requires a signed-in user{(roleRequirements.Count > 0 ? " with the modelled roles" : string.Empty)}; the API must enforce the policy.");
+                Logging.Log.Warning($"{guarded} requires the policy '{requirement.Policy}'. Angular route guards can't evaluate policies, so its route only requires a signed-in user{(roleRequirements.Count > 0 ? " with the modelled roles" : string.Empty)}; the API must enforce the policy.");
             }
         }
     }

@@ -7,7 +7,7 @@ import { authGuard } from './../auth/auth.guard';
 
 export const adminRoutes: Routes = [
   { path: 'reports/usage', component: UsageReportComponent },
-  { path: 'tenants', component: TenantsComponent, canActivate: [authGuard] },
-  { path: 'users', component: UsersComponent, canActivate: [authGuard], data: { roles: ['Admin'] } },
+  { path: 'tenants', component: TenantsComponent, canActivate: [authGuard], data: { roles: ['SuperAdmin'] } },
+  { path: 'users', component: UsersComponent },
   { path: '', component: AdminDashboardComponent },
 ];

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="397bb455-cbaa-4b3d-9a85-53247be31eae" type="Region" typeId="22f52bfb-fbbe-47b4-87a5-914d51baf331">
+  <name>Profile</name>
+  <display>Profile</display>
+  <order>2</order>
+  <parentFolderId>f889699f-e914-4f36-820f-5de73a9acfe0</parentFolderId>
+  <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+  <packageName>AngularAreasApp.UI</packageName>
+</class>

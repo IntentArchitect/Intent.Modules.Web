@@ -60,6 +60,9 @@
   <file path="src/app/admin/admin/admin-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="90680d1b-de89-47b0-89d1-8dd65d93275a" />
   <file path="src/app/admin/admin/admin-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="90680d1b-de89-47b0-89d1-8dd65d93275a" />
   <file path="src/app/admin/admin/admin-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="90680d1b-de89-47b0-89d1-8dd65d93275a" />
+  <file path="src/app/admin/admin/admin-profile.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="397bb455-cbaa-4b3d-9a85-53247be31eae" />
+  <file path="src/app/admin/admin/admin-profile.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="397bb455-cbaa-4b3d-9a85-53247be31eae" />
+  <file path="src/app/admin/admin/admin-profile.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="397bb455-cbaa-4b3d-9a85-53247be31eae" />
   <file path="src/app/admin/admin/admin-sider.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="56c3bea4-8807-48cf-bfef-fddb0ed5f898" />
   <file path="src/app/admin/admin/admin-sider.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="56c3bea4-8807-48cf-bfef-fddb0ed5f898" />
   <file path="src/app/admin/admin/admin-sider.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="56c3bea4-8807-48cf-bfef-fddb0ed5f898" />
@@ -98,6 +101,9 @@
   <file path="src/app/partner/partner/partner-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="82dab16d-503e-466e-a2d1-672089e1a3a2" />
   <file path="src/app/partner/partner/partner-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="82dab16d-503e-466e-a2d1-672089e1a3a2" />
   <file path="src/app/partner/partner/partner-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="82dab16d-503e-466e-a2d1-672089e1a3a2" />
+  <file path="src/app/partner/partner/partner-profile.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="95f487e4-704d-4477-aec8-a07c2c8dc04c" />
+  <file path="src/app/partner/partner/partner-profile.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="95f487e4-704d-4477-aec8-a07c2c8dc04c" />
+  <file path="src/app/partner/partner/partner-profile.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="95f487e4-704d-4477-aec8-a07c2c8dc04c" />
   <file path="src/app/partner/partner/partner.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" elementId="2ee73d43-17a5-4ddd-812d-4110ea76ec4c" />
   <file path="src/app/partner/partner/partner.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" elementId="2ee73d43-17a5-4ddd-812d-4110ea76ec4c" />
   <file path="src/app/partner/partner/partner.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" elementId="2ee73d43-17a5-4ddd-812d-4110ea76ec4c" />
@@ -116,6 +122,9 @@
   <file path="src/app/public/public/public-header.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="8a67bf89-eede-4fb5-8a62-4cb75fef4ffc" />
   <file path="src/app/public/public/public-header.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="8a67bf89-eede-4fb5-8a62-4cb75fef4ffc" />
   <file path="src/app/public/public/public-header.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="8a67bf89-eede-4fb5-8a62-4cb75fef4ffc" />
+  <file path="src/app/public/public/public-profile.component.html" templateId="Intent.Angular.Component.LayoutRegionHtmlTemplate" elementId="dca37781-2bed-41cb-aaa8-2a9aa9b40fee" />
+  <file path="src/app/public/public/public-profile.component.scss" templateId="Intent.Angular.Component.LayoutRegionStyleTemplate" elementId="dca37781-2bed-41cb-aaa8-2a9aa9b40fee" />
+  <file path="src/app/public/public/public-profile.component.ts" templateId="Intent.Angular.Component.LayoutRegionTypeScript" elementId="dca37781-2bed-41cb-aaa8-2a9aa9b40fee" />
   <file path="src/app/public/public/public.component.html" templateId="Intent.Angular.Component.LayoutComponentHtmlTemplate" elementId="a63d8473-5f7f-4e14-a037-e698bd595ffa" />
   <file path="src/app/public/public/public.component.scss" templateId="Intent.Angular.Component.LayoutComponentStyleTemplate" elementId="a63d8473-5f7f-4e14-a037-e698bd595ffa" />
   <file path="src/app/public/public/public.component.ts" templateId="Intent.Angular.Component.LayoutComponentTypescript" elementId="a63d8473-5f7f-4e14-a037-e698bd595ffa" />

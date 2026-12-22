@@ -29,7 +29,7 @@
       <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
       <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
       <properties>
-        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" />
+        <property name="a4a26159-0b60-498e-8b91-56a59756928b" display="Roles" value="SuperAdmin" />
         <property name="f7079953-a05f-4ca6-b51a-40f160460003" display="Policy" />
       </properties>
     </stereotype>

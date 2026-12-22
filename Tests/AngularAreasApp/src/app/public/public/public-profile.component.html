@@ -1,0 +1,16 @@
+<div class="layout-profile">
+  @if (auth.user(); as user) {
+    <button mat-button [matMenuTriggerFor]="userMenu" aria-label="User menu">
+      <mat-icon>account_circle</mat-icon>
+      {{ user.name }}
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign out</span>
+      </button>
+    </mat-menu>
+  } @else {
+    <button mat-button (click)="login()">Sign in</button>
+  }
+</div>
