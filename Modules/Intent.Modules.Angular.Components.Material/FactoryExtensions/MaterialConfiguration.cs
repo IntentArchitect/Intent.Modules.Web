@@ -9,6 +9,7 @@ using Intent.Modules.Angular.Api;
 using Intent.Modules.Angular.Components.Material.Settings;
 using Intent.Modules.Angular.Settings;
 using Intent.Modules.Angular.Templates.Component.ComponentTypeScript;
+using Intent.Modules.Angular.Templates.Core.AngularDotJsonFile;
 using Intent.Modules.Angular.Templates.Core.ThemeDotScssFile;
 using Intent.Modules.Common;
 using Intent.Modules.Common.FileBuilders.DataFileBuilder;
@@ -45,10 +46,9 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
         {
             PublishMaterialPackageDependencies(application);
 
-            // Self-hosted fonts (no fonts.googleapis.com links in index.html): Material Icons renders <mat-icon> ligatures,
-            // Roboto is Material's typography. A new app's styles.scss imports them (see SampleFileConfiguration).
             application.EventDispatcher.Publish(new NpmPackageDependency("material-icons", "^1.13.14"));
             application.EventDispatcher.Publish(new NpmPackageDependency("@fontsource/roboto", "^5.3.1"));
+            AddFontStyles(application);
 
             application.EventDispatcher.Publish(new ServiceConfigurationRequestEvent("provideAnimations", "@angular/platform-browser/animations"));
 
@@ -61,6 +61,49 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
                 var themeTemplate = application.FindTemplateInstance<ThemeDotScssFileTemplate>(TemplateDependency.OnTemplate(ThemeDotScssFileTemplate.TemplateId));
                 SetThemeContent(themeTemplate, application);
             }
+        }
+
+        /// <summary>
+        /// The fonts are self-hosted from the npm packages above, with no fonts.googleapis.com links in index.html:
+        /// Material Icons renders <c>&lt;mat-icon&gt;</c> ligatures and Roboto is Material's typography. Their stylesheets
+        /// go in angular.json's build styles, which are regenerated on every run, so applications that install Material
+        /// later, and those that use custom stylesheets, get them too. styles.scss is written only once, so it can't.
+        /// </summary>
+        private static void AddFontStyles(IApplication application)
+        {
+            string[] fontStyles =
+            [
+                "material-icons/iconfont/filled.css",
+                "@fontsource/roboto/300.css",
+                "@fontsource/roboto/400.css",
+                "@fontsource/roboto/500.css",
+                "@fontsource/roboto/700.css"
+            ];
+
+            var angularJson = application.FindTemplateInstance<AngularDotJsonFileTemplate>(AngularDotJsonFileTemplate.TemplateId);
+            angularJson?.DataFile.AfterBuild(file =>
+            {
+                foreach (var project in GetValue(file.RootObject, "projects") is IDataFileObjectValue projects ? projects.Values : [])
+                {
+                    var options = GetValue(GetValue(GetValue(project, "architect"), "build"), "options");
+                    if (GetValue(options, "styles") is not IDataFileArrayValue styles)
+                    {
+                        continue;
+                    }
+
+                    // Ahead of the application's own styles, so they can override the fonts.
+                    for (var i = 0; i < fontStyles.Length; i++)
+                    {
+                        styles.WithValue(fontStyles[i], i);
+                    }
+                }
+            });
+        }
+
+        // Not IDataFileObjectValue.TryGetValue: it returns false for a key that exists.
+        private static IDataFileValue GetValue(IDataFileValue parent, string key)
+        {
+            return parent is IDataFileObjectValue @object && @object.ContainsKey(key) ? @object[key] : null;
         }
 
         /// <summary>

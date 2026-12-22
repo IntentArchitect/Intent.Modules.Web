@@ -546,13 +546,6 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
 @use '@angular/material' as mat;
 @use './theme' as *;
 
-// Self-hosted fonts: Material Icons for <mat-icon>, Roboto for Material's typography
-@use 'material-icons/iconfont/filled';
-@use '@fontsource/roboto/300' as roboto-300;
-@use '@fontsource/roboto/400' as roboto-400;
-@use '@fontsource/roboto/500' as roboto-500;
-@use '@fontsource/roboto/700' as roboto-700;
-
 // Include Material core styles
 @include mat.core();
 

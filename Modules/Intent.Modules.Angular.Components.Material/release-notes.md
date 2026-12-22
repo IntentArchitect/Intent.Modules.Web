@@ -3,7 +3,7 @@
 - New Feature: A failed generated service call is shown in a `MatSnackBar`.
 - New Feature: An operation that only shows a Dialog gets a generated `MatDialog.open` body, which passes the dialog's inputs by name.
 - New Feature: With the Angular `Enable Theme Toggle` setting on, `styles.scss` includes a Material dark theme that applies when `<html data-theme="dark">`.
-- Improvement: New applications self-host the Roboto and Material Icons fonts from npm (`@fontsource/roboto`, `material-icons`) instead of loading them from fonts.googleapis.com, and `index.html` no longer has Google font links added, so links you delete stay deleted. Existing applications only gain the two packages in `package.json`; their `index.html` and `styles.scss` are unchanged, so they keep loading the fonts from Google until you switch them. See [Fonts and icons](https://docs.intentarchitect.com/articles/modules-web/intent-angular/intent-angular.html#fonts-and-icons) for how.
+- Improvement: The Roboto and Material Icons fonts are self-hosted from npm (`@fontsource/roboto`, `material-icons`), listed in `angular.json`'s `styles`, instead of loaded from fonts.googleapis.com. `index.html` no longer has Google font links added, so links you delete stay deleted. An existing application keeps its Google links until you delete them. See [Fonts and icons](https://docs.intentarchitect.com/articles/modules-web/intent-angular/intent-angular.html#fonts-and-icons).
 
 ### Version 2.0.0
 

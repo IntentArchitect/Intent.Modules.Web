@@ -33,6 +33,11 @@
                             }
                         ],
                       "styles": [
+                          "material-icons/iconfont/filled.css",
+                          "@fontsource/roboto/300.css",
+                          "@fontsource/roboto/400.css",
+                          "@fontsource/roboto/500.css",
+                          "@fontsource/roboto/700.css",
                           "src/styles.scss"
                         ]
                     },

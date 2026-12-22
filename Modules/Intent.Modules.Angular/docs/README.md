@@ -66,21 +66,24 @@ Never `@use` `styles.scss` from a component. Doing so copies all the global styl
 With Intent.Angular.Components.Material 2.1.0 or later, the application hosts its own fonts and makes no calls to Google for them:
 
 - `package.json` gets `material-icons`, the icon font that `<mat-icon>` names such as `menu` and `home` need, and `@fontsource/roboto`, the font of Material's typography.
-- A new application's `styles.scss` imports them:
+- `angular.json` lists their stylesheets in the build's `styles`, ahead of `src/styles.scss`:
 
-```scss
-@use 'material-icons/iconfont/filled';
-@use '@fontsource/roboto/300' as roboto-300;
-@use '@fontsource/roboto/400' as roboto-400;
-@use '@fontsource/roboto/500' as roboto-500;
-@use '@fontsource/roboto/700' as roboto-700;
+```json
+"styles": [
+  "material-icons/iconfont/filled.css",
+  "@fontsource/roboto/300.css",
+  "@fontsource/roboto/400.css",
+  "@fontsource/roboto/500.css",
+  "@fontsource/roboto/700.css",
+  "src/styles.scss"
+]
 ```
 
 - `index.html` no longer has links to `fonts.googleapis.com` added, so a link you delete stays deleted.
 
-An application created before 2.1.0 keeps its Google links, and its `styles.scss` isn't changed, so it looks the same after the update. To switch it to the self-hosted fonts, delete the two `fonts.googleapis.com` links from `src/index.html` and add the five lines above to `src/styles.scss`, after its other `@use` lines. Without the icon font, icons show as their names.
+`angular.json` is updated on every Software Factory run, so this applies to every application with the module: new ones, ones that install Material later, and ones with [Use Custom Stylesheets](#use-custom-stylesheets) on.
 
-With [Use Custom Stylesheets](#use-custom-stylesheets) on, `styles.scss` isn't generated, so add the five lines to your own global stylesheet.
+An application created before 2.1.0 keeps its two Google links in `src/index.html` until you delete them. It works the same either way, and once they're deleted the fonts come only from the application.
 
 On a version before 2.1.0, a deleted link is added back on every Software Factory run. To stop that, right-click the `src/index.html` change in the Software Factory's changes and choose **Ignore Change**. The ignore is saved with the application, so it applies to everyone and to CI. Choose **Unignore Change** once you're on 2.1.0 or later.
 
