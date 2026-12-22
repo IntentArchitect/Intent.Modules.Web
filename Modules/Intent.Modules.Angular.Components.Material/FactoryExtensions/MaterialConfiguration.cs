@@ -100,7 +100,7 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
             });
         }
 
-        // Not IDataFileObjectValue.TryGetValue: it returns false for a key that exists.
+        // Not IDataFileObjectValue.TryGetValue: it returns false for a key that exists (ADO-2614).
         private static IDataFileValue GetValue(IDataFileValue parent, string key)
         {
             return parent is IDataFileObjectValue @object && @object.ContainsKey(key) ? @object[key] : null;
