@@ -2,7 +2,7 @@
 name: ui-modeling-angular.instructions
 description: General guidance for AI on how to model UIs for Angular.
 template-id: Intent.Angular.AI.UIModellingInstructionsTemplate
-contentHash: E2DC744A4849DF76D93800F7BE679DFE3BE12A80F7138F116221115B50E6BB57
+contentHash: FC34D4CDC70B2255E31B5127CC85B869952BDCD347CA5A86C1A63540A8E3576C
 ---
 ## General Rules
 
@@ -14,7 +14,7 @@ contentHash: E2DC744A4849DF76D93800F7BE679DFE3BE12A80F7138F116221115B50E6BB57
 
 ## Layouts wrap the Pages in their folder
 
-- A Layout in a folder wraps the Pages in that folder and in every folder below it. Those Pages render inside it and are lazy-loaded together. A Page with no Layout in its folder or any folder above renders with no Layout (e.g. sign-in Pages).
+- A Layout in a folder wraps the Pages in that folder and in every folder below it. Those Pages render inside it and are each lazy-loaded the first time they are opened. A Page with no Layout in its folder or any folder above renders with no Layout (e.g. sign-in Pages).
 - Until a Layout wraps a Page, every Page renders inside the first Layout, as before. Once one does, a Layout that wraps no Pages (e.g. a `MainLayout` in a `Layout` folder of its own) is no longer shown. So when you add the first area, also move the existing Layout into the folder of the Pages it should wrap, and tell the user which Pages are left with no Layout.
 - To give a group of Pages its own shell (e.g. an admin area and a public site), put each group in its own folder with its own Layout. Keep each Page's Route absolute (e.g. `/admin/users`); the shared start of the Routes in a folder becomes that area's URL.
 - Only one Layout per folder, and never a Layout in a folder below another Layout's: Intent reports both as errors.

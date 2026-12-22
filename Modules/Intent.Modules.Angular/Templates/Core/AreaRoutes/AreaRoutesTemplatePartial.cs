@@ -42,7 +42,7 @@ namespace Intent.Modules.Angular.Templates.Core.AreaRoutes
 
         /// <summary>
         /// Adds a child route at <paramref name="childPath"/> (relative to the area's prefix) and returns it, for the
-        /// caller to add its <c>component</c> and any other fields. Imports those fields need go on this template's
+        /// caller to add its <c>loadComponent</c> and any other fields. Imports those fields need go on this template's
         /// <see cref="TypescriptFile"/>.
         /// </summary>
         public TypescriptVariableObject AddRoute(string childPath)

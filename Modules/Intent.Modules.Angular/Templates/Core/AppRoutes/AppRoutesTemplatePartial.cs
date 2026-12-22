@@ -67,12 +67,13 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
 
             if (_areaByPageId.TryGetValue(@event.Model.Id, out var area))
             {
-                // The Page is a child of its Layout's route, in the area's own routes file. Not a dependency of this
-                // template, or app.routes.ts would import it and the area would no longer load lazily.
+                // The Page is a child of its Layout's route, in the area's own routes file, and loads lazily on its own
+                // the first time it is opened. Not a dependency of either template, or it would be imported and load
+                // eagerly.
                 var componentTemplate = this.GetTemplate<ComponentTypeScriptTemplate>(ComponentTypeScriptTemplate.TemplateId, @event.Model, Untracked);
                 var areaRoutes = GetAreaRoutesTemplate(area);
                 route = areaRoutes.AddRoute(area.GetChildPath(@event.Model));
-                areaRoutes.TypescriptFile.AddImport(@event.ComponentName, areaRoutes.GetRelativePath(componentTemplate));
+                route.AddField("loadComponent", $"() => import('{areaRoutes.GetRelativePath(componentTemplate)}').then(m => m.{@event.ComponentName})");
             }
             else
             {
@@ -93,9 +94,8 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
                 });
                 TypescriptFile.AddImport(@event.ComponentName, this.GetRelativePath(componentTemplate));
                 _sortKeyByRoute[route] = AngularRouteOrder.Rank(path) == 2 ? (3, 0) : (0, AngularRouteOrder.Rank(path));
+                route.AddField("component", @event.ComponentName);
             }
-
-            route.AddField("component", @event.ComponentName);
 
             _routesByPageId[@event.Model.Id] = (@event.Model, route);
             foreach (var decorator in _routeDecorators)
@@ -180,7 +180,7 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
         /// <summary>
         /// The route object generated for <paramref name="page"/>, or null when it has none (yet). It is in
         /// <c>app.routes.ts</c>, or in its area's routes file when a Layout wraps the Page. One object per Page, with
-        /// <c>path</c> and <c>component</c>.
+        /// <c>path</c> and either <c>component</c>, or <c>loadComponent</c> when a Layout wraps the Page.
         /// </summary>
         public TypescriptVariableObject? GetRouteFor(PageModel page) =>
             _routesByPageId.TryGetValue(page.Id, out var route) ? route.Route : null;
