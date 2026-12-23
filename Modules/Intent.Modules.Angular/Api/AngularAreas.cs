@@ -28,7 +28,8 @@ public class AreaModel
 
     /// <summary>
     /// The path of the area's route in Angular's format (no leading <c>/</c>, <c>:param</c> parameters): the leading
-    /// segments every Page's Route shares. Empty when they share none, or when a Page's Route is empty or <c>**</c>.
+    /// segments every Page's Route shares, up to but not including the first route parameter, so each parameter stays
+    /// on the Page's own route. Empty when they share none, or when a Page's Route is empty or <c>**</c>.
     /// </summary>
     public string Prefix { get; }
 
@@ -164,6 +165,15 @@ public static class AngularAreas
             }
 
             shared.RemoveRange(common, shared.Count - common);
+        }
+
+        // The prefix stops before its first route parameter. The area route renders the Layout, and Angular's default
+        // 'emptyOnly' params inheritance does not pass that route's parameters to its non-empty children, so a
+        // parameter in the prefix would never reach the Pages that read it.
+        var firstParameter = shared.FindIndex(segment => segment.StartsWith(':'));
+        if (firstParameter >= 0)
+        {
+            shared.RemoveRange(firstParameter, shared.Count - firstParameter);
         }
 
         return new AreaModel(layout, string.Join("/", shared), pages);
