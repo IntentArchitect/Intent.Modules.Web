@@ -3,6 +3,7 @@
 - New Feature: A failed generated service call is shown in a `MatSnackBar`.
 - New Feature: An operation that only shows a Dialog gets a generated `MatDialog.open` body, which passes the dialog's inputs by name.
 - New Feature: With the Angular `Enable Theme Toggle` setting on, `styles.scss` includes a Material dark theme that applies when `<html data-theme="dark">`.
+- Improvement: The Roboto and Material Icons links to fonts.googleapis.com are added to `index.html` only when Material is installed or `index.html` is first created, so links you delete stay deleted.
 
 ### Version 2.0.0
 

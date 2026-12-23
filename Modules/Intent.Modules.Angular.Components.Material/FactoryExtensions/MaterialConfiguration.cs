@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Threading;
 using Intent.Engine;
@@ -9,6 +10,7 @@ using Intent.Modules.Angular.Api;
 using Intent.Modules.Angular.Components.Material.Settings;
 using Intent.Modules.Angular.Settings;
 using Intent.Modules.Angular.Templates.Component.ComponentTypeScript;
+using Intent.Modules.Angular.Templates.Core.IndexHtml;
 using Intent.Modules.Angular.Templates.Core.ThemeDotScssFile;
 using Intent.Modules.Common;
 using Intent.Modules.Common.FileBuilders.DataFileBuilder;
@@ -45,8 +47,11 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
         {
             PublishMaterialPackageDependencies(application);
 
-            application.EventDispatcher.Publish(new ClientResourceConfigurationRequestEvent("stylesheet", "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"));
-            application.EventDispatcher.Publish(new ClientResourceConfigurationRequestEvent("stylesheet", "https://fonts.googleapis.com/icon?family=Material+Icons"));
+            if (IsMaterialBeingAdded(application))
+            {
+                application.EventDispatcher.Publish(new ClientResourceConfigurationRequestEvent("stylesheet", "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"));
+                application.EventDispatcher.Publish(new ClientResourceConfigurationRequestEvent("stylesheet", "https://fonts.googleapis.com/icon?family=Material+Icons"));
+            }
 
             application.EventDispatcher.Publish(new ServiceConfigurationRequestEvent("provideAnimations", "@angular/platform-browser/animations"));
 
@@ -153,6 +158,28 @@ namespace Intent.Modules.Angular.Components.Material.FactoryExtensions
             var options = data.Count > 0 ? $", {{ data: {{ {string.Join(", ", data)} }} }}" : string.Empty;
             request.Method.AddStatement($"this.{dialogMember}.open({dialogClass}{options});");
             return true;
+        }
+
+        /// <summary>
+        /// Whether to ask for the Google font links in <c>index.html</c>: only when the file doesn't exist yet (a new app),
+        /// or <c>package.json</c> doesn't list <c>@angular/material</c> yet (Material is being installed into an existing
+        /// app). After that the links are the user's, so links they delete stay deleted (ADO-2595).
+        /// </summary>
+        private static bool IsMaterialBeingAdded(IApplication application)
+        {
+            var indexHtml = application.FindTemplateInstance<IntentTemplateBase>(TemplateDependency.OnTemplate(IndexHtmlTemplate.TemplateId));
+            if (indexHtml?.TryGetExistingFileContent(out _) != true)
+            {
+                return true;
+            }
+
+            var packageJson = application.FindTemplateInstance<IntentTemplateBase>(TemplateDependency.OnTemplate("Intent.Npm.PackageJsonFile"));
+            if (packageJson?.TryGetExistingFileContent(out var content) != true)
+            {
+                return true;
+            }
+
+            return JsonNode.Parse(content)?["dependencies"]?["@angular/material"] == null;
         }
 
         private static void PublishMaterialPackageDependencies(IApplication application)
