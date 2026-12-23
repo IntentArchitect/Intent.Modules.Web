@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="564cdf46-e70a-436d-b6aa-93c07c8aae7d" type="Layout" typeId="776a9393-6b23-4a8c-8937-fd7e833fa0ef">
+  <name>MainLayout</name>
+  <display>MainLayout</display>
+  <externalReference>c1c2682d-7a09-446d-8a19-d24d63cc99e4</externalReference>
+  <parentFolderId>ce8e3a10-a795-4255-bdbd-c86da48eb0ca</parentFolderId>
+  <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+  <packageName>AngularAreasApp.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <association id="c2d926f9-e33a-4131-9303-2863db25b1e0">
+      <sourceEnd id="45aeb05b-86db-4195-96b0-69ec11372c02" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: MainLayout</display>
+        <typeReference id="50a97190-33a4-4d7b-93c4-e84dbbe5f95e">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="c2d926f9-e33a-4131-9303-2863db25b1e0" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <name>NavigateToExamplePage</name>
+        <display>[navigate] ExamplePage</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="b522d9d6-1b63-4f1b-9248-4ceaebb79239">
+          <typeId>85e22024-93b0-4694-87db-be6e0331c988</typeId>
+          <typeName>ExamplePage</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+        <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+      <externalReference>96dc93c4-a2fe-480e-a760-6f3178f0ad7d</externalReference>
+    </association>
+  </children>
+</class>

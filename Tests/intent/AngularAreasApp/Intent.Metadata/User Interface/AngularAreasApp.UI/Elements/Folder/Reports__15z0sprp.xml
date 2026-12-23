@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="bf444111-3d36-45dc-aeed-829da585002d" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Reports</name>
+  <display>Reports</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>5316684c-9dc4-470c-8dbc-b1e154acc937</parentFolderId>
+  <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+  <packageName>AngularAreasApp.UI</packageName>
+</class>

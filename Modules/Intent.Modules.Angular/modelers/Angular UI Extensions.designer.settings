@@ -33,6 +33,30 @@
         </macro>
       </macros>
     </elementExtension>
+    <elementExtension type="Layout" typeId="776a9393-6b23-4a8c-8937-fd7e833fa0ef">
+      <validateFunctionOverride>// A Layout wraps the Pages in its own folder and the folders below it (ADO-2596), so it must be the only
+// Layout there, and it can't sit below another Layout's folder.
+function hasPageAtOrBelow(folder) {
+    return folder.getChildren().some(c =&gt; c.specialization === "Page" || (c.specialization === "Folder" &amp;&amp; hasPageAtOrBelow(c)));
+}
+const folder = element.getParent();
+if (!folder || folder.specialization !== "Folder") {
+    return null;
+}
+const others = folder.getChildren("Layout").filter(x =&gt; x.id !== element.id);
+if (others.length &gt; 0 &amp;&amp; hasPageAtOrBelow(folder)) {
+    return `Only one Layout can wrap the Pages in the "${folder.getName()}" folder. Move "${element.getName()}" or "${others[0].getName()}" into a folder of its own.`;
+}
+for (let outer = folder.getParent(); outer &amp;&amp; outer.specialization === "Folder"; outer = outer.getParent()) {
+    const outerLayout = outer.getChildren("Layout")[0];
+    if (outerLayout) {
+        return `"${element.getName()}" is inside the folder of the Layout "${outerLayout.getName()}". Layouts can't be nested: move it out of the "${outer.getName()}" folder.`;
+    }
+}
+return null;
+</validateFunctionOverride>
+      <mappingSettings />
+    </elementExtension>
     <elementExtension type="Page" typeId="52a93994-676d-4eee-af93-8ec3522a2684">
       <mappingSettings />
       <macros>

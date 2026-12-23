@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="ce8e3a10-a795-4255-bdbd-c86da48eb0ca" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>Layout</name>
+  <display>Layout</display>
+  <externalReference>c8a397ff-98e6-4179-9e81-632e74d7b303</externalReference>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</parentFolderId>
+  <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+  <packageName>AngularAreasApp.UI</packageName>
+</class>

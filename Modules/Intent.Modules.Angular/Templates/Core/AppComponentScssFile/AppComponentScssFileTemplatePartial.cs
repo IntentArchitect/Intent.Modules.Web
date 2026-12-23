@@ -4,6 +4,7 @@ using System.Linq;
 using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modelers.UI.Api;
+using Intent.Modules.Angular.Api;
 using Intent.Modules.Common;
 using Intent.Modules.Common.Templates;
 using Intent.RoslynWeaver.Attributes;
@@ -36,9 +37,11 @@ namespace Intent.Modules.Angular.Templates.Core.AppComponentScssFile
 
         public override bool CanRunTemplate()
         {
-            // This template is only needed if there are no layouts defined in the UI modeller
+            // This template is only needed if there are no layouts defined in the UI modeller, or Layouts wrap
+            // Pages: then it hosts the router outlet the areas render in
             return base.CanRunTemplate() &&
-                !ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id).GetLayoutModels().Any();
+                (!ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id).GetLayoutModels().Any() ||
+                 AngularAreas.IsAreaMode(ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id)));
         }
     }
 }

@@ -171,5 +171,27 @@
         <entry key="status" value="assigned" />
       </metadata>
     </element>
+    <element id="5633bbef-c92f-4e88-bb29-316c2fd8981f" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AreaProviders</name>
+      <display>Intent.Angular.Core.AreaProviders</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>9737bb76-2e47-42d4-95ff-e6cd6655a8b7</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="3454cf39-d713-4e5a-9dcd-bdc3ba007522" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AreaRoutes</name>
+      <display>Intent.Angular.Core.AreaRoutes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>9737bb76-2e47-42d4-95ff-e6cd6655a8b7</parentFolderId>
+      <packageId>15a6d032-4d33-463e-a48a-fedcb9693300</packageId>
+      <packageName>IdentityStore.Web</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
   </children>
 </class>

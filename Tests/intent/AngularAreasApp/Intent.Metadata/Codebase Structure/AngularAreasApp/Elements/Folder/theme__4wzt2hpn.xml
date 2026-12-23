@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="e14ef146-e038-42be-a47a-3fe2d6cd7985" type="Folder" typeId="4d95d53a-8855-4f35-aa82-e312643f5c5f">
+  <name>theme</name>
+  <display>theme</display>
+  <parentFolderId>c0afed19-4fea-4a93-96d2-6f1ff7d0f4bf</parentFolderId>
+  <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+  <packageName>AngularAreasApp</packageName>
+  <children>
+    <element id="7a9d23ff-ed3e-42b7-a4cf-e3da8c29082e" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.ThemeService</name>
+      <display>Intent.Angular.Core.ThemeService</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>e14ef146-e038-42be-a47a-3fe2d6cd7985</parentFolderId>
+      <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+      <packageName>AngularAreasApp</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+  </children>
+</class>

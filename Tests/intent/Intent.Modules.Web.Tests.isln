@@ -6,7 +6,7 @@
   <iconType>UrlImagePath</iconType>
   <metadataRelativePath>Intent.Metadata</metadataRelativePath>
   <modulesCacheRelativePath>.intent/modules</modulesCacheRelativePath>
-  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.WebClient.Angular" version="5.1.22-pre.1" />
+  <lastUsedApplicationTemplate id="Intent.ApplicationTemplate.WebClient.Angular" version="5.1.21" />
   <applications>
     <application id="a234e200-cbe6-47a0-adaa-af0656448614" name="DotNetBackEndService" relativePath="DotNetBackEndService/DotNetBackEndService.application.config" />
     <application id="ad925f84-ceed-46ee-8059-6b3e79738beb" name="AngularAppCQRS" relativePath="AngularAppCQRS/AngularAppCQRS.application.config" />
@@ -24,5 +24,6 @@
     <application id="0cbc15c5-0f1d-49d7-a93e-1fc9e21df61d" name="IdentityStore.Custom.Web" relativePath="IdentityStore.Custom.Web/IdentityStore.Custom.Web.application.config" />
     <application id="dd592f34-4265-4ece-8f35-03bb064a403c" name="IdentityStore.Direct.Web" relativePath="IdentityStore.Direct.Web/IdentityStore.Direct.Web.application.config" />
     <application id="1ffa356a-5682-4b96-93d9-307db774dcf3" name="IdentityStore.Upgrade.Web" relativePath="IdentityStore.Upgrade.Web/IdentityStore.Upgrade.Web.application.config" />
+    <application id="a1ef2337-2d16-4134-8240-a5b839d76d5b" name="AngularAreasApp" relativePath="AngularAreasApp/AngularAreasApp.application.config" />
   </applications>
 </solution>

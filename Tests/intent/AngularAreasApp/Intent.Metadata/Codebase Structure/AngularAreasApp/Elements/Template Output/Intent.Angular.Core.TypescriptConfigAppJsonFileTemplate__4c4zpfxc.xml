@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="24ff153f-e096-4a5b-8775-7cec9924c3f7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+  <name>Intent.Angular.Core.TypescriptConfigAppJsonFileTemplate</name>
+  <display>Intent.Angular.Core.TypescriptConfigAppJsonFileTemplate</display>
+  <externalReference>Intent.Angular</externalReference>
+  <parentFolderId>229b6412-a23c-4282-9afb-c35a48f0715d</parentFolderId>
+  <packageId>229b6412-a23c-4282-9afb-c35a48f0715d</packageId>
+  <packageName>AngularAreasApp</packageName>
+  <metadata>
+    <entry key="status" value="assigned" />
+  </metadata>
+</class>

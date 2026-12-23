@@ -171,5 +171,27 @@
         <entry key="status" value="assigned" />
       </metadata>
     </element>
+    <element id="2f7b0971-0176-440e-8dcd-bb5e3a2530a7" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AreaProviders</name>
+      <display>Intent.Angular.Core.AreaProviders</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>56fdbd96-1482-493b-83c3-572c058d8e4f</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
+    <element id="34ee4786-a683-491c-a028-a40063d7f640" type="Template Output" typeId="d421c322-7a51-4094-89fa-e5d8a0a97b27">
+      <name>Intent.Angular.Core.AreaRoutes</name>
+      <display>Intent.Angular.Core.AreaRoutes</display>
+      <externalReference>Intent.Angular</externalReference>
+      <parentFolderId>56fdbd96-1482-493b-83c3-572c058d8e4f</parentFolderId>
+      <packageId>111af3f9-5433-4337-9130-40d046ab8e7c</packageId>
+      <packageName>AngularMaterialApp.Jwt</packageName>
+      <metadata>
+        <entry key="status" value="assigned" />
+      </metadata>
+    </element>
   </children>
 </class>

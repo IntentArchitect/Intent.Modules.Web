@@ -41,10 +41,10 @@
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#7e1c22a8-5992-4fd1-9990-d708611a3cc1</correlationId>
       <path>FactoryExtensions/RouteSecurityExtension.cs</path>
       <count>3</count>
-      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-10T11:08:25.2911169Z</updatedAt>
-      <deviationsHash>2F54C74E54A6251E01C68241BA67287F00DF53E54D6EC41DB0B3E1CF1ACBC9D9</deviationsHash>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-21T22:12:43.5118165Z</updatedAt>
+      <deviationsHash>F4F112C349CEE5C68297B86570C6B46F0AB3C7A5D4388D1A5CBD8398D697928D</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#02a86aa4-9a8c-4839-ad61-c5186fc65e62</correlationId>

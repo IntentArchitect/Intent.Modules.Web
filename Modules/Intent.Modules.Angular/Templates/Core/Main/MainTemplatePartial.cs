@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Engine;
 using Intent.Modelers.UI.Api;
+using Intent.Modules.Angular.Api;
 using Intent.Modules.Angular.Templates.Component.LayoutComponentTypescript;
 using Intent.Modules.Angular.Templates.Core.AppComponent;
 using Intent.Modules.Common;
@@ -46,10 +47,11 @@ namespace Intent.Modules.Angular.Templates.Core.Main
             var bootStrapComponentName = "AppComponent";
             var additionalImport = string.Empty;
 
-            // if there is a layout, use the first one
-            if (ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id).GetLayoutModels().Any())
+            // if there is a layout, use the first one, unless Layouts wrap Pages: then AppComponent hosts the areas
+            var userInterface = ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id);
+            if (userInterface.GetLayoutModels().Any() && !AngularAreas.IsAreaMode(userInterface))
             {
-                var layoutModel = ExecutionContext.MetadataManager.UserInterface(ExecutionContext.GetApplicationConfig().Id).GetLayoutModels().First();
+                var layoutModel = userInterface.GetLayoutModels().First();
                 var layoutTemplate = ExecutionContext.FindTemplateInstance(LayoutComponentTypescriptTemplate.TemplateId, layoutModel);
                 AddTemplateDependency(LayoutComponentTypescriptTemplate.TemplateId, layoutModel);
 

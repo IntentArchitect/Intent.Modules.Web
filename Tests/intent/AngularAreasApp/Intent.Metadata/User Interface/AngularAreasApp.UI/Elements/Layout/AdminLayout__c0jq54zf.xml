@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f889699f-e914-4f36-820f-5de73a9acfe0" type="Layout" typeId="776a9393-6b23-4a8c-8937-fd7e833fa0ef">
+  <name>AdminLayout</name>
+  <display>AdminLayout</display>
+  <sort-children>by-type-then-manually</sort-children>
+  <parentFolderId>5316684c-9dc4-470c-8dbc-b1e154acc937</parentFolderId>
+  <packageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</packageId>
+  <packageName>AngularAreasApp.UI</packageName>
+  <traits>
+    <trait id="37921643-6cad-4b1d-9a62-34864d172123" name="[Dependent]" />
+    <trait id="241fd747-0227-4a3e-9864-ec96778c89a7" name="[Event Participant]" />
+    <trait id="00ac2054-4103-4899-a741-09cbf76fa2d9" name="[Implementable]" />
+    <trait id="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" name="[Region Host]" />
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+    <trait id="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]" />
+  </traits>
+  <children>
+    <association id="a4305f31-4d8e-45cf-a89f-24184cc4a2cb">
+      <comment>Sider</comment>
+      <sourceEnd id="b6447bbe-2f02-484d-a878-475714cbd934" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: AdminLayout</display>
+        <typeReference id="fe9d6037-20c1-4740-a35a-f465af84707c">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="a4305f31-4d8e-45cf-a89f-24184cc4a2cb" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Sider</comment>
+        <name>NavigateToHome</name>
+        <display>[navigate] Home</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="4d763cdb-2db5-4b89-8ec2-95a2a7264198">
+          <typeId>3cd1471e-6a13-4879-bcfd-3cbd2f72f19a</typeId>
+          <typeName>Home</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="c7bcdef5-3355-4067-baa5-4e6d63af1d8b">
+      <comment>Sider</comment>
+      <sourceEnd id="da2544b2-b015-4652-9edf-dcdf9c54d0b0" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: AdminLayout</display>
+        <typeReference id="c4e42eb4-6894-4cfa-ba1d-a9279447cc67">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="c7bcdef5-3355-4067-baa5-4e6d63af1d8b" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Sider</comment>
+        <name>NavigateToAdminDashboard</name>
+        <display>[navigate] AdminDashboard</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="d3bc88f9-6171-476d-9955-c1bb5b1186e2">
+          <typeId>23d43a01-c40e-4ce2-a22b-c21cdac510f4</typeId>
+          <typeName>AdminDashboard</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="fed5d325-5acb-43d6-8723-ca31dba8ef6e">
+      <comment>Sider</comment>
+      <sourceEnd id="7ebee68e-35c9-4eff-ac4f-1a4c1becea00" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: AdminLayout</display>
+        <typeReference id="dbab4bc0-03c9-4421-9d96-b223ffe1b11a">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="fed5d325-5acb-43d6-8723-ca31dba8ef6e" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Sider</comment>
+        <name>NavigateToUsageReport</name>
+        <display>[navigate] UsageReport</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="759ea1c8-d93d-47f4-b74b-ff92ea79d490">
+          <typeId>02c6d59a-e6a5-403f-b78d-52c77215fee4</typeId>
+          <typeName>UsageReport</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="59ded356-d676-461d-8ed5-16ad0c6fc1ae">
+      <comment>Sider</comment>
+      <sourceEnd id="c479ad99-3b4c-42fb-97ad-143dacc2e5ec" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: AdminLayout</display>
+        <typeReference id="783db9c1-3e56-4b23-a43d-6edd8221a52d">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="59ded356-d676-461d-8ed5-16ad0c6fc1ae" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Sider</comment>
+        <name>NavigateToTenants</name>
+        <display>[navigate] Tenants</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="b320d8f0-fceb-4e39-a0ee-c153f4764edf">
+          <typeId>5c638c1b-c64f-4cb6-8126-82c332f014d5</typeId>
+          <typeName>Tenants</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+    <association id="855625d9-65c7-4baf-92d4-14c26f2fd29d">
+      <comment>Sider</comment>
+      <sourceEnd id="e9020dba-35c5-464d-b683-3637fc78a75a" type="Navigation Source End" typeId="97a3de8a-c9bf-4cf2-bc0a-b8692b02211b">
+        <display>: AdminLayout</display>
+        <typeReference id="e57294e3-d426-4d55-8831-4b8f7a2d17d4">
+          <isNavigable>false</isNavigable>
+        </typeReference>
+      </sourceEnd>
+      <targetEnd id="855625d9-65c7-4baf-92d4-14c26f2fd29d" type="Navigation Target End" typeId="2b191288-ecae-4743-b069-cbdd927ef349">
+        <comment>Sider</comment>
+        <name>NavigateToUsers</name>
+        <display>[navigate] Users</display>
+        <traits>
+          <trait id="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" name="[Invokable]" />
+        </traits>
+        <typeReference id="044c15f1-05c2-4dd1-9f48-d2cbd0bac069">
+          <typeId>f45d5264-29b8-4e34-9e1c-0b2e0ae8ee35</typeId>
+          <typeName>Users</typeName>
+          <typePackageName>AngularAreasApp.UI</typePackageName>
+          <typePackageId>1eb2c44c-c66a-4545-8a27-0b382a74f01b</typePackageId>
+        </typeReference>
+      </targetEnd>
+      <associationType>Navigation</associationType>
+      <associationTypeId>6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</associationTypeId>
+    </association>
+  </children>
+</class>

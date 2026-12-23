@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Angular</id>
-  <version>6.1.0-pre.0</version>
+  <version>6.1.0-pre.1</version>
   <supportedClientVersions>[5.1.0-a, 6.0.0-a)</supportedClientVersions>
   <summary>Angular automation systems</summary>
   <description>Angular automation systems</description>
@@ -124,6 +124,14 @@
       <location>src/app</location>
     </template>
     <template id="Intent.Angular.Core.AppRoutes" externalReference="a131606e-9407-4bd0-a0ff-3d293339e71b">
+      <role>Angular</role>
+      <location>src/app</location>
+    </template>
+    <template id="Intent.Angular.Core.AreaProviders" externalReference="940645ad-d086-4e90-9173-10f8c780d287">
+      <role>Angular</role>
+      <location>src/app</location>
+    </template>
+    <template id="Intent.Angular.Core.AreaRoutes" externalReference="effa26ba-4906-4919-8411-f23d2edd1515">
       <role>Angular</role>
       <location>src/app</location>
     </template>

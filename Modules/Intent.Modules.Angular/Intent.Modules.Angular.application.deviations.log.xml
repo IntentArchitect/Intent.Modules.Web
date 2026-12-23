@@ -79,12 +79,30 @@
     <file>
       <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#a131606e-9407-4bd0-a0ff-3d293339e71b</correlationId>
       <path>Intent.Modules.Angular/Templates/Core/AppRoutes/AppRoutesTemplatePartial.cs</path>
-      <count>2</count>
-      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2025-11-06T13:38:29.8707646Z</updatedAt>
-      <deviationsHash>CD99460662BAE46A72BC82CFB1F7ED858E3CE5EACAC31B05BE11EF55AE9114A9</deviationsHash>
+      <count>3</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-21T21:37:48.7990233Z</updatedAt>
+      <deviationsHash>081E543CFC5E82DA33F76D9E7FEE8E755998D74F8E41F37F309C8C2786939B20</deviationsHash>
       <fileHash>59DE96E325F2AF719CFB745B03544DF2BEBE38AEF78C98F7EB19D3E894711A64</fileHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#940645ad-d086-4e90-9173-10f8c780d287</correlationId>
+      <path>Intent.Modules.Angular/Templates/Core/AreaProviders/AreaProvidersTemplatePartial.cs</path>
+      <count>2</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-21T21:37:48.7990291Z</updatedAt>
+      <deviationsHash>4B24A00EDC5DE9E46E736E0B6543F7A557D2DC840557F95E4DFD45272690365C</deviationsHash>
+    </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#effa26ba-4906-4919-8411-f23d2edd1515</correlationId>
+      <path>Intent.Modules.Angular/Templates/Core/AreaRoutes/AreaRoutesTemplatePartial.cs</path>
+      <count>3</count>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-21T21:37:48.7990336Z</updatedAt>
+      <deviationsHash>383B162C9EEAA0B13821D38277B4DD142F04F600E3C789F74EA91B93B58AB8D2</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#0faf347d-bce4-4a80-a22e-de235f1ac0d6</correlationId>
