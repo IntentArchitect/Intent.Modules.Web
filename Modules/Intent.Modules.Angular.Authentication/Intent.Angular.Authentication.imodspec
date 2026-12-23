@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Angular.Authentication</id>
-  <version>1.0.0-pre.2</version>
+  <version>1.0.0-pre.3</version>
   <supportedClientVersions>[5.1.0-a,6.0.0)</supportedClientVersions>
   <summary>Authentication (JWT or OpenID Connect) and page security for Angular applications built on Intent.Modelers.UI 2.0.</summary>
   <description>Authentication (JWT or OpenID Connect) and page security for Angular applications built on Intent.Modelers.UI 2.0.</description>
@@ -44,7 +44,7 @@
   </factoryExtensions>
   <moduleSettings></moduleSettings>
   <dependencies>
-    <dependency id="Intent.Angular" version="6.1.0-pre.1" />
+    <dependency id="Intent.Angular" version="6.1.0-pre.2" />
     <dependency id="Intent.Angular.HttpClients" version="2.1.0-pre.1" />
     <dependency id="Intent.Code.Weaving.Html" version="1.0.1" />
     <dependency id="Intent.Code.Weaving.TypeScript" version="2.0.3" />

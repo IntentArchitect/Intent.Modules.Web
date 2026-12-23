@@ -7,7 +7,7 @@
   <file path="FactoryExtensions/AuthEnvironmentExtension.cs" deviationsHash="ABB2C7AE608BE124DC43DCE9CBDDE662D904905B4BC55693B835670DC1708C34" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="41ef05d9-7c99-49b2-aef8-7ba1fe162256" />
   <file path="FactoryExtensions/AuthPageDefaultContentExtension.cs" deviationsHash="5350A334A817589A8A8E2E76D13EF453094B9D03B7CA52E45EE612694CCA73D8" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="91dfab0d-d037-4685-822a-9f72a53f6266" />
   <file path="FactoryExtensions/AuthorizedUrlsExtension.cs" deviationsHash="208CDC8A8FD13AC29E94B010E03EFAD06D870A1A16C4FCE2395D5DDE4FFDB437" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="2277452f-84f1-4a6e-ad31-5d5594dfd854" />
-  <file path="FactoryExtensions/RouteSecurityExtension.cs" deviationsHash="F4F112C349CEE5C68297B86570C6B46F0AB3C7A5D4388D1A5CBD8398D697928D" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="7e1c22a8-5992-4fd1-9990-d708611a3cc1" />
+  <file path="FactoryExtensions/RouteSecurityExtension.cs" deviationsHash="D5118A0C5AC9CCC5F7ABBB19A188DD7A2EF29C6666143EE5ED99E5795BBD5A3B" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="7e1c22a8-5992-4fd1-9990-d708611a3cc1" />
   <file path="Intent.Angular.Authentication.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Angular.Authentication.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="01c76be4-a23a-4349-a8b2-a96f223478db" />
   <file path="Templates/AuthConfig/AuthConfigTemplate.cs" templateId="Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplateStringInterpolation" elementId="02a86aa4-9a8c-4839-ad61-c5186fc65e62" />

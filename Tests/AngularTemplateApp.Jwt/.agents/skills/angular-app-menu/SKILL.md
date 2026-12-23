@@ -9,7 +9,7 @@ paths:
   - "**/*-sider.component.html"
   - "**/*-footer.component.html"
   - "**/*-profile.component.html"
-contentHash: 4D83A6974E95FBD52D0825C1155AC215FDA6F3CDF0A6C11F30D9482092014CBC
+contentHash: EC6A3DED7D3FFD322FD819B8FD3F2D925215AE7F6ABF3DDB65BBAE3001BB3F8B
 ---
 # App menu
 
@@ -66,7 +66,7 @@ An item renders only in its resolved region. The same route appears in two regio
 | `canActivate: [authGuard]` with no roles, or "signed-in users only" | `*appHasRole="''"` |
 | No guard, and nothing in the context | no directive |
 
-When a Layout wraps the page, gate on the page route's own guard if it has one. Otherwise gate on the Layout route's guard, except in that same Layout's own menus, where everyone who can see them already passed it: there, no directive.
+When a Layout wraps the page, both guards apply: the Layout route's and the page route's. That Layout's own menus leave out the Layout route's guard, since everyone who can see them already passed it. When both guards name roles, an item needs both: put the Layout's on an `<ng-container>` around the item, because an element takes only one structural directive.
 
 The directive goes on the item's outermost element (the `<li>` in the Sider, the `<a>` elsewhere), so the item simply disappears. It is cosmetic: the route guard is what protects the page. Routes, guards and `data.roles` come from the model's Secured stereotype: never add, change or remove them in `app.routes.ts` or `routes/*.routes.ts` to make a menu work.
 
@@ -84,7 +84,7 @@ In a NoAuth project, render gated items ungated and say so in your reply; never 
 ```html
 <nav class="layout-sider">
   <ul>
-    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }">Home</a></li>
     <li><a routerLink="/products" routerLinkActive="active">Products</a></li>
     <li *appHasRole="'Admin'"><a routerLink="/products-admin" routerLinkActive="active">Products admin</a></li>
   </ul>
@@ -92,7 +92,7 @@ In a NoAuth project, render gated items ungated and say so in your reply; never 
 ```
 
 - Keep the `<nav class="layout-sider">` wrapper and its single `<ul>`, in Material projects too: the Layout already hosts the Sider inside its `<mat-sidenav>`, so the Sider is not converted to `<mat-nav-list>`.
-- Each item is `<li><a routerLink="..." routerLinkActive="active">Label</a></li>`. The home link (`/`) gets `[routerLinkActiveOptions]="{ exact: true }"`; other links omit it.
+- Each item is `<li><a routerLink="..." routerLinkActive="active">Label</a></li>`. The home link (`/`), and any link whose route another item's route sits under (`/admin` above `/admin/users`), gets `[routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }"`, so only its own path matches, whatever the query string; other links omit it.
 
 ### Header: e.g. `main-header.component.html`
 
@@ -142,7 +142,7 @@ The Layout's `.html` is created once, from the Regions the Layout had then. Chan
 - [ ] Gates are `*appHasRole="'A'"`, `*appHasRole="['A', 'B']"` or `*appHasRole="''"`, matching the route's guard; in a NoAuth project nothing is gated and the ungated items were reported
 - [ ] No route, guard or `data.roles` added or changed in `app.routes.ts` or `routes/*.routes.ts`; no token handling added
 - [ ] Every region `.ts` imports what its HTML uses (`RouterLink`, `RouterLinkActive`, `HasRoleDirective`, Material modules)
-- [ ] Sider wrapper unchanged; home link has `[routerLinkActiveOptions]="{ exact: true }"`
+- [ ] Sider wrapper unchanged; the home link, and any link another item's route sits under, has the exact-path `routerLinkActiveOptions`
 - [ ] Header chrome unchanged; theme toggle present only when `theme.service.ts` exists; Profile referenced last and unconditionally when it exists
 - [ ] Profile keeps the Authentication module's user menu, holds only items resolved to it, and account actions only when the context lists them
 - [ ] The Layout references exactly the Header, Sider and Footer components that exist, never the Profile; nothing else changed

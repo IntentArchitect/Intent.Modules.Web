@@ -9,6 +9,7 @@
 - New Feature: Secured Pages get `canActivate: [authGuard]` and the roles they require, which send a signed-out user to sign in and a user without the role to the Access Denied page. A Page that a Layout wraps (Intent.Angular 6.1.0) has its guard in its Layout's `routes/<layout>.routes.ts`.
 - New Feature: A Secured Layout, or a Secured folder holding one, guards the route of every Page the Layout wraps, in `app.routes.ts`. Each of those Pages gets a guard of its own only for the roles it adds, such as `SuperAdmin` on one Page of a Secured `Admin` folder. An Unsecured Page in a Secured Layout's folders is a Software Factory error, since the Layout's guard covers it.
 - New Feature: The `*appHasRole` directive shows markup only to users with one of the given roles.
+- New Feature: A Layout's generated side menu shows each link to a secured Page only to users who can open it (Intent.Angular 6.1.0). A side menu you already have is not changed: see Intent.Angular's release notes for what to edit.
 - New Feature: The account Pages and the Profile region's user menu are scaffolded with Angular Material markup when Intent.Angular.Components.Material is installed, and with plain HTML otherwise.
 - New Feature: A Page that requires a policy gets a Software Factory warning, because policies can't be checked in the browser.
 - New Feature: The Software Factory warns when no Layout has both a Header and a Profile Region, because the user menu then has nowhere to render.
