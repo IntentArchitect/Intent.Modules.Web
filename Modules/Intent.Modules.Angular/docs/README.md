@@ -73,8 +73,8 @@ Account/       SignIn (/account/sign-in): no Layout
 
 For each Layout that wraps Pages, the Software Factory generates:
 
-- In `app.routes.ts`, one route that renders the Layout at the path its Pages' Routes start with (`admin`), and lazy-loads its Pages with `loadChildren`. The Layout and each of its Pages are their own chunks (`loadComponent`), each loaded the first time it is needed.
-- `routes/<layout>.routes.ts`, with the Pages' routes relative to that path. The Layout's router outlet renders them.
+- In `app.routes.ts`, one route that renders the Layout at the path its Pages' Routes start with (`admin`), and lazy-loads its Pages with `loadChildren`. The Layout loads with `loadComponent`, the first time one of its Pages is opened.
+- `routes/<layout>.routes.ts`, with the Pages' routes relative to that path. Each Page loads on its own with `loadComponent`, the first time it is opened. The Layout's router outlet renders them.
 - `routes/<layout>.providers.ts`, an empty list of providers for the area. It's created once, for your own providers.
 - The Layout's own files in its folder, for example `admin/admin/admin.component.ts`.
 
