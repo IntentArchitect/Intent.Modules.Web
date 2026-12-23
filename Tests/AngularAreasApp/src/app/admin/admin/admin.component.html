@@ -1,4 +1,4 @@
-<mat-toolbar color="primary" class="app-header">
+<mat-toolbar class="app-header">
   <button mat-icon-button (click)="drawer.toggle()" aria-label="Toggle menu">
     <mat-icon>menu</mat-icon>
   </button>
@@ -6,8 +6,8 @@
 </mat-toolbar>
 
 <mat-sidenav-container class="app-layout">
-  <mat-sidenav #drawer mode="side" opened class="app-sidebar">
-    <app-admin-sider></app-admin-sider>
+  <mat-sidenav #drawer [mode]="narrow() ? 'over' : 'side'" [opened]="!narrow()" class="app-sidebar">
+    <app-admin-sider (click)="narrow() && drawer.close()"></app-admin-sider>
   </mat-sidenav>
 
   <mat-sidenav-content class="app-content">

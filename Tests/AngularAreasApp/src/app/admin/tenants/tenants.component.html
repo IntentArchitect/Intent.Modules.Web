@@ -1,1 +1,31 @@
-<h1 style="padding:24px;margin:0">tenants page</h1>
+<div class="page">
+  <a class="back-link" routerLink="/"><mat-icon>arrow_back</mat-icon>All Pages</a>
+
+  <header class="page-heading">
+    <span class="icon-tile large"><mat-icon>apartment</mat-icon></span>
+    <div>
+      <h1>Tenants page</h1>
+      <p>The organisations that use the app.</p>
+    </div>
+  </header>
+
+  <dl class="panel facts">
+    <div><dt>Layout</dt><dd>Admin Layout</dd></div>
+    <div><dt>Route</dt><dd><code>/admin/tenants</code></dd></div>
+    <div><dt>Who can open it</dt><dd>Admin and SuperAdmin</dd></div>
+  </dl>
+
+  <section class="panel">
+    <div class="panel-heading"><h2>Tenants</h2><span class="chip">Sample data</span></div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Plan</th><th class="number">Users</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Northridge Aggregates</td><td>Enterprise</td><td class="number">84</td><td><span class="chip chip-granted">Active</span></td></tr>
+          <tr><td>Blue Peak Stone</td><td>Standard</td><td class="number">31</td><td><span class="chip chip-granted">Active</span></td></tr>
+          <tr><td>Harbour Haulage</td><td>Trial</td><td class="number">6</td><td><span class="chip">Trial</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

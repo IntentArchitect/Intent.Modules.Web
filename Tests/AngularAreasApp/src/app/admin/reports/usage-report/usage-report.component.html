@@ -1,1 +1,31 @@
-<h1 style="padding:24px;margin:0">usage-report page</h1>
+<div class="page">
+  <a class="back-link" routerLink="/"><mat-icon>arrow_back</mat-icon>All Pages</a>
+
+  <header class="page-heading">
+    <span class="icon-tile large"><mat-icon>insights</mat-icon></span>
+    <div>
+      <h1>Usage report page</h1>
+      <p>How much each area was used this month.</p>
+    </div>
+  </header>
+
+  <dl class="panel facts">
+    <div><dt>Layout</dt><dd>Admin Layout</dd></div>
+    <div><dt>Route</dt><dd><code>/admin/reports/usage</code></dd></div>
+    <div><dt>Who can open it</dt><dd>Admin</dd></div>
+  </dl>
+
+  <section class="panel">
+    <div class="panel-heading"><h2>Usage this month</h2><span class="chip">Sample data</span></div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Area</th><th class="number">Visits</th><th class="number">Users</th></tr></thead>
+        <tbody>
+          <tr><td>Public</td><td class="number">4,820</td><td class="number">1,306</td></tr>
+          <tr><td>Partner</td><td class="number">1,274</td><td class="number">212</td></tr>
+          <tr><td>Admin</td><td class="number">318</td><td class="number">9</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

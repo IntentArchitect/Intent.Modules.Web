@@ -1,8 +1,11 @@
 <header class="layout-header">
-  <span class="app-name">AngularAreasApp · Public area</span>
-  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-  <a *appHasRole="'CarrierUser'" routerLink="/partner/carriers" routerLinkActive="active">Carriers</a>
-  <a *appHasRole="'Admin'" routerLink="/admin" routerLinkActive="active">Admin dashboard</a>
-  <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">{{ theme.isDark() ? '☀' : '☾' }}</button>
+  <span class="app-logo"><mat-icon>public</mat-icon></span>
+  <span class="app-name"><span class="app-title">AngularAreasApp</span><span class="visually-hidden"> · </span><span class="chip chip-area">Public area</span></span>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><mat-icon>home</mat-icon><span class="nav-label">Home</span></a>
+  <a *appHasRole="'CarrierUser'" routerLink="/partner/carriers" routerLinkActive="active"><mat-icon>local_shipping</mat-icon><span class="nav-label">Carriers</span></a>
+  <a *appHasRole="'Admin'" routerLink="/admin" routerLinkActive="active"><mat-icon>dashboard</mat-icon><span class="nav-label">Admin dashboard</span></a>
+  <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">
+    <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
   <app-public-profile></app-public-profile>
 </header>

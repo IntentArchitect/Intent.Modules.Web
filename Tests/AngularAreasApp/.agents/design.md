@@ -119,12 +119,18 @@ Keyframes `fadeInUp` (opacity and `translateY(20px)`), used by `.ux-fade-in-up` 
 
 ## Application Shell
 
-- **Top bar:** a Material toolbar in the primary colour, holding the menu toggle, the app name (600 weight), the theme toggle when enabled and, with authentication, the user menu; 56px high, content spaced apart with `16px` side padding.
-- **Side navigation:** `240px` wide; links are blocks with `8px 16px` padding, inherited colour, no underline; the active link is `600` weight.
+- **Areas:** each area has an accent, `--area`: Public blue, Admin violet, Partner teal, and burnt orange for Pages with no Layout. The Layout's element or an `.area-*` class sets it, and `--area-soft` is its tint. Buttons, links, active navigation, icon tiles and area chips take their colour from it.
+- **Surfaces:** the `--ui-*` custom properties in `styles.scss` hold the background, surface, border, text and shadow colours, with dark values under `html[data-theme='dark']`.
+- **Top bar:** a Material toolbar on `--ui-surface` with a `3px` accent line on top, `64px` high: the menu toggle, a logo tile, the app name, the area chip, navigation with icons, the theme toggle and the user menu. Below 760px the navigation shows icons only.
+- **Side navigation:** `240px` wide; links have an icon, `10px 12px` padding and `8px` radius; the active link is accent text on `--area-soft`. Below 760px it opens over the Page.
 - **Content:** fills the remaining height and scrolls while the top bar and side navigation stay fixed.
 
 ## Page Patterns
 
+- **Page** (`.page`): up to `1120px` wide: a back link, a heading with a large icon tile (`.page-heading`), a facts panel (`.facts`), then content in `.panel` surfaces with `14px` radius.
+- **Link cards** (`.link-cards`, `.link-card`): a grid of cards; the one link covers its whole card.
+- **Tables** (`.data-table`), **chips** (`.chip`, `.chip-area`, `.chip-granted`).
+- **Page with no Layout** (`.standalone-page`, `.standalone-card`): a centred card, up to `460px` wide, with its own theme toggle.
 - **Page container** (`page-container` mixin, `.page-container`): full height, content centred at the top, `$background-gradient` background, `3rem 2rem 0` padding.
 - **Content wrapper** (`.content-wrapper`): up to `800px` wide, centred text.
 - **Card content** (`.card-content`): up to `960px` wide, a column with `16px` gaps and `24px` padding; `.card-container` centres it with `24px` padding.

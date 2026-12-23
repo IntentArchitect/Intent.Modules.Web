@@ -2,7 +2,7 @@
   @if (auth.user(); as user) {
     <button mat-button [matMenuTriggerFor]="userMenu" aria-label="User menu">
       <mat-icon>account_circle</mat-icon>
-      {{ user.name }}
+      <span class="nav-label">{{ user.name }}</span>
     </button>
     <mat-menu #userMenu="matMenu">
       <button mat-menu-item (click)="logout()">
@@ -11,6 +11,6 @@
       </button>
     </mat-menu>
   } @else {
-    <button mat-button (click)="login()">Sign in</button>
+    <button mat-flat-button (click)="login()">Sign in</button>
   }
 </div>

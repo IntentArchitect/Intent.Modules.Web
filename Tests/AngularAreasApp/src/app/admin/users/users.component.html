@@ -1,1 +1,31 @@
-<h1 style="padding:24px;margin:0">users page</h1>
+<div class="page">
+  <a class="back-link" routerLink="/"><mat-icon>arrow_back</mat-icon>All Pages</a>
+
+  <header class="page-heading">
+    <span class="icon-tile large"><mat-icon>group</mat-icon></span>
+    <div>
+      <h1>Users page</h1>
+      <p>The people who can sign in.</p>
+    </div>
+  </header>
+
+  <dl class="panel facts">
+    <div><dt>Layout</dt><dd>Admin Layout</dd></div>
+    <div><dt>Route</dt><dd><code>/admin/users</code></dd></div>
+    <div><dt>Who can open it</dt><dd>Admin</dd></div>
+  </dl>
+
+  <section class="panel">
+    <div class="panel-heading"><h2>Users</h2><span class="chip">Sample data</span></div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Amara Nkosi</td><td>amara@example.test</td><td>Admin</td><td><span class="chip chip-granted">Active</span></td></tr>
+          <tr><td>Jonas Weber</td><td>jonas@example.test</td><td>CarrierUser</td><td><span class="chip chip-granted">Active</span></td></tr>
+          <tr><td>Mei Tanaka</td><td>mei@example.test</td><td>QuarryUser</td><td><span class="chip">Invited</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

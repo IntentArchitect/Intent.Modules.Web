@@ -1,1 +1,31 @@
-<h1 style="padding:24px;margin:0">quarry-details page</h1>
+<div class="page">
+  <a class="back-link" routerLink="/"><mat-icon>arrow_back</mat-icon>All Pages</a>
+
+  <header class="page-heading">
+    <span class="icon-tile large"><mat-icon>landscape</mat-icon></span>
+    <div>
+      <h1>Quarry details page</h1>
+      <p>Showing quarry {{ quarryId }}.</p>
+    </div>
+  </header>
+
+  <dl class="panel facts">
+    <div><dt>Layout</dt><dd>Partner Layout</dd></div>
+    <div><dt>Route</dt><dd><code>/partner/quarries/{{ quarryId }}</code></dd></div>
+    <div><dt>Who can open it</dt><dd>QuarryUser</dd></div>
+  </dl>
+
+  <section class="panel">
+    <div class="panel-heading"><h2>Stock</h2><span class="chip">Sample data</span></div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Material</th><th class="number">Tonnes</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Crushed stone</td><td class="number">1,240</td><td><span class="chip chip-granted">In stock</span></td></tr>
+          <tr><td>River sand</td><td class="number">615</td><td><span class="chip chip-granted">In stock</span></td></tr>
+          <tr><td>Gravel, 20 mm</td><td class="number">0</td><td><span class="chip">Out of stock</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

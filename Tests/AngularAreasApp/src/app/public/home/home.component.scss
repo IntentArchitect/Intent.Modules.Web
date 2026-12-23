@@ -1,64 +1,36 @@
-// Default Home Component Styles. This can overridden or modified as needed manually or using AI
-@use '../../../theme' as *;
-
-:host {
-  display: block;
-  height: 100%;
-  overflow: hidden;
-}
-
-.home-container {
-  @include page-container;
-}
-
-// Override icon badge with accent color
-.icon-badge {
-  background: $accent-gradient;
-  box-shadow: 0 8px 20px rgba($accent-color, 0.3);
-}
-
-// Override info-display to use accent color
-.info-display {
-  background: linear-gradient(135deg, rgba($accent-color, 0.08) 0%, rgba($accent-light, 0.12) 100%);
-  border-left: 4px solid $accent-color;
-}
-
-// Component-specific description override
-.description {
-  font-size: 1.2rem;
-  color: $text-primary;
-
-  strong {
-    color: #2c2c2c;
-    font-weight: 700;
-  }
-}
-
-.docs-button {
-  display: inline-flex;
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: $spacing-xs;
-  background: $primary-gradient;
-  color: white;
-  padding: $spacing-sm $spacing-lg;
-  border-radius: $radius-lg;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all $transition-normal ease;
-  box-shadow: $shadow-primary-md;
+  gap: 24px 48px;
+  padding: 28px;
+  background: linear-gradient(120deg, var(--area-soft), var(--ui-surface) 65%);
 
-  svg {
-    flex-shrink: 0;
-  }
+  p { max-width: 52ch; }
+  h1 { margin-bottom: 6px; }
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: $shadow-primary-lg;
-    background: $primary-gradient-dark;
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    padding: 20px;
   }
+}
 
-  &:active {
-    transform: translateY(0);
-  }
+.session {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  max-width: 340px;
+
+  strong { color: var(--ui-text); }
+}
+
+.area {
+  display: grid;
+  gap: 14px;
+}
+
+.area-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }

@@ -1,1 +1,44 @@
-<h1 style="padding:24px;margin:0">admin-dashboard page</h1>
+<div class="page">
+  <a class="back-link" routerLink="/"><mat-icon>arrow_back</mat-icon>All Pages</a>
+
+  <header class="page-heading">
+    <span class="icon-tile large"><mat-icon>dashboard</mat-icon></span>
+    <div>
+      <h1>Admin dashboard page</h1>
+      <p>The Admin area opens here.</p>
+    </div>
+  </header>
+
+  <dl class="panel facts">
+    <div><dt>Layout</dt><dd>Admin Layout</dd></div>
+    <div><dt>Route</dt><dd><code>/admin</code></dd></div>
+    <div><dt>Who can open it</dt><dd>Admin</dd></div>
+  </dl>
+
+  <section class="page-section">
+    <h2>In this area</h2>
+    <ul class="link-cards">
+      <li class="link-card">
+        <div class="link-card-top">
+          <span class="icon-tile"><mat-icon>group</mat-icon></span>
+          <div><a routerLink="/admin/users">Users</a><code>/admin/users</code></div>
+        </div>
+        <div class="chips"><span class="chip">Admin</span></div>
+      </li>
+      <li class="link-card">
+        <div class="link-card-top">
+          <span class="icon-tile"><mat-icon>insights</mat-icon></span>
+          <div><a routerLink="/admin/reports/usage">Usage report</a><code>/admin/reports/usage</code></div>
+        </div>
+        <div class="chips"><span class="chip">Admin</span></div>
+      </li>
+      <li class="link-card">
+        <div class="link-card-top">
+          <span class="icon-tile"><mat-icon>apartment</mat-icon></span>
+          <div><a routerLink="/admin/tenants">Tenants</a><code>/admin/tenants</code></div>
+        </div>
+        <div class="chips"><span class="chip">Admin and SuperAdmin</span></div>
+      </li>
+    </ul>
+  </section>
+</div>

@@ -1,0 +1,12 @@
+{
+  "name": "angular-areas-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sign-in": "node sign-in-server.mjs",
+    "test": "node areas-e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

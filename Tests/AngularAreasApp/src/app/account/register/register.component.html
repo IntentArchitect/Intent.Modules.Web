@@ -1,1 +1,12 @@
-<h1 style="padding:24px;margin:0">register page</h1>
+<div class="standalone-page area-none">
+  <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">
+    <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+  <div class="standalone-card">
+    <span class="icon-tile large"><mat-icon>person_add</mat-icon></span>
+    <h1>Register page</h1>
+    <p>There is nothing to fill in. The test users already exist, so sign in as one of them instead.</p>
+    <span class="chip chip-area">No Layout</span>
+    <a class="back-link" routerLink="/"><mat-icon>arrow_back</mat-icon>All Pages</a>
+  </div>
+</div>

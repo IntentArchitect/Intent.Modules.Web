@@ -1,1 +1,31 @@
-<h1 style="padding:24px;margin:0">carriers page</h1>
+<div class="page">
+  <a class="back-link" routerLink="/"><mat-icon>arrow_back</mat-icon>All Pages</a>
+
+  <header class="page-heading">
+    <span class="icon-tile large"><mat-icon>local_shipping</mat-icon></span>
+    <div>
+      <h1>Carriers page</h1>
+      <p>The companies that haul for the quarries.</p>
+    </div>
+  </header>
+
+  <dl class="panel facts">
+    <div><dt>Layout</dt><dd>Partner Layout</dd></div>
+    <div><dt>Route</dt><dd><code>/partner/carriers</code></dd></div>
+    <div><dt>Who can open it</dt><dd>CarrierUser</dd></div>
+  </dl>
+
+  <section class="panel">
+    <div class="panel-heading"><h2>Carriers</h2><span class="chip">Sample data</span></div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Region</th><th class="number">Trucks</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Harbour Haulage</td><td>Coast</td><td class="number">18</td><td><span class="chip chip-granted">Available</span></td></tr>
+          <tr><td>Ridgeway Transport</td><td>Highlands</td><td class="number">42</td><td><span class="chip chip-granted">Available</span></td></tr>
+          <tr><td>Swift Tipper Co</td><td>Inland</td><td class="number">7</td><td><span class="chip">On a job</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

@@ -1,12 +1,14 @@
 // @IntentMergeFile()
 import { IntentIgnoreBody, IntentMerge, IntentIgnore } from './../../intent/intent.decorators';
 import { Component, OnInit } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
+import { MatIconModule } from '@angular/material/icon';
 
 @IntentMerge()
 @Component({
   selector: 'app-quarry-details',
   standalone: true,
+  imports: [RouterLink, MatIconModule],
   templateUrl: 'quarry-details.component.html',
   styleUrls: ['quarry-details.component.scss'],
 })

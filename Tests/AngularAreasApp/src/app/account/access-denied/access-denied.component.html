@@ -1,11 +1,12 @@
-<mat-card class="account-page">
-  <mat-card-header>
-    <mat-card-title>Access denied</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    <p>You don't have permission to view this page.</p>
-  </mat-card-content>
-  <mat-card-actions class="account-links">
-    <a mat-button routerLink="/">Go to the home page</a>
-  </mat-card-actions>
-</mat-card>
+<div class="standalone-page area-none">
+  <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">
+    <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+  <mat-card class="standalone-card">
+    <span class="icon-tile large"><mat-icon>lock</mat-icon></span>
+    <h1>Access denied</h1>
+    <p>You don't have permission to view this page. Sign in as a user with the role it requires.</p>
+    <span class="chip chip-area">No Layout</span>
+    <a mat-flat-button routerLink="/">Go to the home page</a>
+  </mat-card>
+</div>
