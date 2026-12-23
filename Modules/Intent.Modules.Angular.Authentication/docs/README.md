@@ -70,6 +70,8 @@ When a Layout wraps Pages (see Intent.Angular's [Layouts and areas](https://docs
 
 The guard runs when the user enters the area, not on every move between its Pages.
 
+In a Layout's side menu, a link to a secured Page shows only to users who can open it, using `*appHasRole`. A Layout's own menu doesn't repeat what the Layout itself requires, since only users who passed its guard see it. The side menu is generated once, so after you change a Page's security, update its link too.
+
 Policies can't be checked in the browser. A Page that requires a policy only requires a signed-in user, and the Software Factory warns about it. Your API must enforce the policy.
 
 Use `*appHasRole` to show markup only to some users:

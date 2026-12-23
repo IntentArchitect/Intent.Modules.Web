@@ -1,5 +1,5 @@
 <nav class="layout-sider">
   <ul>
-    <li><a routerLink="/products-admin" routerLinkActive="active">Products admin</a></li>
+    <li *appHasRole="'Admin'"><a routerLink="/products-admin" routerLinkActive="active">Products admin</a></li>
   </ul>
 </nav>

@@ -12,6 +12,14 @@
 - Improvement: The UI modelling instructions and the `angular-app-menu` and `angular-layout-application-shell` AI skills explain how Layouts wrap the Pages in their folder, and where each area's routes, guards and menus are.
 - Improvement: A new application's `MainLayout` has Header, Sider and Profile Regions and a menu entry for Home, so its shell, side menu and user menu are generated from the start.
 - Fixed: The error for an unresolved service call named Intent.Blazor.HttpClients instead of Intent.Angular.HttpClients.
+- Fixed: The side menu highlighted Home on every Page, and an area's home link on every Page below it.
+- Fixed: The side menu showed links to secured Pages to everyone, signed out included. With Intent.Angular.Authentication 1.0.0-pre.3, each of those links now shows only to users who can open the Page.
+
+> ⚠️ **A side menu you already have is not changed.** A Layout's side menu (`<layout>-sider.component.html` and `.ts`) is generated once, so make these edits yourself, or delete both files and run the Software Factory again if you haven't changed them.
+>
+> 1. Add `[routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }"` to the link to `/`, and to any link whose route another link's route sits under, such as `/admin` above `/admin/users`.
+> 2. With Intent.Angular.Authentication 1.0.0-pre.3, add `*appHasRole` to the `<li>` of each link to a secured Page: `*appHasRole="''"` for any signed-in user, `*appHasRole="'Admin'"` for a role, `*appHasRole="['Admin', 'Manager']"` for any of several. A Layout's own menu doesn't need the Layout's own roles. When a link needs two separate requirements, wrap the `<li>` in `<ng-container *appHasRole="...">` for the second.
+> 3. In the `.ts` file, add `HasRoleDirective` to the component's `imports`, and import it by its relative path to `src/app/auth/has-role.directive.ts`, for example `import { HasRoleDirective } from '../../auth/has-role.directive';` from `src/app/layout/main`.
 
 ### Version 6.0.0
 
