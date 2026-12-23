@@ -1,5 +1,5 @@
 <nav class="layout-sider">
   <ul>
-    <li><a routerLink="/" routerLinkActive="active">Home</a></li>
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }">Home</a></li>
   </ul>
 </nav>
