@@ -29,11 +29,28 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthInterceptor
                 ? $"[{Environment.NewLine}{string.Join("," + Environment.NewLine, identityUrls.Select(url => $"  {url}"))}{Environment.NewLine}]"
                 : "[]";
 
+            // Only with Bearer Token (JWT) can another user sign in while a request is out: OpenID Connect leaves the page.
+            var jwt = this.GetAuthenticationMode() == AuthenticationMode.Jwt;
+            var rxjsImport = jwt ? "catchError, filter, switchMap, takeUntil, tap, throwError" : "catchError, switchMap, throwError";
+            var responseImport = jwt ? ", HttpResponse" : string.Empty;
+            var answered = jwt ? $"{Environment.NewLine}  let answered = false;" : string.Empty;
+            // Last in the pipe: a cancelled request completes without an error, so no retry or timeout resends it. An answered
+            // one is left alone, because a custom sign-in may call startSession from its own request's pipe.
+            var cancelOnSignIn = jwt
+                ? """
+                  ,
+                      // Someone has signed in while this was unanswered: drop it, so that nothing sends it again with their
+                      // token. An answered one is left alone, as its own pipe may be what signed in.
+                      tap(event => { answered ||= event instanceof HttpResponse; }),
+                      takeUntil(auth.signedIn$.pipe(filter(() => !answered)))
+                  """
+                : string.Empty;
+
             return $$"""
-                import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
+                import { HttpErrorResponse, HttpInterceptorFn, HttpRequest{{responseImport}} } from '@angular/common/http';
                 import { inject } from '@angular/core';
                 import { Router } from '@angular/router';
-                import { catchError, switchMap, throwError } from 'rxjs';{{environmentImport}}
+                import { {{rxjsImport}} } from 'rxjs';{{environmentImport}}
                 import { AuthService } from './auth.service';
 
                 /**
@@ -66,7 +83,7 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthInterceptor
                   }
 
                   const auth = inject(AuthService);
-                  const router = inject(Router);
+                  const router = inject(Router);{{answered}}
                   return auth.getAccessToken().pipe(
                     switchMap(token => next(withToken(request, token))),
                     catchError((error: unknown) => {
@@ -81,7 +98,7 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthInterceptor
                           }
                           return auth.getAccessToken().pipe(switchMap(token => next(withToken(request, token))));
                         }));
-                    }));
+                    }){{cancelOnSignIn}});
                 };
 
                 """;

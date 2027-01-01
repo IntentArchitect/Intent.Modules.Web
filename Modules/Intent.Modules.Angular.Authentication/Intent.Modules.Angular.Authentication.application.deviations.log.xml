@@ -77,10 +77,10 @@
       <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplateStringInterpolation#47739491-c984-4531-9721-9a4adebff436</correlationId>
       <path>Templates/AuthService/AuthServiceTemplate.cs</path>
       <count>1</count>
-      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2026-12-19T04:40:17.1214536Z</updatedAt>
-      <deviationsHash>EADBD25ECCB8560787C528F59FE6F452D4595A8A57877FE6CD3CE1B39485CE3E</deviationsHash>
+      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
+      <updatedAt>2026-12-23T16:59:36.6950024Z</updatedAt>
+      <deviationsHash>E486E3BA9DF4C15491D7FDEDA22294D816E08253794F722A45037EF08F9F6C9C</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.TypeScript.Templates.TypescriptTemplatePartial#47739491-c984-4531-9721-9a4adebff436</correlationId>
