@@ -8,6 +8,6 @@ import { ProductsAdminPageComponent } from './products/products-admin-page/produ
 export const routes: Routes = [
   { path: 'account/access-denied', component: AccessDeniedComponent },
   { path: 'example-page/:title', component: ExamplePageComponent },
-  { path: '', component: HomeComponent },
   { path: 'products-admin', component: ProductsAdminPageComponent, canActivate: [authGuard], data: { roles: ['Admin'] } },
+  { path: '', component: HomeComponent },
 ];

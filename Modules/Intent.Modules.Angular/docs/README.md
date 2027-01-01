@@ -84,7 +84,7 @@ When no Page has the area's own path as its Route, that URL shows the Page not f
 
 The designer reports an error for two Layouts in one folder, and for a Layout in a folder below another Layout's. When Layouts wrap Pages, the Software Factory also reports an error for two Pages with the same Route, since they would sit in different files where Angular can't tell they clash, and for two Layouts whose names give the same routes file (`Admin` and `AdminLayout` both give `admin.routes.ts`).
 
-Only a Layout in a folder wraps Pages, never one at the root of the package. While no Layout wraps a Page, the application generates as before: `app.routes.ts` lists every Page, and they all render inside the first Layout. Once one Layout wraps Pages, that's over for the whole application: a Layout that wraps no Pages is no longer shown, and the Software Factory warns about it. So when you add the first area, also move your existing Layout into the folder of the Pages it should wrap, or the other Pages lose their shell.
+Only a Layout in a folder wraps Pages, never one at the root of the package. While no Layout wraps a Page, the application generates as before: `app.routes.ts` lists every Page, the empty path after the others and a `/**` Page last, and they all render inside the first Layout. Once one Layout wraps Pages, that's over for the whole application: a Layout that wraps no Pages is no longer shown, and the Software Factory warns about it. So when you add the first area, also move your existing Layout into the folder of the Pages it should wrap, or the other Pages lose their shell.
 
 ### Moving a Layout or Page to another folder
 

@@ -8,9 +8,9 @@ import { ProxyDemoPageComponent } from './pages/proxy-demo-page/proxy-demo-page.
 
 export const routes: Routes = [
   { path: 'example-page/:title', component: ExamplePageComponent },
-  { path: '', component: HomeComponent },
   { path: 'product-add', component: ProductAddPageComponent },
   { path: 'product-edit/:productId', component: ProductEditPageComponent },
   { path: 'product-list', component: ProductListComponent },
   { path: 'proxy-demo', component: ProxyDemoPageComponent },
+  { path: '', component: HomeComponent },
 ];

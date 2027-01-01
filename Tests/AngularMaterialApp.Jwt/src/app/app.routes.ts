@@ -20,6 +20,6 @@ export const routes: Routes = [
   { path: 'account/resend-email-confirmation', component: ResendEmailConfirmationComponent },
   { path: 'account/reset-password', component: ResetPasswordComponent },
   { path: 'example-page/:title', component: ExamplePageComponent },
-  { path: '', component: HomeComponent },
   { path: 'products-admin', component: ProductsAdminPageComponent, canActivate: [authGuard], data: { roles: ['Admin'] } },
+  { path: '', component: HomeComponent },
 ];

@@ -79,6 +79,9 @@
   <file path="src/app/pages/home/home.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="290f4c0d-c1b5-460f-bba3-0a80f794a3cf" />
   <file path="src/app/pages/home/home.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="290f4c0d-c1b5-460f-bba3-0a80f794a3cf" />
   <file path="src/app/pages/home/home.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="290f4c0d-c1b5-460f-bba3-0a80f794a3cf" />
+  <file path="src/app/pages/not-found/not-found.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="f56ac29c-f598-478d-8689-92eb21b8aff6" />
+  <file path="src/app/pages/not-found/not-found.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="f56ac29c-f598-478d-8689-92eb21b8aff6" />
+  <file path="src/app/pages/not-found/not-found.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="f56ac29c-f598-478d-8689-92eb21b8aff6" />
   <file path="src/app/products/about-page/about-page.component.html" templateId="Intent.Angular.Component.ComponentHtmlTemplate" elementId="b85b3dad-48aa-4752-83b5-9b1472057972" />
   <file path="src/app/products/about-page/about-page.component.scss" templateId="Intent.Angular.Component.ComponentStyleTemplate" elementId="b85b3dad-48aa-4752-83b5-9b1472057972" />
   <file path="src/app/products/about-page/about-page.component.ts" templateId="Intent.Angular.Component.ComponentTypeScript" elementId="b85b3dad-48aa-4752-83b5-9b1472057972" />
