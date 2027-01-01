@@ -174,7 +174,7 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
         private readonly List<Action<PageModel, TypescriptVariableObject>> _routeDecorators = [];
         private readonly List<Action<AreaModel, TypescriptVariableObject>> _areaRouteDecorators = [];
 
-        // Where each route of app.routes.ts goes once Layouts wrap Pages: (group, order within the group).
+        // Where each route of app.routes.ts goes: (group, order within the group).
         private readonly Dictionary<TypescriptVariableValue, (int Group, int Order)> _sortKeyByRoute = new();
 
         /// <summary>
@@ -242,17 +242,12 @@ namespace Intent.Modules.Angular.Templates.Core.AppRoutes
         [IntentManaged(Mode.Fully, Body = Mode.Ignore)]
         public override string TransformText()
         {
-            // With no Layout wrapping a Page the routes stay in the order the Pages were generated, as they always have:
-            // ADO-2605 tracks putting the catch-all last there too.
-            if (_areas.Count > 0)
-            {
-                // Angular takes the first route that matches: Pages with no Layout (their empty path after the rest),
-                // then the areas, then a catch-all Page with no Layout, so it can't hide an area.
-                var array = (TypescriptVariableArray)TypescriptFile.Variables.Single(v => v.Name == "routes").Value;
-                var ordered = array.Items.OrderBy(item => _sortKeyByRoute.GetValueOrDefault(item)).ToList();
-                array.Items.Clear();
-                array.Items.AddRange(ordered);
-            }
+            // Angular takes the first route that matches: Pages with no Layout (their empty path after the rest), then
+            // the areas, then a catch-all Page with no Layout, so it can't hide another route.
+            var array = (TypescriptVariableArray)TypescriptFile.Variables.Single(v => v.Name == "routes").Value;
+            var ordered = array.Items.OrderBy(item => _sortKeyByRoute.GetValueOrDefault(item)).ToList();
+            array.Items.Clear();
+            array.Items.AddRange(ordered);
 
             return TypescriptFile.ToString();
         }

@@ -8,9 +8,9 @@ import { ProductListPageComponent } from './products/product-list-page/product-l
 
 export const routes: Routes = [
   { path: 'example-page/:title', component: ExamplePageComponent },
-  { path: '', component: HomeComponent },
   { path: 'products/add', component: ProductAddPageComponent },
   { path: 'products/:id/view', component: ProductDetailsPageComponent },
   { path: 'products/:id/edit', component: ProductEditPageComponent },
   { path: 'products', component: ProductListPageComponent },
+  { path: '', component: HomeComponent },
 ];

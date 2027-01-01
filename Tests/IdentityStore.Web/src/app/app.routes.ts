@@ -26,8 +26,8 @@ export const routes: Routes = [
   { path: 'admin/notes', component: AdminNotesPageComponent, canActivate: [authGuard], data: { roles: ['Admin'] } },
   { path: 'notes', component: NotesPageComponent, canActivate: [authGuard] },
   { path: 'example-page/:title', component: ExamplePageComponent },
-  { path: '', component: HomeComponent },
   { path: 'tools/account', component: AccountToolsPageComponent },
   { path: 'profile', component: ProfilePageComponent, canActivate: [authGuard] },
   { path: 'tools/quick-sign-in', component: QuickSignInPageComponent },
+  { path: '', component: HomeComponent },
 ];
