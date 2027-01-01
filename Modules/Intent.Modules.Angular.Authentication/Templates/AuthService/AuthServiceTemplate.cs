@@ -183,8 +183,9 @@ namespace Intent.Modules.Angular.Authentication.Templates.AuthService
                    * token isn't a JWT (ASP.NET Core Identity's bearer tokens are opaque).
                    */
                   startSession(tokens: AuthTokens, email: string | null): void {
-                    this.signedIn.next();
                     this.applyTokens(tokens, email);
+                    // After the tokens, so that nothing reacting to a cancelled request still gets the old ones.
+                    this.signedIn.next();
                   }
 
                   /**
