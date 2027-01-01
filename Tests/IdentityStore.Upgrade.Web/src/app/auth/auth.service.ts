@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Observable, of, Subject, defer } from 'rxjs';
 import { catchError, finalize, map, shareReplay, tap } from 'rxjs/operators';
 import { IdentityApi } from './../service-proxies/account/identity-api/identity-api';
 import { JwtTokenStore } from './jwt-token-store';
@@ -68,17 +68,24 @@ export class AuthService {
   private readonly router = inject(Router);
   private readonly tokenStore = inject(JwtTokenStore);
   private refreshing$: Observable<boolean> | null = null;
+  private refreshingToken: string | null = null;
   private readonly ready$: Observable<boolean>;
 
   readonly user = signal<AuthUser | null>(null);
   readonly isAuthenticated = computed(() => this.user() !== null);
   readonly roles = computed(() => this.user()?.roles ?? []);
 
+  private readonly signedIn = new Subject<void>();
+
+  /** Emits on each sign-in (a renewal isn't one). The interceptor then cancels the requests still out. */
+  readonly signedIn$ = this.signedIn.asObservable();
+
   constructor() {
     // Shows the stored user straight away, then restores the session from the refresh token; without one, the
     // stored user is cleared. (The signal starts as null in every mode so that switching modes merges.)
     this.user.set(this.tokenStore.user);
-    this.ready$ = this.refreshSession().pipe(shareReplay(1));
+    // Built on first use, for whoever is signed in by then; with an access token there is nothing to restore.
+    this.ready$ = defer(() => this.tokenStore.accessToken ? of(true) : this.refreshSession()).pipe(shareReplay(1));
   }
 
   /** Emits once the session restored on start-up (if any) is known. */
@@ -101,14 +108,9 @@ export class AuthService {
    * token isn't a JWT (ASP.NET Core Identity's bearer tokens are opaque).
    */
   startSession(tokens: AuthTokens, email: string | null): void {
-    const claims = decodeJwt(tokens.accessToken);
-    const user: AuthUser = {
-      name: readString(claims, 'name', 'unique_name', 'preferred_username', 'email') ?? email ?? 'User',
-      email: readString(claims, 'email') ?? email,
-      roles: readRoles(claims)
-    };
-    this.tokenStore.store(tokens.accessToken, tokens.refreshToken, tokens.expiresIn, user);
-    this.user.set(user);
+    this.applyTokens(tokens, email);
+    // After the tokens, so that nothing reacting to a cancelled request still gets the old ones.
+    this.signedIn.next();
   }
 
   /**
@@ -121,15 +123,27 @@ export class AuthService {
       this.clearSession();
       return of(false);
     }
-    if (!this.refreshing$) {
+    if (!this.refreshing$ || this.refreshingToken !== refreshToken) {
+      this.refreshingToken = refreshToken;
       this.refreshing$ = this.identityApi.refresh({ refreshToken }).pipe(
-        tap(tokens => this.startSession(tokens, this.user()?.email ?? null)),
-        map(() => true),
-        catchError(() => {
-          this.clearSession();
-          return of(false);
+        tap(tokens => {
+          // Signed out, or signed in again, while the request was out: the answer no longer applies.
+          if (this.tokenStore.refreshToken === refreshToken) {
+            this.applyTokens(tokens, this.user()?.email ?? null);
+          }
         }),
-        finalize(() => this.refreshing$ = null),
+        map(() => this.isAuthenticated()),
+        catchError(() => {
+          if (this.tokenStore.refreshToken === refreshToken) {
+            this.clearSession();
+          }
+          return of(this.isAuthenticated());
+        }),
+        finalize(() => {
+          if (this.refreshingToken === refreshToken) {
+            this.refreshing$ = null;
+          }
+        }),
         shareReplay(1));
     }
     return this.refreshing$;
@@ -147,6 +161,17 @@ export class AuthService {
   logout(): void {
     this.clearSession();
     this.router.navigateByUrl('/');
+  }
+
+  private applyTokens(tokens: AuthTokens, email: string | null): void {
+    const claims = decodeJwt(tokens.accessToken);
+    const user: AuthUser = {
+      name: readString(claims, 'name', 'unique_name', 'preferred_username', 'email') ?? email ?? 'User',
+      email: readString(claims, 'email') ?? email,
+      roles: readRoles(claims)
+    };
+    this.tokenStore.store(tokens.accessToken, tokens.refreshToken, tokens.expiresIn, user);
+    this.user.set(user);
   }
 
   private clearSession(): void {

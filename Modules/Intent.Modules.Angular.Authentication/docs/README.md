@@ -40,7 +40,7 @@ In `src/app/auth`:
 | File                   | Purpose                                                                                                                                                                |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `auth.service.ts`      | `AuthService`: the `user`, `isAuthenticated` and `roles` signals, and `whenReady`, `getAccessToken`, `redirectToLogin(returnUrl)`, `refreshSession`, `logout` and `hasRole`. With JWT also `startSession(tokens, email)`. |
-| `auth.interceptor.ts`  | `authInterceptor`: adds the bearer token to calls to your secured APIs. On a 401 it refreshes the token once and retries, otherwise it sends the user to sign in.       |
+| `auth.interceptor.ts`  | `authInterceptor`: adds the bearer token to calls to your secured APIs. On a 401 it refreshes the token once and retries, otherwise it sends the user to sign in. With JWT, signing in cancels those still unanswered, so none is sent again with the new user's token.       |
 | `auth.guard.ts`        | `authGuard`: sends a signed-out user to the Login Page (JWT) or the provider (OpenID Connect), and a user without a required role to the Access Denied Page.            |
 | `has-role.directive.ts`| `*appHasRole`: shows its content only to users with one of the given roles.                                                                                            |
 | `jwt-token-store.ts`   | JWT only. Keeps the tokens and the user.                                                                                                                               |

@@ -1,7 +1,7 @@
-import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn, HttpRequest, HttpResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, switchMap, throwError } from 'rxjs';
+import { catchError, switchMap, throwError, filter, takeUntil, tap } from 'rxjs';
 import { environment } from './../../environments/environment';
 import { AuthService } from './auth.service';
 
@@ -48,6 +48,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
 
   const auth = inject(AuthService);
   const router = inject(Router);
+  let answered = false;
   return auth.getAccessToken().pipe(
     switchMap(token => next(withToken(request, token))),
     catchError((error: unknown) => {
@@ -62,5 +63,9 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
           }
           return auth.getAccessToken().pipe(switchMap(token => next(withToken(request, token))));
         }));
-    }));
+    }),
+    // Someone has signed in while this was unanswered: drop it, so that nothing sends it again with their
+    // token. An answered one is left alone, as its own pipe may be what signed in.
+    tap(event => { answered ||= event instanceof HttpResponse; }),
+    takeUntil(auth.signedIn$.pipe(filter(() => !answered))));
 };
